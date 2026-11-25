@@ -1,3 +1,5 @@
+<img src="public/brand/kaaru-icon.svg" width="56" height="56" alt="Kaaru">
+
 # Kaaru
 
 Components for AI agents.
@@ -44,6 +46,18 @@ app/                         the catalog site
 ```
 
 `registry/README.md` has the rules every variant follows.
+
+## Brand
+
+The mark is a K pieced together like patchwork: the stem and upper arm in the text color, the lower arm as the swapped-in piece in thread red (`#e0603f`). It stands for what Kaaru does: one shape, parts you can swap.
+
+| File | Use |
+|---|---|
+| `public/brand/kaaru-icon.svg` | App icon on a dark tile (also the favicon, `app/icon.svg`) |
+| `public/brand/kaaru-icon-512.png` | 512px PNG of the icon |
+| `public/brand/kaaru-mark-ink.svg` | Mark alone, for light backgrounds |
+| `public/brand/kaaru-mark-light.svg` | Mark alone, for dark backgrounds |
+| `app/apple-icon.png` | 180px home-screen icon |
 
 ## Adding a variant
 

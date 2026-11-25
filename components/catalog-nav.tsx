@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 
+import { KaaruLogo } from "./logo"
 import { ThemeToggle } from "./theme-toggle"
 
 type NavCategory = { id: string; title: string; group: string; count: number }
@@ -27,8 +28,8 @@ export function CatalogNav({ categories, total }: { categories: NavCategory[]; t
   return (
     <aside {...stylex.props(styles.root)}>
       <div {...stylex.props(styles.top)}>
-        <Link href="/" {...stylex.props(styles.wordmark)}>
-          Kaaru
+        <Link href="/" aria-label="Kaaru home" {...stylex.props(styles.wordmark)}>
+          <KaaruLogo size={21} />
         </Link>
         <ThemeToggle />
       </div>
@@ -85,9 +86,7 @@ const styles = stylex.create({
   wordmark: {
     color: "var(--k-text)",
     textDecoration: "none",
-    fontSize: 22,
-    fontWeight: 400,
-    letterSpacing: "-0.03em",
+    display: "inline-flex",
   },
   nav: {
     flex: 1,
