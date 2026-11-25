@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, compact empty state in a dashed frame, aligned left: a small icon, a plain title saying what's missing, one line on what fills it, and two actions.",
+  "useWhen": ["Empty tables, lists and panels inside light dashboards", "First-run states inside a card"],
+  "avoidWhen": ["Dark interfaces", "Full-page onboarding that needs more than one step"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "dashed", "warm"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 480, "height": 200 },
+  "source": "placeholder"
+}

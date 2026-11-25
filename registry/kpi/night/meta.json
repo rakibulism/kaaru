@@ -1,0 +1,10 @@
+{
+  "title": "Night",
+  "description": "Dark, roomy KPI tile with a big thin figure and a soft periwinkle trend line on the right.",
+  "useWhen": ["Dark dashboards with three or four headline metrics", "When the shape of the trend matters"],
+  "avoidWhen": ["Light interfaces", "Dense rows of six or more KPIs"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "cool", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "d3-shape"],
+  "preview": { "width": 360, "height": 170 },
+  "source": "placeholder"
+}

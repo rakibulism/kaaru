@@ -1,0 +1,12 @@
+{
+  "name": "kaaru",
+  "version": "0.1.0",
+  "description": "Add Kaaru components to your project: npx kaaru add <category>/<variant>.",
+  "author": "Rakibul Islam (https://rakibulism.space)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": { "kaaru": "./bin/kaaru.js" },
+  "files": ["bin"],
+  "engines": { "node": ">=18" },
+  "keywords": ["components", "registry", "ai-agents", "stylex", "react"]
+}

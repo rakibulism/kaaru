@@ -1,0 +1,10 @@
+{
+  "title": "Night",
+  "description": "Dark horizontal bar list: label, thin track and a light value per row, with the highlighted row in periwinkle and its share shown on hover.",
+  "useWhen": ["Ranked categories on dark dashboards", "Longer labels or values that should be readable without hovering"],
+  "avoidWhen": ["Light interfaces", "Time series, where order left to right matters"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "cool", "horizontal"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 480, "height": 330 },
+  "source": "placeholder"
+}

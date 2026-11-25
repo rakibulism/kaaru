@@ -1,0 +1,30 @@
+{
+  "title": "Night",
+  "description": "Dark donut with rounded, spaced segments in a periwinkle ramp, a big thin total in the middle and shares set large in the legend.",
+  "useWhen": [
+    "Channel or category mix on dark dashboards",
+    "When shares matter more than raw counts"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Tight spaces under 320px wide"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "cool",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 363
+  },
+  "source": "placeholder"
+}

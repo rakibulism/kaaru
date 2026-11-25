@@ -1,0 +1,1106 @@
+{
+  "name": "kaaru",
+  "version": "0.0.1",
+  "description": "Components for AI agents: many styled variants per component, one set of props per category.",
+  "add": "npx kaaru add <category>/<variant>",
+  "categories": [
+    {
+      "id": "sidebar",
+      "title": "Sidebars",
+      "group": "Layout",
+      "description": "Primary navigation down the left edge. Turns into a bottom tab bar on phones.",
+      "props": "export type SidebarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type SidebarProps = {\n  brand: { name: string; logo?: string }\n  items: SidebarItem[]\n  /** Pinned to the bottom: settings, help. */\n  secondary?: SidebarItem[]\n  activeId: string\n  user: { name: string; role: string; avatar: string }\n  onSelect?: (id: string) => void\n}",
+      "variants": [
+        {
+          "id": "sidebar/night",
+          "title": "Night",
+          "description": "Dark, roomy sidebar with a section label, a thin periwinkle rail on the active item and a framed user card.",
+          "useWhen": [
+            "Dark dashboards and monitoring tools",
+            "Apps people keep open all day"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Dense admin tools with more than ten sections"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "rail"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 264,
+            "height": 660
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add sidebar/night"
+        },
+        {
+          "id": "sidebar/paper",
+          "title": "Paper",
+          "description": "Light, compact sidebar on a warm off-white ground with a hairline edge. Active item is a soft tint, not a colored pill.",
+          "useWhen": [
+            "Light admin dashboards with many nav items",
+            "Products that should feel calm and editorial"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Apps with fewer than four sections, where a top bar is enough"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 232,
+            "height": 620
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add sidebar/paper"
+        }
+      ]
+    },
+    {
+      "id": "header",
+      "title": "Page headers",
+      "group": "Layout",
+      "description": "Title, context, search and actions across the top of a page.",
+      "props": "export type HeaderAction = { id: string; label: string; primary?: boolean }\n\nexport type HeaderProps = {\n  title: string\n  subtitle?: string\n  breadcrumb?: string[]\n  actions?: HeaderAction[]\n  searchPlaceholder?: string\n  user?: { name: string; avatar: string }\n  onAction?: (id: string) => void\n}",
+      "variants": [
+        {
+          "id": "header/night",
+          "title": "Night",
+          "description": "Dark, roomy page header with a wide search, the signed-in person's photo and a huge light-weight title over its breadcrumb and subtitle.",
+          "useWhen": [
+            "Overview pages on dark dashboards",
+            "When the page title should set the mood"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Dense tools where vertical space is tight"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 1080,
+            "height": 241
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add header/night"
+        },
+        {
+          "id": "header/paper",
+          "title": "Paper",
+          "description": "Light, compact page header: breadcrumb and search on a thin top row, a bold title with its subtitle and the page actions underneath, closed by a hairline.",
+          "useWhen": [
+            "Top of a light admin or dashboard page",
+            "Pages with one or two primary actions"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Marketing pages that need a hero"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 1080,
+            "height": 130
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add header/paper"
+        }
+      ]
+    },
+    {
+      "id": "card",
+      "title": "Cards",
+      "group": "Layout",
+      "description": "A titled frame for any block of content on a dashboard grid.",
+      "props": "export type CardProps = {\n  title: string\n  subtitle: string\n  /** Short text link or button label in the card's corner. */\n  action?: string\n  onAction?: () => void\n  children: ReactNode\n}",
+      "variants": [
+        {
+          "id": "card/night",
+          "title": "Night",
+          "description": "Dark, roomy card frame: borderless rounded panel, light-weight heading with its subtitle and a periwinkle text action with an arrow.",
+          "useWhen": [
+            "Framing blocks on dark dashboards",
+            "Hero metrics that need room"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Dense grids of many small blocks"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "borderless"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 380,
+            "height": 230
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add card/night"
+        },
+        {
+          "id": "card/paper",
+          "title": "Paper",
+          "description": "Light, compact card frame: hairline border, small bold heading with its subtitle and an optional outlined action in the corner.",
+          "useWhen": [
+            "Framing any dashboard block on a light canvas",
+            "Grids of mixed content that need one consistent frame"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Content that should sit straight on the page without a container"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 340,
+            "height": 170
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add card/paper"
+        }
+      ]
+    },
+    {
+      "id": "tabs",
+      "title": "Tabs",
+      "group": "Navigation",
+      "description": "Switch between views of the same data without leaving the page.",
+      "props": "export type TabItem = { id: string; label: string; count?: number }\n\nexport type TabsProps = {\n  items: TabItem[]\n  value: string\n  onChange: (id: string) => void\n  /** Accessible name for the tab list. */\n  label: string\n}",
+      "variants": [
+        {
+          "id": "tabs/night",
+          "title": "Night",
+          "description": "Dark, roomy segmented tabs on a framed track; the selected tab lifts to a lighter fill and its count turns periwinkle. Arrow keys move between tabs.",
+          "useWhen": [
+            "View switches on dark dashboards",
+            "Three to six tabs with counts"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Many tabs on narrow screens"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "segmented"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 600,
+            "height": 52
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add tabs/night"
+        },
+        {
+          "id": "tabs/paper",
+          "title": "Paper",
+          "description": "Light, compact underline tabs on a hairline, with muted counts; the selected tab gets an ink underline and medium weight. Arrow keys move between tabs.",
+          "useWhen": [
+            "Switching views of one list or table on light pages",
+            "Five or more tabs that may scroll on phones"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Two-option toggles, where a switch reads better"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "underline"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 40
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add tabs/paper"
+        }
+      ]
+    },
+    {
+      "id": "filter-bar",
+      "title": "Filter bars",
+      "group": "Navigation",
+      "description": "Search plus a few filters above a table or list.",
+      "props": "export type FilterOption = { value: string; label: string }\nexport type Filter = { id: string; label: string; options: FilterOption[] }\n\nexport type FilterValues = { query: string } & Record<string, string>\n\nexport type FilterBarProps = {\n  searchPlaceholder: string\n  filters: Filter[]\n  values: FilterValues\n  onChange: (values: FilterValues) => void\n  resultCount?: number\n}",
+      "variants": [
+        {
+          "id": "filter-bar/night",
+          "title": "Night",
+          "description": "Dark, roomy filter bar with no container: a tall rounded search field and matching select pills, with the result count in light type.",
+          "useWhen": [
+            "Above tables and lists on dark dashboards",
+            "Touch-friendly filtering"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Tight toolbars where height is limited"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "borderless"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 960,
+            "height": 60
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add filter-bar/night"
+        },
+        {
+          "id": "filter-bar/paper",
+          "title": "Paper",
+          "description": "Light, compact filter bar in a tinted strip: search field, native selects with a chevron, and a live result count on the right.",
+          "useWhen": [
+            "Above tables and lists on light admin pages",
+            "Two to four filters plus search"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Complex queries that need a filter builder"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 900,
+            "height": 48
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add filter-bar/paper"
+        }
+      ]
+    },
+    {
+      "id": "kpi",
+      "title": "KPI tiles",
+      "group": "Data",
+      "description": "One headline number with its change and a hint of history.",
+      "props": "export type KpiProps = {\n  label: string\n  value: string\n  unit?: string\n  /** Change vs the comparison period, in percent. Positive is up. */\n  delta: number\n  /** Whether \"up\" is good for this metric (false for refunds, wait times…). */\n  upIsGood?: boolean\n  comparison: string\n  /** Optional trend points, oldest first. */\n  trend?: number[]\n}",
+      "variants": [
+        {
+          "id": "kpi/night",
+          "title": "Night",
+          "description": "Dark, roomy KPI tile with a big thin figure and a soft periwinkle trend line on the right.",
+          "useWhen": [
+            "Dark dashboards with three or four headline metrics",
+            "When the shape of the trend matters"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Dense rows of six or more KPIs"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 360,
+            "height": 170
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add kpi/night"
+        },
+        {
+          "id": "kpi/paper",
+          "title": "Paper",
+          "description": "Light, compact KPI tile: label and comparison on top, a large regular-weight figure, the change and a ten-bar history underneath.",
+          "useWhen": [
+            "Rows of four to six KPIs on light dashboards",
+            "When the last value matters more than the curve"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Metrics that need a full chart to make sense"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 280,
+            "height": 150
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add kpi/paper"
+        }
+      ]
+    },
+    {
+      "id": "table",
+      "title": "Tables",
+      "group": "Data",
+      "description": "Rows of records with text, numbers and status.",
+      "props": "export type TableColumn = {\n  key: string\n  label: string\n  kind?: \"text\" | \"number\" | \"status\" | \"muted\"\n}\n\nexport type TableStatus = \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n\nexport type TableRow = Record<string, string | number> & { id: string }\n\nexport type TableProps = {\n  title: string\n  subtitle: string\n  columns: TableColumn[]\n  rows: TableRow[]\n  /** Maps a status cell's text to its tone. */\n  statusTone?: Record<string, TableStatus>\n}",
+      "variants": [
+        {
+          "id": "table/night",
+          "title": "Night",
+          "description": "Dark, roomy table on a rounded panel with a light-weight title, tall 52px rows, no row lines and a colored dot with its label for status.",
+          "useWhen": [
+            "Short lists of records on dark dashboards",
+            "When rows need room to breathe"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Long tables where density matters"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "borderless"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 760,
+            "height": 452
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add table/night"
+        },
+        {
+          "id": "table/paper",
+          "title": "Paper",
+          "description": "Light, compact data table in a hairline card: tinted header row, 36px rows, right-aligned tabular numbers and status as a small dot with its label.",
+          "useWhen": [
+            "Recent orders, invoices or activity on light dashboards",
+            "Tables of up to a few hundred rows that people scan"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Spreadsheet-style editing or very wide data"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 720,
+            "height": 330
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add table/paper"
+        }
+      ]
+    },
+    {
+      "id": "list",
+      "title": "Lists",
+      "group": "Data",
+      "description": "A short, scannable feed of items that need a look.",
+      "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n}\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n}",
+      "variants": [
+        {
+          "id": "list/night",
+          "title": "Night",
+          "description": "Dark, roomy list on a rounded panel; a thin colored bar marks each row's tone next to a large title, with meta and value in light type.",
+          "useWhen": [
+            "Alerts and attention feeds on dark dashboards",
+            "Short lists of three to six items"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Long scrolling feeds"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "rail"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 460,
+            "height": 484
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add list/night"
+        },
+        {
+          "id": "list/paper",
+          "title": "Paper",
+          "description": "Light, compact list in a hairline card: each row leads with what happened, a colored status word and meta below, and the amount on the right.",
+          "useWhen": [
+            "To-do, alert or activity feeds on light dashboards",
+            "Side columns next to a chart or table"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Data with many columns, where a table fits better"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 340
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add list/paper"
+        }
+      ]
+    },
+    {
+      "id": "chart-line",
+      "title": "Line charts",
+      "group": "Charts",
+      "description": "Change over time for one to three series.",
+      "props": "export type LineSeries = { id: string; label: string; values: number[] }\n\nexport type LineChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: LineSeries[]\n  unit?: string\n  /** A one-line takeaway shown with the chart. */\n  insight?: string\n}",
+      "variants": [
+        {
+          "id": "chart-line/night",
+          "title": "Night",
+          "description": "Dark, roomy line chart: periwinkle main line over a muted slate comparison, with the takeaway set large and thin in the header.",
+          "useWhen": [
+            "Headline trends on dark dashboards",
+            "When the one-line insight is the story and the chart backs it up"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Dense grids where the chart must stay small"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 391
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-line/night"
+        },
+        {
+          "id": "chart-line/paper",
+          "title": "Paper",
+          "description": "Light line chart with a hairline ink line, a dashed warm-gray comparison, dashed gridlines, a right-hand axis and a takeaway line under the plot.",
+          "useWhen": [
+            "Comparing today with a previous period on light dashboards",
+            "One to three series over time"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than three series",
+            "Fewer than five points, where a bar chart reads better"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 335
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-line/paper"
+        }
+      ]
+    },
+    {
+      "id": "chart-area",
+      "title": "Area charts",
+      "group": "Charts",
+      "description": "Volume over time, one or two series.",
+      "props": "export type AreaSeries = { id: string; label: string; values: number[] }\n\nexport type AreaChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: AreaSeries[]\n  unit?: string\n  total?: string\n}",
+      "variants": [
+        {
+          "id": "chart-area/night",
+          "title": "Night",
+          "description": "Dark area chart with periwinkle and slate fills fading to nothing, and the period total set big and thin under the title.",
+          "useWhen": [
+            "Revenue or traffic hero charts on dark dashboards",
+            "Two channels compared over time"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Small cards where the fills lose their fade"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "gradient-fill",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 401
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-area/night"
+        },
+        {
+          "id": "chart-area/paper",
+          "title": "Paper",
+          "description": "Light area chart: the main series as an ink line over a faint warm fill, the second as a dashed gray line, with the period total set beside the title.",
+          "useWhen": [
+            "Showing volume or revenue over weeks on light dashboards",
+            "When the total matters as much as the shape"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than two series, where stacked fills turn to mud"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 320
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-area/paper"
+        }
+      ]
+    },
+    {
+      "id": "chart-bar",
+      "title": "Bar charts",
+      "group": "Charts",
+      "description": "Compare a handful of categories, with one bar called out.",
+      "props": "export type BarDatum = { label: string; value: number }\n\nexport type BarChartProps = {\n  title: string\n  subtitle: string\n  data: BarDatum[]\n  unit?: string\n  /** Label of the bar the story is about; it gets the accent. */\n  highlight?: string\n}",
+      "variants": [
+        {
+          "id": "chart-bar/night",
+          "title": "Night",
+          "description": "Dark horizontal bar list: label, thin track and a light value per row, with the highlighted row in periwinkle and its share shown on hover.",
+          "useWhen": [
+            "Ranked categories on dark dashboards",
+            "Longer labels or values that should be readable without hovering"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Time series, where order left to right matters"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "horizontal"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 480,
+            "height": 330
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-bar/night"
+        },
+        {
+          "id": "chart-bar/paper",
+          "title": "Paper",
+          "description": "Light column chart with thin warm-gray bars, one ink bar for the highlighted category with its value above it, dashed gridlines and a right-hand axis.",
+          "useWhen": [
+            "Comparing up to twelve categories or periods on light dashboards",
+            "When one bar carries the story"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long category names, which need horizontal bars"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 290
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-bar/paper"
+        }
+      ]
+    },
+    {
+      "id": "chart-donut",
+      "title": "Donut charts",
+      "group": "Charts",
+      "description": "Share of a whole across two to six parts.",
+      "props": "export type DonutSegment = { label: string; value: number }\n\nexport type DonutChartProps = {\n  title: string\n  subtitle: string\n  segments: DonutSegment[]\n  /** Big figure in the middle, e.g. the total. */\n  centerValue: string\n  centerLabel: string\n}",
+      "variants": [
+        {
+          "id": "chart-donut/night",
+          "title": "Night",
+          "description": "Dark donut with rounded, spaced segments in a periwinkle ramp, a big thin total in the middle and shares set large in the legend.",
+          "useWhen": [
+            "Channel or category mix on dark dashboards",
+            "When shares matter more than raw counts"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Tight spaces under 320px wide"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 363
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-donut/night"
+        },
+        {
+          "id": "chart-donut/paper",
+          "title": "Paper",
+          "description": "Light, thin donut in an ink-to-sand ramp with the total in the middle and a ruled legend of counts and shares.",
+          "useWhen": [
+            "Parts of a whole with two to six segments on light dashboards",
+            "When exact counts should sit next to the shares"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than six segments or values that are close together, where a bar chart compares better"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm",
+              "monochrome"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 460,
+            "height": 230
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add chart-donut/paper"
+        }
+      ]
+    },
+    {
+      "id": "sparkline",
+      "title": "Sparklines",
+      "group": "Charts",
+      "description": "A trend the size of a word, next to its number.",
+      "props": "export type SparklineProps = {\n  values: number[]\n  label: string\n  /** Latest value, already formatted. */\n  current: string\n  upIsGood?: boolean\n}",
+      "variants": [
+        {
+          "id": "sparkline/night",
+          "title": "Night",
+          "description": "Dark sparkline tile: label, a big thin current value and the period change on the left, a periwinkle line with a fading fill on the right.",
+          "useWhen": [
+            "Strips of small metrics on dark dashboards",
+            "Sidebars or side panels that need a live-feeling number"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Very narrow slots under 200px"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "cool",
+              "gradient-fill",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 280,
+            "height": 96
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add sparkline/night"
+        },
+        {
+          "id": "sparkline/paper",
+          "title": "Paper",
+          "description": "Light, chrome-free sparkline: label and change on one line, the current value, then a hairline ink trend that ends in a dot. Fills its container's width.",
+          "useWhen": [
+            "Inside table rows, KPI strips or cards on light interfaces",
+            "Showing direction at a glance next to a number"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "When people need to read exact past values"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "chromeless"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "d3-shape"
+          ],
+          "preview": {
+            "width": 220,
+            "height": 96
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add sparkline/paper"
+        }
+      ]
+    },
+    {
+      "id": "dialog",
+      "title": "Dialogs",
+      "group": "Feedback",
+      "description": "Confirm a decision before it happens.",
+      "props": "export type DialogProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel: string\n  cancelLabel?: string\n  tone?: \"default\" | \"critical\"\n  onConfirm?: () => void\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+      "variants": [
+        {
+          "id": "dialog/night",
+          "title": "Night",
+          "description": "Dark, roomy confirm dialog with a large light title, a blurred backdrop and tall rounded buttons; critical actions confirm in soft coral.",
+          "useWhen": [
+            "Confirmations on dark dashboards",
+            "Moments that should feel deliberate"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Quick repeated confirmations where a lighter touch fits"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 330
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add dialog/night"
+        },
+        {
+          "id": "dialog/paper",
+          "title": "Paper",
+          "description": "Light, compact confirm dialog on the native dialog element: bold title, plain consequence text, and an outlined cancel next to an ink or red confirm.",
+          "useWhen": [
+            "Confirming refunds, deletes and other actions on light apps",
+            "Short yes-or-no questions"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Forms or long content, where a sheet or page fits better"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 480,
+            "height": 260
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add dialog/paper"
+        }
+      ]
+    },
+    {
+      "id": "empty-state",
+      "title": "Empty states",
+      "group": "Feedback",
+      "description": "What to show, and what to do next, when there is nothing yet.",
+      "props": "export type EmptyStateProps = {\n  icon: IconSvgElement\n  title: string\n  description: string\n  action?: string\n  secondaryAction?: string\n  onAction?: () => void\n  onSecondaryAction?: () => void\n}",
+      "variants": [
+        {
+          "id": "empty-state/night",
+          "title": "Night",
+          "description": "Dark, roomy centered empty state: a periwinkle icon, a large light title, a short explanation and two tall actions.",
+          "useWhen": [
+            "Empty pages and large panels on dark dashboards",
+            "First-run states that should feel calm"
+          ],
+          "avoidWhen": [
+            "Light interfaces",
+            "Small cards where a centered block feels lost"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "cool",
+              "centered"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 320
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add empty-state/night"
+        },
+        {
+          "id": "empty-state/paper",
+          "title": "Paper",
+          "description": "Light, compact empty state in a dashed frame, aligned left: a small icon, a plain title saying what's missing, one line on what fills it, and two actions.",
+          "useWhen": [
+            "Empty tables, lists and panels inside light dashboards",
+            "First-run states inside a card"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Full-page onboarding that needs more than one step"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "dashed",
+              "warm"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 480,
+            "height": 200
+          },
+          "source": "placeholder",
+          "add": "npx kaaru add empty-state/paper"
+        }
+      ]
+    }
+  ]
+}

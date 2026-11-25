@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, chrome-free sparkline: label and change on one line, the current value, then a hairline ink trend that ends in a dot. Fills its container's width.",
+  "useWhen": ["Inside table rows, KPI strips or cards on light interfaces", "Showing direction at a glance next to a number"],
+  "avoidWhen": ["Dark interfaces", "When people need to read exact past values"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "chromeless"] },
+  "dependencies": ["@stylexjs/stylex", "d3-shape"],
+  "preview": { "width": 220, "height": 96 },
+  "source": "placeholder"
+}

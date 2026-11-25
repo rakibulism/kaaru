@@ -1,27 +1,55 @@
 # Kaaru
 
-A design system you can wear in any style.
+Components for AI agents.
 
-Kaaru is a design system, component library, font packs, icon setups and agent skills, published to npm under `@kaaru`. Components carry the behavior; each project brings its own theme, so apps share structure without sharing a look.
+Every part (sidebar, table, line chart…) comes in many looks that share one set of props. An agent reads the manifest, picks the look that fits the brief, and adds it with one command. Because every variant in a category takes the same props, swapping one look for another never touches the data.
 
-## Packages
+## How an agent uses it
 
-| Package | What it holds | Status |
-|---|---|---|
-| `@kaaru/tokens` | Color, type, space, radius and motion as StyleX vars | Base set in place |
-| `@kaaru/themes` | Full token sets, one per look | Not started |
-| `@kaaru/ui` | Components, behavior first, styled only through tokens | Not started |
-| `@kaaru/fonts` | Open-license fonts with ready-to-use setup | Not started |
-| `@kaaru/icons` | Icon setup helpers and agent prompts | Not started |
-| `@kaaru/skills` | Agent skills, added with `npx @kaaru/skills add <name>` | CLI in place, no skills yet |
+1. Read `/llms.txt` (one page) or `/registry.json` (machine-readable) on the catalog site.
+2. Pick a variant by its tags (light or dark, density, style) and its "use when" notes.
+3. Add it:
 
-## Rules every package follows
+```bash
+npx kaaru add sidebar/paper kpi/paper chart-line/paper
+```
 
-- Flat surfaces. No shadows or glows; floating pieces get a 1px line.
-- Every card has a title and a subtitle, with gutters between cards.
-- Icons come from Hugeicons.
-- Works at every width from 375 to 1440.
-- Fonts are only shipped when their license allows redistribution.
+That copies each component and its category's props into `components/kaaru/<category>/` and prints the dependencies to install. Variants are React + StyleX, with icons from Hugeicons and charts drawn in SVG.
+
+## What's in the library
+
+15 categories, 2 variants each so far (Paper: light and compact; Night: dark and roomy). They're placeholders that prove the system; real components from shipped projects replace them category by category.
+
+| Group | Categories |
+|---|---|
+| Layout | Sidebars, Page headers, Cards |
+| Navigation | Tabs, Filter bars |
+| Data | KPI tiles, Tables, Lists |
+| Charts | Line, Area, Bar, Donut, Sparklines |
+| Feedback | Dialogs, Empty states |
+
+## Repo layout
+
+```
+registry/
+  categories.json            order, titles and groups
+  <category>/_contract.ts    the props every variant takes, plus sample data
+  <category>/<variant>/
+    component.tsx            the component (what gets copied)
+    example.tsx              renders it with sample data (catalog only)
+    meta.json                description, use when, tags, dependencies, preview size
+scripts/build-registry.mjs   writes registry.json, llms.txt, r/*.json and the catalog index
+cli/                         the `kaaru` npm package (list, info, add)
+app/                         the catalog site
+```
+
+`registry/README.md` has the rules every variant follows.
+
+## Adding a variant
+
+1. Create `registry/<category>/<name>/` with `component.tsx`, `example.tsx` and `meta.json`.
+2. Run `pnpm registry` (or restart `pnpm dev`) to rebuild the manifest.
+3. Check it in the catalog at every width.
 
 ## Develop
 
@@ -30,30 +58,20 @@ pnpm install
 pnpm dev
 ```
 
-The docs site runs on http://localhost:3272.
+The catalog runs on http://localhost:3272.
 
 | Command | What it does |
 |---|---|
-| `pnpm dev` | Builds `@kaaru/tokens`, then starts the docs site |
-| `pnpm build:packages` | Builds every package into `dist/` |
-| `pnpm typecheck` | Typechecks every package and the docs site |
-| `pnpm changeset` | Records a version bump for the next release |
-| `pnpm release` | Builds and publishes changed packages to npm |
+| `pnpm dev` | Builds the registry, then starts the catalog |
+| `pnpm registry` | Rebuilds the manifest, `llms.txt` and the per-variant files |
+| `pnpm build` | Production build of the catalog |
+| `pnpm typecheck` | Typechecks the catalog and every variant |
 
-## Using the tokens
+Test the CLI against the local registry without publishing:
 
-StyleX vars have to be imported from the `.stylex` file itself:
-
-```ts
-import * as stylex from "@stylexjs/stylex"
-import { color, space } from "@kaaru/tokens/tokens.stylex"
-
-const styles = stylex.create({
-  card: { padding: space.s5, borderColor: color.line },
-})
+```bash
+node cli/bin/kaaru.js add sidebar/paper --registry ./public
 ```
-
-The app needs the StyleX Babel and PostCSS plugins, with `@kaaru/*` added to `transpilePackages`. `apps/docs` shows the full setup.
 
 ---
 

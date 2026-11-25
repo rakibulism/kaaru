@@ -1,0 +1,10 @@
+{
+  "title": "Night",
+  "description": "Dark, roomy filter bar with no container: a tall rounded search field and matching select pills, with the result count in light type.",
+  "useWhen": ["Above tables and lists on dark dashboards", "Touch-friendly filtering"],
+  "avoidWhen": ["Light interfaces", "Tight toolbars where height is limited"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "cool", "borderless"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 960, "height": 60 },
+  "source": "placeholder"
+}

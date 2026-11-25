@@ -1,0 +1,563 @@
+# Kaaru
+
+> Components for AI agents. Each category (sidebar, table, line chart…) has many variants in different styles that all take the same props, so you pick the look that fits the brief and swap it later without touching the data.
+
+## How to use
+
+1. Pick a category below and read its props.
+2. Pick the variant whose tags and "use when" fit the project (light or dark, density, style).
+3. Run `npx kaaru add <category>/<variant>`. It copies the component and its contract into `components/kaaru/<category>/`.
+4. Install the listed dependencies. Variants are React + StyleX; icons come from Hugeicons.
+5. Keep to one look per project: pick variants whose tags agree.
+
+Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.
+
+## Rules every variant follows
+
+- Flat surfaces: no shadows or glows. Floating pieces use a 1px line.
+- Every card has a heading and a subtitle.
+- Icons from Hugeicons only. People shown with photos, never initials.
+- Works at every width from 375 to 1440.
+
+## Sidebars (`sidebar`)
+
+Primary navigation down the left edge. Turns into a bottom tab bar on phones.
+
+```ts
+export type SidebarItem = { id: string; label: string; icon: IconSvgElement; badge?: number }
+
+export type SidebarProps = {
+  brand: { name: string; logo?: string }
+  items: SidebarItem[]
+  /** Pinned to the bottom: settings, help. */
+  secondary?: SidebarItem[]
+  activeId: string
+  user: { name: string; role: string; avatar: string }
+  onSelect?: (id: string) => void
+}
+```
+
+### sidebar/night — Night
+
+Dark, roomy sidebar with a section label, a thin periwinkle rail on the active item and a framed user card.
+
+- Tags: dark, roomy, flat, cool, rail
+- Use when: Dark dashboards and monitoring tools; Apps people keep open all day
+- Avoid when: Light interfaces; Dense admin tools with more than ten sections
+- Add: `npx kaaru add sidebar/night`
+
+### sidebar/paper — Paper
+
+Light, compact sidebar on a warm off-white ground with a hairline edge. Active item is a soft tint, not a colored pill.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Light admin dashboards with many nav items; Products that should feel calm and editorial
+- Avoid when: Dark interfaces; Apps with fewer than four sections, where a top bar is enough
+- Add: `npx kaaru add sidebar/paper`
+
+## Page headers (`header`)
+
+Title, context, search and actions across the top of a page.
+
+```ts
+export type HeaderAction = { id: string; label: string; primary?: boolean }
+
+export type HeaderProps = {
+  title: string
+  subtitle?: string
+  breadcrumb?: string[]
+  actions?: HeaderAction[]
+  searchPlaceholder?: string
+  user?: { name: string; avatar: string }
+  onAction?: (id: string) => void
+}
+```
+
+### header/night — Night
+
+Dark, roomy page header with a wide search, the signed-in person's photo and a huge light-weight title over its breadcrumb and subtitle.
+
+- Tags: dark, roomy, flat, cool, thin-type
+- Use when: Overview pages on dark dashboards; When the page title should set the mood
+- Avoid when: Light interfaces; Dense tools where vertical space is tight
+- Add: `npx kaaru add header/night`
+
+### header/paper — Paper
+
+Light, compact page header: breadcrumb and search on a thin top row, a bold title with its subtitle and the page actions underneath, closed by a hairline.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Top of a light admin or dashboard page; Pages with one or two primary actions
+- Avoid when: Dark interfaces; Marketing pages that need a hero
+- Add: `npx kaaru add header/paper`
+
+## Cards (`card`)
+
+A titled frame for any block of content on a dashboard grid.
+
+```ts
+export type CardProps = {
+  title: string
+  subtitle: string
+  /** Short text link or button label in the card's corner. */
+  action?: string
+  onAction?: () => void
+  children: ReactNode
+}
+```
+
+### card/night — Night
+
+Dark, roomy card frame: borderless rounded panel, light-weight heading with its subtitle and a periwinkle text action with an arrow.
+
+- Tags: dark, roomy, flat, cool, borderless
+- Use when: Framing blocks on dark dashboards; Hero metrics that need room
+- Avoid when: Light interfaces; Dense grids of many small blocks
+- Add: `npx kaaru add card/night`
+
+### card/paper — Paper
+
+Light, compact card frame: hairline border, small bold heading with its subtitle and an optional outlined action in the corner.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Framing any dashboard block on a light canvas; Grids of mixed content that need one consistent frame
+- Avoid when: Dark interfaces; Content that should sit straight on the page without a container
+- Add: `npx kaaru add card/paper`
+
+## Tabs (`tabs`)
+
+Switch between views of the same data without leaving the page.
+
+```ts
+export type TabItem = { id: string; label: string; count?: number }
+
+export type TabsProps = {
+  items: TabItem[]
+  value: string
+  onChange: (id: string) => void
+  /** Accessible name for the tab list. */
+  label: string
+}
+```
+
+### tabs/night — Night
+
+Dark, roomy segmented tabs on a framed track; the selected tab lifts to a lighter fill and its count turns periwinkle. Arrow keys move between tabs.
+
+- Tags: dark, roomy, flat, cool, segmented
+- Use when: View switches on dark dashboards; Three to six tabs with counts
+- Avoid when: Light interfaces; Many tabs on narrow screens
+- Add: `npx kaaru add tabs/night`
+
+### tabs/paper — Paper
+
+Light, compact underline tabs on a hairline, with muted counts; the selected tab gets an ink underline and medium weight. Arrow keys move between tabs.
+
+- Tags: light, compact, flat, hairline, underline
+- Use when: Switching views of one list or table on light pages; Five or more tabs that may scroll on phones
+- Avoid when: Dark interfaces; Two-option toggles, where a switch reads better
+- Add: `npx kaaru add tabs/paper`
+
+## Filter bars (`filter-bar`)
+
+Search plus a few filters above a table or list.
+
+```ts
+export type FilterOption = { value: string; label: string }
+export type Filter = { id: string; label: string; options: FilterOption[] }
+
+export type FilterValues = { query: string } & Record<string, string>
+
+export type FilterBarProps = {
+  searchPlaceholder: string
+  filters: Filter[]
+  values: FilterValues
+  onChange: (values: FilterValues) => void
+  resultCount?: number
+}
+```
+
+### filter-bar/night — Night
+
+Dark, roomy filter bar with no container: a tall rounded search field and matching select pills, with the result count in light type.
+
+- Tags: dark, roomy, flat, cool, borderless
+- Use when: Above tables and lists on dark dashboards; Touch-friendly filtering
+- Avoid when: Light interfaces; Tight toolbars where height is limited
+- Add: `npx kaaru add filter-bar/night`
+
+### filter-bar/paper — Paper
+
+Light, compact filter bar in a tinted strip: search field, native selects with a chevron, and a live result count on the right.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Above tables and lists on light admin pages; Two to four filters plus search
+- Avoid when: Dark interfaces; Complex queries that need a filter builder
+- Add: `npx kaaru add filter-bar/paper`
+
+## KPI tiles (`kpi`)
+
+One headline number with its change and a hint of history.
+
+```ts
+export type KpiProps = {
+  label: string
+  value: string
+  unit?: string
+  /** Change vs the comparison period, in percent. Positive is up. */
+  delta: number
+  /** Whether "up" is good for this metric (false for refunds, wait times…). */
+  upIsGood?: boolean
+  comparison: string
+  /** Optional trend points, oldest first. */
+  trend?: number[]
+}
+```
+
+### kpi/night — Night
+
+Dark, roomy KPI tile with a big thin figure and a soft periwinkle trend line on the right.
+
+- Tags: dark, roomy, flat, cool, thin-type
+- Use when: Dark dashboards with three or four headline metrics; When the shape of the trend matters
+- Avoid when: Light interfaces; Dense rows of six or more KPIs
+- Add: `npx kaaru add kpi/night`
+
+### kpi/paper — Paper
+
+Light, compact KPI tile: label and comparison on top, a large regular-weight figure, the change and a ten-bar history underneath.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Rows of four to six KPIs on light dashboards; When the last value matters more than the curve
+- Avoid when: Dark interfaces; Metrics that need a full chart to make sense
+- Add: `npx kaaru add kpi/paper`
+
+## Tables (`table`)
+
+Rows of records with text, numbers and status.
+
+```ts
+export type TableColumn = {
+  key: string
+  label: string
+  kind?: "text" | "number" | "status" | "muted"
+}
+
+export type TableStatus = "positive" | "warning" | "critical" | "neutral"
+
+export type TableRow = Record<string, string | number> & { id: string }
+
+export type TableProps = {
+  title: string
+  subtitle: string
+  columns: TableColumn[]
+  rows: TableRow[]
+  /** Maps a status cell's text to its tone. */
+  statusTone?: Record<string, TableStatus>
+}
+```
+
+### table/night — Night
+
+Dark, roomy table on a rounded panel with a light-weight title, tall 52px rows, no row lines and a colored dot with its label for status.
+
+- Tags: dark, roomy, flat, cool, borderless
+- Use when: Short lists of records on dark dashboards; When rows need room to breathe
+- Avoid when: Light interfaces; Long tables where density matters
+- Add: `npx kaaru add table/night`
+
+### table/paper — Paper
+
+Light, compact data table in a hairline card: tinted header row, 36px rows, right-aligned tabular numbers and status as a small dot with its label.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Recent orders, invoices or activity on light dashboards; Tables of up to a few hundred rows that people scan
+- Avoid when: Dark interfaces; Spreadsheet-style editing or very wide data
+- Add: `npx kaaru add table/paper`
+
+## Lists (`list`)
+
+A short, scannable feed of items that need a look.
+
+```ts
+export type ListItem = {
+  id: string
+  title: string
+  meta: string
+  value?: string
+  tone?: "positive" | "warning" | "critical" | "neutral"
+}
+
+export type ListProps = {
+  title: string
+  subtitle: string
+  items: ListItem[]
+  action?: string
+  onAction?: () => void
+}
+```
+
+### list/night — Night
+
+Dark, roomy list on a rounded panel; a thin colored bar marks each row's tone next to a large title, with meta and value in light type.
+
+- Tags: dark, roomy, flat, cool, rail
+- Use when: Alerts and attention feeds on dark dashboards; Short lists of three to six items
+- Avoid when: Light interfaces; Long scrolling feeds
+- Add: `npx kaaru add list/night`
+
+### list/paper — Paper
+
+Light, compact list in a hairline card: each row leads with what happened, a colored status word and meta below, and the amount on the right.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: To-do, alert or activity feeds on light dashboards; Side columns next to a chart or table
+- Avoid when: Dark interfaces; Data with many columns, where a table fits better
+- Add: `npx kaaru add list/paper`
+
+## Line charts (`chart-line`)
+
+Change over time for one to three series.
+
+```ts
+export type LineSeries = { id: string; label: string; values: number[] }
+
+export type LineChartProps = {
+  title: string
+  subtitle: string
+  labels: string[]
+  series: LineSeries[]
+  unit?: string
+  /** A one-line takeaway shown with the chart. */
+  insight?: string
+}
+```
+
+### chart-line/night — Night
+
+Dark, roomy line chart: periwinkle main line over a muted slate comparison, with the takeaway set large and thin in the header.
+
+- Tags: dark, roomy, flat, cool, thin-type
+- Use when: Headline trends on dark dashboards; When the one-line insight is the story and the chart backs it up
+- Avoid when: Light interfaces; Dense grids where the chart must stay small
+- Add: `npx kaaru add chart-line/night`
+
+### chart-line/paper — Paper
+
+Light line chart with a hairline ink line, a dashed warm-gray comparison, dashed gridlines, a right-hand axis and a takeaway line under the plot.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Comparing today with a previous period on light dashboards; One to three series over time
+- Avoid when: Dark interfaces; More than three series; Fewer than five points, where a bar chart reads better
+- Add: `npx kaaru add chart-line/paper`
+
+## Area charts (`chart-area`)
+
+Volume over time, one or two series.
+
+```ts
+export type AreaSeries = { id: string; label: string; values: number[] }
+
+export type AreaChartProps = {
+  title: string
+  subtitle: string
+  labels: string[]
+  series: AreaSeries[]
+  unit?: string
+  total?: string
+}
+```
+
+### chart-area/night — Night
+
+Dark area chart with periwinkle and slate fills fading to nothing, and the period total set big and thin under the title.
+
+- Tags: dark, roomy, flat, cool, gradient-fill, thin-type
+- Use when: Revenue or traffic hero charts on dark dashboards; Two channels compared over time
+- Avoid when: Light interfaces; Small cards where the fills lose their fade
+- Add: `npx kaaru add chart-area/night`
+
+### chart-area/paper — Paper
+
+Light area chart: the main series as an ink line over a faint warm fill, the second as a dashed gray line, with the period total set beside the title.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Showing volume or revenue over weeks on light dashboards; When the total matters as much as the shape
+- Avoid when: Dark interfaces; More than two series, where stacked fills turn to mud
+- Add: `npx kaaru add chart-area/paper`
+
+## Bar charts (`chart-bar`)
+
+Compare a handful of categories, with one bar called out.
+
+```ts
+export type BarDatum = { label: string; value: number }
+
+export type BarChartProps = {
+  title: string
+  subtitle: string
+  data: BarDatum[]
+  unit?: string
+  /** Label of the bar the story is about; it gets the accent. */
+  highlight?: string
+}
+```
+
+### chart-bar/night — Night
+
+Dark horizontal bar list: label, thin track and a light value per row, with the highlighted row in periwinkle and its share shown on hover.
+
+- Tags: dark, roomy, flat, cool, horizontal
+- Use when: Ranked categories on dark dashboards; Longer labels or values that should be readable without hovering
+- Avoid when: Light interfaces; Time series, where order left to right matters
+- Add: `npx kaaru add chart-bar/night`
+
+### chart-bar/paper — Paper
+
+Light column chart with thin warm-gray bars, one ink bar for the highlighted category with its value above it, dashed gridlines and a right-hand axis.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Comparing up to twelve categories or periods on light dashboards; When one bar carries the story
+- Avoid when: Dark interfaces; Long category names, which need horizontal bars
+- Add: `npx kaaru add chart-bar/paper`
+
+## Donut charts (`chart-donut`)
+
+Share of a whole across two to six parts.
+
+```ts
+export type DonutSegment = { label: string; value: number }
+
+export type DonutChartProps = {
+  title: string
+  subtitle: string
+  segments: DonutSegment[]
+  /** Big figure in the middle, e.g. the total. */
+  centerValue: string
+  centerLabel: string
+}
+```
+
+### chart-donut/night — Night
+
+Dark donut with rounded, spaced segments in a periwinkle ramp, a big thin total in the middle and shares set large in the legend.
+
+- Tags: dark, roomy, flat, cool, thin-type
+- Use when: Channel or category mix on dark dashboards; When shares matter more than raw counts
+- Avoid when: Light interfaces; Tight spaces under 320px wide
+- Add: `npx kaaru add chart-donut/night`
+
+### chart-donut/paper — Paper
+
+Light, thin donut in an ink-to-sand ramp with the total in the middle and a ruled legend of counts and shares.
+
+- Tags: light, compact, flat, hairline, warm, monochrome
+- Use when: Parts of a whole with two to six segments on light dashboards; When exact counts should sit next to the shares
+- Avoid when: Dark interfaces; More than six segments or values that are close together, where a bar chart compares better
+- Add: `npx kaaru add chart-donut/paper`
+
+## Sparklines (`sparkline`)
+
+A trend the size of a word, next to its number.
+
+```ts
+export type SparklineProps = {
+  values: number[]
+  label: string
+  /** Latest value, already formatted. */
+  current: string
+  upIsGood?: boolean
+}
+```
+
+### sparkline/night — Night
+
+Dark sparkline tile: label, a big thin current value and the period change on the left, a periwinkle line with a fading fill on the right.
+
+- Tags: dark, comfortable, flat, cool, gradient-fill, thin-type
+- Use when: Strips of small metrics on dark dashboards; Sidebars or side panels that need a live-feeling number
+- Avoid when: Light interfaces; Very narrow slots under 200px
+- Add: `npx kaaru add sparkline/night`
+
+### sparkline/paper — Paper
+
+Light, chrome-free sparkline: label and change on one line, the current value, then a hairline ink trend that ends in a dot. Fills its container's width.
+
+- Tags: light, compact, flat, hairline, chromeless
+- Use when: Inside table rows, KPI strips or cards on light interfaces; Showing direction at a glance next to a number
+- Avoid when: Dark interfaces; When people need to read exact past values
+- Add: `npx kaaru add sparkline/paper`
+
+## Dialogs (`dialog`)
+
+Confirm a decision before it happens.
+
+```ts
+export type DialogProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description: string
+  confirmLabel: string
+  cancelLabel?: string
+  tone?: "default" | "critical"
+  onConfirm?: () => void
+  /**
+   * "modal" (default) uses the native <dialog> top layer.
+   * "inline" renders the panel in place, for previews and docs.
+   */
+  presentation?: "modal" | "inline"
+}
+```
+
+### dialog/night — Night
+
+Dark, roomy confirm dialog with a large light title, a blurred backdrop and tall rounded buttons; critical actions confirm in soft coral.
+
+- Tags: dark, roomy, flat, cool, thin-type
+- Use when: Confirmations on dark dashboards; Moments that should feel deliberate
+- Avoid when: Light interfaces; Quick repeated confirmations where a lighter touch fits
+- Add: `npx kaaru add dialog/night`
+
+### dialog/paper — Paper
+
+Light, compact confirm dialog on the native dialog element: bold title, plain consequence text, and an outlined cancel next to an ink or red confirm.
+
+- Tags: light, compact, flat, hairline, warm
+- Use when: Confirming refunds, deletes and other actions on light apps; Short yes-or-no questions
+- Avoid when: Dark interfaces; Forms or long content, where a sheet or page fits better
+- Add: `npx kaaru add dialog/paper`
+
+## Empty states (`empty-state`)
+
+What to show, and what to do next, when there is nothing yet.
+
+```ts
+export type EmptyStateProps = {
+  icon: IconSvgElement
+  title: string
+  description: string
+  action?: string
+  secondaryAction?: string
+  onAction?: () => void
+  onSecondaryAction?: () => void
+}
+```
+
+### empty-state/night — Night
+
+Dark, roomy centered empty state: a periwinkle icon, a large light title, a short explanation and two tall actions.
+
+- Tags: dark, roomy, flat, cool, centered
+- Use when: Empty pages and large panels on dark dashboards; First-run states that should feel calm
+- Avoid when: Light interfaces; Small cards where a centered block feels lost
+- Add: `npx kaaru add empty-state/night`
+
+### empty-state/paper — Paper
+
+Light, compact empty state in a dashed frame, aligned left: a small icon, a plain title saying what's missing, one line on what fills it, and two actions.
+
+- Tags: light, compact, flat, dashed, warm
+- Use when: Empty tables, lists and panels inside light dashboards; First-run states inside a card
+- Avoid when: Dark interfaces; Full-page onboarding that needs more than one step
+- Add: `npx kaaru add empty-state/paper`

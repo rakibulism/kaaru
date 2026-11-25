@@ -1,0 +1,10 @@
+{
+  "title": "Night",
+  "description": "Dark, roomy centered empty state: a periwinkle icon, a large light title, a short explanation and two tall actions.",
+  "useWhen": ["Empty pages and large panels on dark dashboards", "First-run states that should feel calm"],
+  "avoidWhen": ["Light interfaces", "Small cards where a centered block feels lost"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "cool", "centered"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 560, "height": 320 },
+  "source": "placeholder"
+}

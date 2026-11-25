@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, compact KPI tile: label and comparison on top, a large regular-weight figure, the change and a ten-bar history underneath.",
+  "useWhen": ["Rows of four to six KPIs on light dashboards", "When the last value matters more than the curve"],
+  "avoidWhen": ["Dark interfaces", "Metrics that need a full chart to make sense"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "warm"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 280, "height": 150 },
+  "source": "placeholder"
+}

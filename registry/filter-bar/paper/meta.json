@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, compact filter bar in a tinted strip: search field, native selects with a chevron, and a live result count on the right.",
+  "useWhen": ["Above tables and lists on light admin pages", "Two to four filters plus search"],
+  "avoidWhen": ["Dark interfaces", "Complex queries that need a filter builder"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "warm"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 900, "height": 48 },
+  "source": "placeholder"
+}

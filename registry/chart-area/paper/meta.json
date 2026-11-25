@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light area chart: the main series as an ink line over a faint warm fill, the second as a dashed gray line, with the period total set beside the title.",
+  "useWhen": ["Showing volume or revenue over weeks on light dashboards", "When the total matters as much as the shape"],
+  "avoidWhen": ["Dark interfaces", "More than two series, where stacked fills turn to mud"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "warm"] },
+  "dependencies": ["@stylexjs/stylex", "d3-shape"],
+  "preview": { "width": 560, "height": 320 },
+  "source": "placeholder"
+}

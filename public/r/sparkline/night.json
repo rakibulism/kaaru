@@ -1,0 +1,18 @@
+{
+  "id": "sparkline/night",
+  "title": "Night",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "files": [
+    {
+      "path": "sparkline/_contract.ts",
+      "content": "/** Every sparkline variant takes these props. Sized by its container. */\nexport type SparklineProps = {\n  values: number[]\n  label: string\n  /** Latest value, already formatted. */\n  current: string\n  upIsGood?: boolean\n}\n\nexport const sample: SparklineProps = {\n  values: [12, 14, 13, 17, 16, 19, 18, 22, 21, 24, 23, 27],\n  label: \"Avg. order value\",\n  current: \"$27.40\",\n  upIsGood: true,\n}\n"
+    },
+    {
+      "path": "sparkline/night.tsx",
+      "content": "import { useId } from \"react\"\nimport * as stylex from \"@stylexjs/stylex\"\nimport { area, curveMonotoneX, line } from \"d3-shape\"\n\nimport type { SparklineProps } from \"./_contract\"\n\nexport function Sparkline({ values, label, current, upIsGood = true }: SparklineProps) {\n  const id = useId()\n  const n = values.length\n  const min = Math.min(...values)\n  const max = Math.max(...values)\n  const x = (i: number) => (n <= 1 ? 50 : (i / (n - 1)) * 100)\n  const y = (v: number) => 92 - ((v - min) / (max - min || 1)) * 84\n  const first = values[0] ?? 0\n  const last = values[n - 1] ?? 0\n  const change = first ? ((last - first) / first) * 100 : 0\n  const good = change >= 0 === upIsGood\n\n  return (\n    <div {...stylex.props(styles.root)}>\n      <div {...stylex.props(styles.text)}>\n        <span {...stylex.props(styles.label)}>{label}</span>\n        <span {...stylex.props(styles.current)}>{current}</span>\n        <span {...stylex.props(styles.change, good ? styles.good : styles.bad)}>\n          {change >= 0 ? \"+\" : \"−\"}\n          {Math.abs(change).toFixed(0)}% this period\n        </span>\n      </div>\n      <svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden {...stylex.props(styles.svg)}>\n        <defs>\n          <linearGradient id={id} x1=\"0\" x2=\"0\" y1=\"0\" y2=\"1\">\n            <stop offset=\"0%\" stopColor=\"#9db4ff\" stopOpacity={0.3} />\n            <stop offset=\"100%\" stopColor=\"#9db4ff\" stopOpacity={0} />\n          </linearGradient>\n        </defs>\n        <path d={area<number>().x((_, i) => x(i)).y0(100).y1(y).curve(curveMonotoneX)(values) ?? \"\"} fill={`url(#${id})`} />\n        <path\n          d={line<number>().x((_, i) => x(i)).y(y).curve(curveMonotoneX)(values) ?? \"\"}\n          fill=\"none\"\n          stroke=\"#9db4ff\"\n          strokeWidth={1.5}\n          vectorEffect=\"non-scaling-stroke\"\n        />\n      </svg>\n    </div>\n  )\n}\n\nconst styles = stylex.create({\n  root: {\n    display: \"flex\",\n    alignItems: \"stretch\",\n    gap: 16,\n    padding: 16,\n    minWidth: 0,\n    backgroundColor: \"#17181b\",\n    borderRadius: 14,\n    color: \"#ececee\",\n    fontFamily: \"inherit\",\n  },\n  text: { display: \"flex\", flexDirection: \"column\", gap: 4, minWidth: 0 },\n  label: { fontSize: 12, color: \"#8d9098\", whiteSpace: \"nowrap\", overflow: \"hidden\", textOverflow: \"ellipsis\" },\n  current: { fontSize: 24, fontWeight: 300, letterSpacing: \"-0.02em\", lineHeight: 1.1, fontVariantNumeric: \"tabular-nums\" },\n  change: { fontSize: 11, fontVariantNumeric: \"tabular-nums\" },\n  good: { color: \"#7fd3a6\" },\n  bad: { color: \"#ff8f84\" },\n  svg: { flex: 1, minWidth: 64, height: 56, alignSelf: \"flex-end\", overflow: \"visible\" },\n})\n"
+    }
+  ]
+}

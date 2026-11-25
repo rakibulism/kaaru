@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, compact underline tabs on a hairline, with muted counts; the selected tab gets an ink underline and medium weight. Arrow keys move between tabs.",
+  "useWhen": ["Switching views of one list or table on light pages", "Five or more tabs that may scroll on phones"],
+  "avoidWhen": ["Dark interfaces", "Two-option toggles, where a switch reads better"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "underline"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 520, "height": 40 },
+  "source": "placeholder"
+}

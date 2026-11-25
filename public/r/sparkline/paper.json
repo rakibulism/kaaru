@@ -1,0 +1,18 @@
+{
+  "id": "sparkline/paper",
+  "title": "Paper",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "files": [
+    {
+      "path": "sparkline/_contract.ts",
+      "content": "/** Every sparkline variant takes these props. Sized by its container. */\nexport type SparklineProps = {\n  values: number[]\n  label: string\n  /** Latest value, already formatted. */\n  current: string\n  upIsGood?: boolean\n}\n\nexport const sample: SparklineProps = {\n  values: [12, 14, 13, 17, 16, 19, 18, 22, 21, 24, 23, 27],\n  label: \"Avg. order value\",\n  current: \"$27.40\",\n  upIsGood: true,\n}\n"
+    },
+    {
+      "path": "sparkline/paper.tsx",
+      "content": "import * as stylex from \"@stylexjs/stylex\"\nimport { curveMonotoneX, line } from \"d3-shape\"\n\nimport type { SparklineProps } from \"./_contract\"\n\nexport function Sparkline({ values, label, current, upIsGood = true }: SparklineProps) {\n  const n = values.length\n  const min = Math.min(...values)\n  const max = Math.max(...values)\n  const x = (i: number) => (n <= 1 ? 50 : (i / (n - 1)) * 100)\n  const y = (v: number) => 90 - ((v - min) / (max - min || 1)) * 80\n  const first = values[0] ?? 0\n  const last = values[n - 1] ?? 0\n  const change = first ? ((last - first) / first) * 100 : 0\n  const good = change >= 0 === upIsGood\n\n  return (\n    <div {...stylex.props(styles.root)}>\n      <div {...stylex.props(styles.top)}>\n        <span {...stylex.props(styles.label)}>{label}</span>\n        <span {...stylex.props(styles.change, good ? styles.good : styles.bad)}>\n          {change >= 0 ? \"+\" : \"−\"}\n          {Math.abs(change).toFixed(0)}%\n        </span>\n      </div>\n      <span {...stylex.props(styles.current)}>{current}</span>\n      <div {...stylex.props(styles.plot)}>\n        <svg viewBox=\"0 0 100 100\" preserveAspectRatio=\"none\" aria-hidden {...stylex.props(styles.svg)}>\n          <path\n            d={line<number>().x((_, i) => x(i)).y(y).curve(curveMonotoneX)(values) ?? \"\"}\n            fill=\"none\"\n            stroke=\"#1b1a18\"\n            strokeWidth={1.5}\n            vectorEffect=\"non-scaling-stroke\"\n          />\n        </svg>\n        <span aria-hidden {...stylex.props(styles.dot, styles.at(`${x(n - 1)}%`, `${y(last)}%`))} />\n      </div>\n    </div>\n  )\n}\n\nconst styles = stylex.create({\n  root: { display: \"flex\", flexDirection: \"column\", gap: 4, minWidth: 0, color: \"#1b1a18\", fontFamily: \"inherit\" },\n  top: { display: \"flex\", alignItems: \"baseline\", justifyContent: \"space-between\", gap: 8 },\n  label: { fontSize: 12, color: \"#8a857d\", whiteSpace: \"nowrap\", overflow: \"hidden\", textOverflow: \"ellipsis\" },\n  change: { fontSize: 11, fontWeight: 500, fontVariantNumeric: \"tabular-nums\" },\n  good: { color: \"#1f7a4d\" },\n  bad: { color: \"#b8382c\" },\n  current: { fontSize: 18, fontWeight: 400, letterSpacing: \"-0.01em\", fontVariantNumeric: \"tabular-nums\" },\n  plot: { position: \"relative\", height: 32, marginTop: 4, marginRight: 4 },\n  svg: { position: \"absolute\", inset: 0, width: \"100%\", height: \"100%\", overflow: \"visible\" },\n  dot: {\n    position: \"absolute\",\n    width: 5,\n    height: 5,\n    borderRadius: \"50%\",\n    backgroundColor: \"#1b1a18\",\n    transform: \"translate(-50%, -50%)\",\n  },\n  at: (left: string, top: string) => ({ left, top }),\n})\n"
+    }
+  ]
+}

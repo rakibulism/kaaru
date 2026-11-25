@@ -1,0 +1,54 @@
+import type { Metadata, Viewport } from "next"
+import { Geist, Geist_Mono } from "next/font/google"
+import Script from "next/script"
+
+import "./globals.css"
+import "./stylex.css"
+
+const sans = Geist({ subsets: ["latin"], variable: "--font-sans" })
+const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
+
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3272"
+
+const description =
+  "Components for AI agents. Every part comes in many looks that share one set of props, so an agent picks the look that fits and adds it with one command."
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: "Overview | Kaaru", template: "%s | Kaaru" },
+  description,
+  applicationName: "Kaaru",
+  openGraph: { type: "website", siteName: "Kaaru", title: "Kaaru: components for AI agents", description },
+  twitter: { card: "summary_large_image", title: "Kaaru: components for AI agents", description },
+  authors: [{ name: "Rakibul Islam", url: "https://rakibulism.space" }],
+  creator: "Rakibul Islam",
+  publisher: "Rakibul Islam",
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
+    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+  ],
+}
+
+// Applies a saved light/dark choice before first paint.
+const themeScript = `try{var t=localStorage.getItem("kaaru-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+      <body style={{ fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif" }}>
+        <Script id="kaaru-theme" strategy="beforeInteractive">
+          {themeScript}
+        </Script>
+        {children}
+      </body>
+    </html>
+  )
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Night",
+  "description": "Dark area chart with periwinkle and slate fills fading to nothing, and the period total set big and thin under the title.",
+  "useWhen": [
+    "Revenue or traffic hero charts on dark dashboards",
+    "Two channels compared over time"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Small cards where the fills lose their fade"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "cool",
+      "gradient-fill",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 401
+  },
+  "source": "placeholder"
+}

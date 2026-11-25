@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light column chart with thin warm-gray bars, one ink bar for the highlighted category with its value above it, dashed gridlines and a right-hand axis.",
+  "useWhen": ["Comparing up to twelve categories or periods on light dashboards", "When one bar carries the story"],
+  "avoidWhen": ["Dark interfaces", "Long category names, which need horizontal bars"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "warm"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 560, "height": 290 },
+  "source": "placeholder"
+}

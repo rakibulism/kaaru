@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, compact card frame: hairline border, small bold heading with its subtitle and an optional outlined action in the corner.",
+  "useWhen": ["Framing any dashboard block on a light canvas", "Grids of mixed content that need one consistent frame"],
+  "avoidWhen": ["Dark interfaces", "Content that should sit straight on the page without a container"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "warm"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 340, "height": 170 },
+  "source": "placeholder"
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Paper",
+  "description": "Light, compact list in a hairline card: each row leads with what happened, a colored status word and meta below, and the amount on the right.",
+  "useWhen": [
+    "To-do, alert or activity feeds on light dashboards",
+    "Side columns next to a chart or table"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Data with many columns, where a table fits better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 340
+  },
+  "source": "placeholder"
+}

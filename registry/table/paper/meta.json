@@ -1,0 +1,10 @@
+{
+  "title": "Paper",
+  "description": "Light, compact data table in a hairline card: tinted header row, 36px rows, right-aligned tabular numbers and status as a small dot with its label.",
+  "useWhen": ["Recent orders, invoices or activity on light dashboards", "Tables of up to a few hundred rows that people scan"],
+  "avoidWhen": ["Dark interfaces", "Spreadsheet-style editing or very wide data"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "warm"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 720, "height": 330 },
+  "source": "placeholder"
+}

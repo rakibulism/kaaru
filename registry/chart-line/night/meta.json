@@ -1,0 +1,30 @@
+{
+  "title": "Night",
+  "description": "Dark, roomy line chart: periwinkle main line over a muted slate comparison, with the takeaway set large and thin in the header.",
+  "useWhen": [
+    "Headline trends on dark dashboards",
+    "When the one-line insight is the story and the chart backs it up"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Dense grids where the chart must stay small"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "cool",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 391
+  },
+  "source": "placeholder"
+}

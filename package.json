@@ -1,21 +1,33 @@
 {
-  "name": "kaaru-monorepo",
+  "name": "kaaru-catalog",
+  "version": "0.0.1",
   "private": true,
-  "description": "Kaaru: a design system, component library, fonts, icon setups and agent skills, published to npm under @kaaru.",
+  "description": "Kaaru: a component library for AI agents. Many styled variants per component, picked from a manifest and copied in with one command.",
   "author": "Rakibul Islam (https://rakibulism.space)",
   "packageManager": "pnpm@11.16.0",
   "scripts": {
-    "dev": "pnpm --filter @kaaru/tokens build && pnpm --filter docs dev",
-    "build": "pnpm -r --filter './packages/*' build && pnpm --filter docs build",
-    "build:packages": "pnpm -r --filter './packages/*' build",
-    "typecheck": "pnpm -r typecheck",
-    "changeset": "changeset",
-    "version-packages": "changeset version",
-    "release": "pnpm build:packages && changeset publish"
+    "registry": "node scripts/build-registry.mjs",
+    "dev": "node scripts/build-registry.mjs && (node scripts/stylex-css.mjs --watch & next dev --turbopack -p 3272)",
+    "build": "node scripts/build-registry.mjs && node scripts/stylex-css.mjs && next build",
+    "start": "next start -p 3272",
+    "typecheck": "node scripts/build-registry.mjs && node scripts/stylex-css.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
+    "@stylexjs/stylex": "^0.19.2",
+    "d3-shape": "^3.2.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.29.0",
-    "tsup": "^8.5.0",
+    "@stylexjs/babel-plugin": "^0.19.2",
+    "@stylexjs/postcss-plugin": "^0.19.2",
+    "@types/d3-shape": "^3.1.7",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "typescript": "^5.9.0"
   }
 }

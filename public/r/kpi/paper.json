@@ -1,0 +1,19 @@
+{
+  "id": "kpi/paper",
+  "title": "Paper",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "kpi/_contract.ts",
+      "content": "/** Every KPI tile variant takes these props. */\nexport type KpiProps = {\n  label: string\n  value: string\n  unit?: string\n  /** Change vs the comparison period, in percent. Positive is up. */\n  delta: number\n  /** Whether \"up\" is good for this metric (false for refunds, wait times…). */\n  upIsGood?: boolean\n  comparison: string\n  /** Optional trend points, oldest first. */\n  trend?: number[]\n}\n\nexport const sample: KpiProps = {\n  label: \"Revenue\",\n  value: \"48,210\",\n  unit: \"USD\",\n  delta: 8.4,\n  upIsGood: true,\n  comparison: \"vs last Tuesday\",\n  trend: [31, 34, 33, 38, 36, 41, 39, 44, 43, 48],\n}\n"
+    },
+    {
+      "path": "kpi/paper.tsx",
+      "content": "import * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\nimport { ArrowDownRight01Icon, ArrowUpRight01Icon } from \"@hugeicons/core-free-icons\"\n\nimport type { KpiProps } from \"./_contract\"\n\nexport function Kpi({ label, value, unit, delta, upIsGood = true, comparison, trend }: KpiProps) {\n  const up = delta >= 0\n  const good = up === upIsGood\n  return (\n    <section {...stylex.props(styles.root)}>\n      <header {...stylex.props(styles.head)}>\n        <h2 {...stylex.props(styles.label)}>{label}</h2>\n        <p {...stylex.props(styles.comparison)}>{comparison}</p>\n      </header>\n      <div {...stylex.props(styles.figure)}>\n        <span {...stylex.props(styles.value)}>{value}</span>\n        {unit ? <span {...stylex.props(styles.unit)}>{unit}</span> : null}\n      </div>\n      <div {...stylex.props(styles.foot)}>\n        <span {...stylex.props(styles.delta, good ? styles.good : styles.bad)}>\n          <HugeiconsIcon icon={up ? ArrowUpRight01Icon : ArrowDownRight01Icon} size={14} strokeWidth={2} />\n          {Math.abs(delta).toFixed(1)}%\n        </span>\n        {trend?.length ? <Bars values={trend} /> : null}\n      </div>\n    </section>\n  )\n}\n\nfunction Bars({ values }: { values: number[] }) {\n  const max = Math.max(...values)\n  return (\n    <svg viewBox={`0 0 ${values.length * 6} 20`} width={values.length * 6} height={20} aria-hidden {...stylex.props(styles.bars)}>\n      {values.map((v, i) => {\n        const h = Math.max(2, (v / max) * 20)\n        return <rect key={i} x={i * 6} y={20 - h} width={3} height={h} rx={1} fill={i === values.length - 1 ? \"#1b1a18\" : \"#d9d4cb\"} />\n      })}\n    </svg>\n  )\n}\n\nconst styles = stylex.create({\n  root: {\n    display: \"flex\",\n    flexDirection: \"column\",\n    gap: 12,\n    padding: 16,\n    minWidth: 0,\n    backgroundColor: \"#ffffff\",\n    borderWidth: 1,\n    borderStyle: \"solid\",\n    borderColor: \"#e7e3dc\",\n    borderRadius: 10,\n    color: \"#1b1a18\",\n    fontFamily: \"inherit\",\n  },\n  head: { display: \"flex\", flexDirection: \"column\", gap: 2 },\n  label: { margin: 0, fontSize: 13, fontWeight: 500 },\n  comparison: { margin: 0, fontSize: 12, color: \"#8a857d\" },\n  figure: { display: \"flex\", alignItems: \"baseline\", gap: 6 },\n  value: { fontSize: 30, fontWeight: 400, letterSpacing: \"-0.02em\", lineHeight: 1, fontVariantNumeric: \"tabular-nums\" },\n  unit: { fontSize: 13, color: \"#8a857d\" },\n  foot: { display: \"flex\", alignItems: \"flex-end\", justifyContent: \"space-between\", gap: 12 },\n  delta: { display: \"inline-flex\", alignItems: \"center\", gap: 2, fontSize: 12, fontWeight: 500, fontVariantNumeric: \"tabular-nums\" },\n  good: { color: \"#1f7a4d\" },\n  bad: { color: \"#b8382c\" },\n  bars: { flexShrink: 0 },\n})\n"
+    }
+  ]
+}

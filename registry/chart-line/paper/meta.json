@@ -1,0 +1,31 @@
+{
+  "title": "Paper",
+  "description": "Light line chart with a hairline ink line, a dashed warm-gray comparison, dashed gridlines, a right-hand axis and a takeaway line under the plot.",
+  "useWhen": [
+    "Comparing today with a previous period on light dashboards",
+    "One to three series over time"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than three series",
+    "Fewer than five points, where a bar chart reads better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 335
+  },
+  "source": "placeholder"
+}
