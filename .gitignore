@@ -1,0 +1,11 @@
+node_modules
+dist
+.next
+out
+.vercel
+.env*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
+apps/docs/app/stylex.css
+*.log

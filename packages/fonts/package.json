@@ -1,0 +1,18 @@
+{
+  "name": "@kaaru/fonts",
+  "version": "0.0.0",
+  "description": "Open-license fonts for Kaaru with ready-to-use setup.",
+  "author": "Rakibul Islam (https://rakibulism.space)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  }
+}

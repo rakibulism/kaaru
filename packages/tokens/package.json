@@ -1,0 +1,35 @@
+{
+  "name": "@kaaru/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens for Kaaru: color, type, space, radius and density as StyleX vars, CSS variables and plain values.",
+  "author": "Rakibul Islam (https://rakibulism.space)",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.stylex": {
+      "types": "./dist/tokens.stylex.d.ts",
+      "import": "./dist/tokens.stylex.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@stylexjs/stylex": ">=0.19"
+  },
+  "devDependencies": {
+    "@stylexjs/stylex": "^0.19.2"
+  }
+}

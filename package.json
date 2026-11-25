@@ -1,0 +1,21 @@
+{
+  "name": "kaaru-monorepo",
+  "private": true,
+  "description": "Kaaru: a design system, component library, fonts, icon setups and agent skills, published to npm under @kaaru.",
+  "author": "Rakibul Islam (https://rakibulism.space)",
+  "packageManager": "pnpm@11.16.0",
+  "scripts": {
+    "dev": "pnpm --filter @kaaru/tokens build && pnpm --filter docs dev",
+    "build": "pnpm -r --filter './packages/*' build && pnpm --filter docs build",
+    "build:packages": "pnpm -r --filter './packages/*' build",
+    "typecheck": "pnpm -r typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "pnpm build:packages && changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.29.0",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.0"
+  }
+}
