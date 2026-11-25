@@ -49,15 +49,19 @@ app/                         the catalog site
 
 ## Brand
 
-The mark is a K pieced together like patchwork: the stem and upper arm in the text color, the lower arm as the swapped-in piece in thread red (`#e0603f`). It stands for what Kaaru does: one shape, parts you can swap.
+The mark is a K set from small tiles, the way Kaaru builds pages from small parts. The red tiles (`#e0603f`) are the swapped-in piece. At 32px and below it switches to a 5×5 grid so every tile stays visible.
+
+The tile grids live in `components/logo-grids.json`. `pnpm brand` redraws every file below from them, and the nav's `KaaruMark` reads the same grids.
 
 | File | Use |
 |---|---|
-| `public/brand/kaaru-icon.svg` | App icon on a dark tile (also the favicon, `app/icon.svg`) |
-| `public/brand/kaaru-icon-512.png` | 512px PNG of the icon |
+| `app/icon.svg` | Favicon (5×5 grid) |
+| `app/apple-icon.png` | 180px home-screen icon |
+| `public/brand/kaaru-icon.svg` | App icon on a dark tile (7×7 grid) |
+| `public/brand/kaaru-icon-small.svg` | App icon for 32px and below (5×5 grid) |
+| `public/brand/kaaru-icon-512.png` | 512px PNG of the app icon |
 | `public/brand/kaaru-mark-ink.svg` | Mark alone, for light backgrounds |
 | `public/brand/kaaru-mark-light.svg` | Mark alone, for dark backgrounds |
-| `app/apple-icon.png` | 180px home-screen icon |
 
 ## Adding a variant
 
