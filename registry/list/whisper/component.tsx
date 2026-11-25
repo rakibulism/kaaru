@@ -11,7 +11,7 @@ const PHONE = "@media (max-width: 860px)"
 
 const GLYPH = { critical: Alert02Icon, warning: Clock01Icon, positive: Tick02Icon, neutral: InformationCircleIcon } as const
 
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const id = useId()
   const [dismissed, setDismissed] = useState<string[]>([])
   const shown = items.filter((i) => !dismissed.includes(i.id))
@@ -42,7 +42,7 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       ) : (
         <ul {...stylex.props(styles.list)}>
           {shown.map((item) => (
-            <Row key={item.id} item={item} onDismiss={() => setDismissed((d) => [...d, item.id])} />
+            <Row key={item.id} item={item} onAction={onItemAction} onDismiss={() => setDismissed((d) => [...d, item.id])} />
           ))}
         </ul>
       )}
@@ -50,7 +50,7 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
   )
 }
 
-function Row({ item, onDismiss }: { item: ListItem; onDismiss: () => void }) {
+function Row({ item, onAction, onDismiss }: { item: ListItem; onAction?: (id: string) => void; onDismiss: () => void }) {
   const tone = item.tone ?? "neutral"
   const urgent = tone === "critical"
   return (
@@ -69,6 +69,13 @@ function Row({ item, onDismiss }: { item: ListItem; onDismiss: () => void }) {
         <p {...stylex.props(styles.itemTitle)}>{item.title}</p>
         {item.value ? <span {...stylex.props(styles.value, urgent && styles.valueUrgent)}>{item.value}</span> : null}
       </div>
+      {item.action ? (
+        <div {...stylex.props(styles.actions)}>
+          <button type="button" onClick={() => onAction?.(item.id)} {...stylex.props(styles.button, urgent ? styles.solid : styles.outline)}>
+            {item.action}
+          </button>
+        </div>
+      ) : null}
     </li>
   )
 }
@@ -157,6 +164,8 @@ const styles = stylex.create({
     outlineColor: "#1E63E0",
     outlineOffset: 2,
   },
+  actions: { display: "flex", marginTop: 8 },
+  solid: { backgroundColor: { default: "#1E63E0", ":hover": "#1A56C4" }, color: "#FFFFFF" },
   outline: { backgroundColor: { default: "#F1F1F5", ":hover": "#E7E7EE" } },
   ghost: { backgroundColor: { default: "transparent", ":hover": "rgba(255,255,255,.6)" }, color: "#2B7A4B" },
   empty: { display: "grid", justifyItems: "start", gap: 8, padding: 16, borderRadius: 18, backgroundColor: "#E3F2E8", fontSize: 13, color: "#2B7A4B" },

@@ -14,7 +14,7 @@ type Tone = NonNullable<DrawerRow["tone"]>
  * hairline fact rows (toned values get a shaped status dot), and pill buttons in the footer.
  * "inline" renders the panel in place; "modal" opens it in the top layer with a teal scrim.
  */
-export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, presentation = "modal" }: DrawerProps) {
+export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction, presentation = "modal" }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const inline = presentation === "inline"
@@ -58,7 +58,7 @@ export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primar
       {primaryAction || secondaryAction ? (
         <footer {...stylex.props(s.foot)}>
           {secondaryAction ? (
-            <button type="button" onClick={close} {...stylex.props(s.btn, s.ghost)}>
+            <button type="button" onClick={() => { onSecondaryAction?.(); onOpenChange(false) }} {...stylex.props(s.btn, s.ghost)}>
               {secondaryAction}
             </button>
           ) : null}

@@ -10,7 +10,7 @@ const PHONE = "@media (max-width: 860px)"
  * A dotted vertical stepper on frosted glass: each item is a step on a dotted spine. Critical steps get
  * a hot-pink node and a black chip; the rest a hairline chip.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const cut = title.indexOf(" ")
   const first = cut < 0 ? title : title.slice(0, cut)
   const rest = cut < 0 ? "" : title.slice(cut + 1)
@@ -43,6 +43,13 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                   {it.value ? <span {...stylex.props(styles.chip, urgent && styles.chipOn)}>{it.value}</span> : null}
                 </div>
                 <p {...stylex.props(styles.detail)}>{it.meta}</p>
+                {it.action ? (
+                  <div {...stylex.props(styles.foot)}>
+                    <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.button)}>
+                      {it.action}
+                    </button>
+                  </div>
+                ) : null}
               </div>
             </li>
           )
@@ -147,4 +154,5 @@ const styles = stylex.create({
   },
   chipOn: { backgroundColor: "#141316", borderColor: "#141316", color: "#FFFFFF" },
   detail: { margin: 0, fontSize: 14, color: "#66626C", lineHeight: 1.45 },
+  foot: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10, marginTop: 4 },
 })

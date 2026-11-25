@@ -14,7 +14,7 @@ const PHONE = "@media (max-width: 860px)"
  * (big, thin, a yellow tick when it needs action), then one quiet line. Hairline dividers;
  * each item can be dismissed. On phones it becomes a grouped list with the value on the right.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const [hidden, setHidden] = useState<string[]>([])
   const visible = items.filter((i) => !hidden.includes(i.id))
 
@@ -59,6 +59,14 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                     {urgent ? <span {...stylex.props(styles.sr)}> (needs action)</span> : null}
                   </p>
                   <p {...stylex.props(styles.detail)}>{it.meta}</p>
+                  {it.action ? (
+                    <div {...stylex.props(styles.actionRow)}>
+                      <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.rowAction)}>
+                        {it.action}
+                        <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={1.6} aria-hidden />
+                      </button>
+                    </div>
+                  ) : null}
                   <button type="button" aria-label={`Dismiss: ${it.title}`} onClick={() => setHidden((h) => [...h, it.id])} {...stylex.props(styles.dismiss)}>
                     <HugeiconsIcon icon={Cancel01Icon} size={14} strokeWidth={1.6} aria-hidden />
                   </button>
@@ -119,7 +127,7 @@ const styles = stylex.create({
     position: "relative",
     display: "grid",
     gridTemplateColumns: { default: "minmax(0, 1fr)", [PHONE]: "minmax(0, 1fr) auto" },
-    gridTemplateAreas: { default: '"label" "value" "detail"', [PHONE]: '"label value" "detail detail"' },
+    gridTemplateAreas: { default: '"label" "value" "detail" "action"', [PHONE]: '"label value" "detail detail" "action action"' },
     alignContent: "start",
     columnGap: 12,
     rowGap: { default: 8, [PHONE]: 6 },
@@ -146,6 +154,26 @@ const styles = stylex.create({
   tickGood: { backgroundColor: "#6ECC64" },
   sr: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
   detail: { gridArea: "detail", margin: 0, fontSize: { default: 13, [PHONE]: 14 }, lineHeight: 1.45, color: "#A6A3AB", fontWeight: 300, paddingRight: { default: 0, [PHONE]: 36 } },
+  actionRow: { gridArea: "action", display: "flex", minWidth: 0, paddingRight: { default: 0, [PHONE]: 36 } },
+  rowAction: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 4,
+    minHeight: { default: 28, [PHONE]: 44 },
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "#6ECC64",
+    font: "inherit",
+    fontSize: { default: 13, [PHONE]: 15 },
+    fontWeight: 500,
+    textAlign: "left",
+    textDecorationLine: { default: "none", ":hover": "underline" },
+    textUnderlineOffset: 3,
+    cursor: "pointer",
+    outlineColor: "#6ECC64",
+    outlineOffset: 2,
+  },
   // Quiet until you reach for it: faint at rest, full on hover or keyboard focus.
   dismiss: {
     position: "absolute",

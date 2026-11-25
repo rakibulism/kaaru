@@ -7,15 +7,37 @@ import { ArrowDown01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 import type { TopBarProps } from "../_contract"
 
 /** Dark top bar: workspace on the left, a glass search capsule in the middle, outline circles and a charcoal account pill on the right. */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
+  const hasNav = Boolean(nav?.length)
   return (
-    <header {...stylex.props(styles.root)}>
-      <span {...stylex.props(styles.workspace)}>{workspace}</span>
-      <label {...stylex.props(styles.search)}>
+    <header {...stylex.props(styles.root, hasNav && styles.rootWithNav)}>
+      <span {...stylex.props(styles.workspace, hasNav && styles.areaWs)}>{workspace}</span>
+      {hasNav ? (
+        <nav aria-label="Main" {...stylex.props(styles.nav)}>
+          <ul {...stylex.props(styles.navList)}>
+            {nav!.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.navItem, on && styles.navOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
+      <label {...stylex.props(styles.search, hasNav && styles.areaSearch)}>
         <HugeiconsIcon icon={Search01Icon} size={18} strokeWidth={1.5} aria-hidden />
         <input type="search" placeholder={searchPlaceholder} aria-label={searchPlaceholder} {...stylex.props(styles.input)} />
       </label>
-      <div {...stylex.props(styles.right)}>
+      <div {...stylex.props(styles.right, hasNav && styles.areaRight)}>
         {actions.map((a) => (
           <button key={a.id} type="button" aria-label={a.label} title={a.label} onClick={() => onAction?.(a.id)} {...stylex.props(styles.circle)}>
             <HugeiconsIcon icon={a.icon} size={18} strokeWidth={1.5} aria-hidden />
@@ -37,6 +59,7 @@ export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }
 
 const MID = "@media (max-width: 1100px)"
 const NARROW = "@media (max-width: 640px)"
+const NAV_ROW = "@media (max-width: 980px)"
 
 const styles = stylex.create({
   root: {
@@ -52,6 +75,45 @@ const styles = stylex.create({
     color: "#F4F4F6",
     fontFamily: "inherit",
   },
+  /** With sections, the glass tray takes the middle (current one the light pill) and search moves right; below 980 px the tray gets its own scrolling row. */
+  rootWithNav: {
+    gridTemplateColumns: { default: "auto minmax(0, 1fr) minmax(160px, 280px) auto", [NAV_ROW]: "auto minmax(0, 1fr) auto" },
+    gridTemplateAreas: { default: '"ws nav search right"', [NAV_ROW]: '"ws search right" "nav nav nav"' },
+    rowGap: 12,
+  },
+  areaWs: { gridArea: "ws" },
+  areaSearch: { gridArea: "search" },
+  areaRight: { gridArea: "right" },
+  nav: {
+    gridArea: "nav",
+    justifySelf: { default: "center", [NAV_ROW]: "stretch" },
+    minWidth: 0,
+    maxWidth: "100%",
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    borderRadius: 999,
+  },
+  navList: { display: "inline-flex", gap: 4, margin: 0, padding: 4, listStyle: "none", borderRadius: 999, backgroundColor: "rgba(24,24,27,.72)" },
+  li: { display: "flex" },
+  navItem: {
+    display: "inline-flex",
+    alignItems: "center",
+    height: 40,
+    paddingInline: { default: 18, [MID]: 13 },
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "#222226" },
+    color: { default: "#A6A6B0", ":hover": "#F4F4F6" },
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#DDF247",
+    outlineOffset: -2,
+    transitionProperty: "background-color, color",
+    transitionDuration: "160ms",
+  },
+  navOn: { backgroundColor: { default: "#F4F4F6", ":hover": "#F4F4F6" }, color: { default: "#141416", ":hover": "#141416" } },
   workspace: { fontSize: 20, fontWeight: 500, letterSpacing: "-0.03em", whiteSpace: "nowrap", display: { default: "inline", [NARROW]: "none" } },
   search: {
     boxSizing: "border-box",

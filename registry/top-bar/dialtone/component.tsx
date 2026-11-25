@@ -7,11 +7,13 @@ import { ArrowDown01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 import type { TopBarProps } from "../_contract"
 
 const NARROW = "@media (max-width: 639px)"
+const NAV_ROW = "@media (max-width: 980px)"
 
 /** Logo and workspace on the left, a translucent search pill in the middle, round glass tools on the right. */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
+  const hasNav = Boolean(nav?.length)
   return (
-    <header {...stylex.props(styles.bar)}>
+    <header {...stylex.props(styles.bar, hasNav && styles.barWithNav)}>
       <button type="button" {...stylex.props(styles.workspace)} aria-label={`Workspace: ${workspace}. Switch workspace`}>
         <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" {...stylex.props(styles.mark)}>
           <path
@@ -26,6 +28,28 @@ export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }
         <span {...stylex.props(styles.workspaceName)}>{workspace}</span>
         <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.6} aria-hidden="true" {...stylex.props(styles.chevron)} />
       </button>
+
+      {hasNav ? (
+        <nav aria-label="Modules" {...stylex.props(styles.nav)}>
+          <ul {...stylex.props(styles.navList)}>
+            {nav!.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.pill, on && styles.pillOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
 
       <label {...stylex.props(styles.search)}>
         <HugeiconsIcon icon={Search01Icon} size={18} strokeWidth={1.6} aria-hidden="true" {...stylex.props(styles.searchIcon)} />
@@ -87,6 +111,47 @@ const styles = stylex.create({
     outlineStyle: { default: "none", ":focus-visible": "solid" },
     outlineWidth: 2,
   },
+  /** With modules, the module pills sit between the workspace and search; below 980 px they take their own scrolling row. */
+  barWithNav: {
+    gridTemplateColumns: { default: "auto auto minmax(0, 1fr) auto", [NAV_ROW]: "auto minmax(0, 1fr) auto" },
+    rowGap: 12,
+  },
+  nav: {
+    gridColumn: { default: "auto", [NAV_ROW]: "1 / -1" },
+    gridRow: { default: "auto", [NAV_ROW]: "2" },
+    minWidth: 0,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    padding: 4,
+    margin: -4,
+  },
+  navList: { display: "flex", gap: 8, margin: 0, padding: 0, listStyle: "none" },
+  li: { display: "flex" },
+  /** The module menu's translucent pill, edged with a 1px light line. */
+  pill: {
+    display: "inline-flex",
+    alignItems: "center",
+    height: 40,
+    paddingInline: 16,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "rgba(255,255,255,.75)",
+    borderRadius: 999,
+    backgroundColor: { default: "rgba(255,255,255,.42)", ":hover": "rgba(255,255,255,.72)" },
+    backdropFilter: "blur(14px)",
+    color: "#0f1114",
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#0f1114",
+    outlineOffset: 2,
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "160ms",
+  },
+  pillOn: { borderColor: "#0f1114", backgroundColor: { default: "#0f1114", ":hover": "#0f1114" }, color: "#ffffff" },
   mark: { flexShrink: 0 },
   workspaceName: {
     display: { default: "inline", [NARROW]: "none" },

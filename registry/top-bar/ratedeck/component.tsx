@@ -7,19 +7,41 @@ import { ArrowDown01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 import type { TopBarProps } from "../_contract"
 
 const NARROW = "@media (max-width: 640px)"
+const NAV_ROW = "@media (max-width: 980px)"
 
 /**
  * The strip over a deep teal hero: workspace name, a frosted glass search pill, glass circle actions
  * with a coral dot for unread counts, and the signed-in person in a glass pill.
  */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
   return (
-    <header {...stylex.props(s.bar)}>
+    <header {...stylex.props(s.bar, nav?.length ? s.barWithNav : null)}>
       <button type="button" {...stylex.props(s.workspace)}>
         <span {...stylex.props(s.wsName)}>{workspace}</span>
         <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.5} aria-hidden />
       </button>
-      <label {...stylex.props(s.search)}>
+      {nav?.length ? (
+        <nav aria-label="Sections" {...stylex.props(s.nav)}>
+          <ul {...stylex.props(s.navList)}>
+            {nav.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(s.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(s.navItem, on && s.navOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
+      <label {...stylex.props(s.search, nav?.length ? s.searchInGrid : null)}>
         <HugeiconsIcon icon={Search01Icon} size={17} strokeWidth={1.5} aria-hidden {...stylex.props(s.searchIcon)} />
         <input type="search" placeholder={searchPlaceholder} aria-label={searchPlaceholder} {...stylex.props(s.input)} />
       </label>
@@ -54,7 +76,8 @@ const s = stylex.create({
   bar: {
     display: "flex",
     alignItems: "center",
-    gap: { default: 16, [NARROW]: 8 },
+    columnGap: { default: 16, [NARROW]: 8 },
+    rowGap: 12,
     width: "100%",
     minWidth: 0,
     paddingBlock: { default: 20, [NARROW]: 14 },
@@ -121,6 +144,53 @@ const s = stylex.create({
     "::placeholder": { color: "#D6EEF4" },
   },
   right: { display: "flex", alignItems: "center", gap: 6, flexShrink: 0 },
+  /** Sections as frosted glass pills over the hero, the current one a white sheet pill. Below 980 px they take their own scrolling row. */
+  /** Below 980 px the bar becomes a two-row grid so only the nav drops to its own scrolling row. */
+  /** In the two-row grid, search fills its cell instead of sizing to its input. */
+  searchInGrid: { marginInline: { default: "auto", [NAV_ROW]: 0 }, justifySelf: "stretch" },
+  barWithNav: {
+    display: { default: "flex", [NAV_ROW]: "grid" },
+    gridTemplateColumns: "minmax(0, auto) minmax(40px, 1fr) auto",
+  },
+  nav: {
+    gridColumn: { default: "auto", [NAV_ROW]: "1 / -1" },
+    gridRow: { default: "auto", [NAV_ROW]: "2" },
+    flexShrink: 1,
+    minWidth: 0,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    padding: 4,
+    margin: -4,
+  },
+  navList: { display: "flex", alignItems: "center", gap: 6, margin: 0, padding: 0, listStyle: "none" },
+  li: { display: "flex" },
+  navItem: {
+    display: "inline-flex",
+    alignItems: "center",
+    height: 40,
+    paddingInline: 16,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "rgba(255,255,255,.42)",
+    borderRadius: 999,
+    backgroundColor: { default: "rgba(255,255,255,.16)", ":hover": "rgba(255,255,255,.26)" },
+    backdropFilter: "blur(14px)",
+    color: "#FFFFFF",
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#FFFFFF",
+    outlineOffset: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "160ms",
+  },
+  navOn: {
+    borderColor: "#F9FAFA",
+    backgroundColor: { default: "#F9FAFA", ":hover": "#F9FAFA" },
+    color: "#0E1515",
+    fontWeight: 500,
+  },
   circle: {
     borderWidth: 1,
     borderStyle: "solid",

@@ -7,16 +7,39 @@ import { ArrowDown01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 import type { TopBarProps } from "../_contract"
 
 const NARROW = "@media (max-width: 640px)"
+const NAV_ROW = "@media (max-width: 900px)"
 
 /** Two floating sage pills: the workspace on the left; search, actions and the account on the right. */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
+  const hasNav = Boolean(nav?.length)
   return (
-    <header {...stylex.props(styles.bar)}>
-      <div {...stylex.props(styles.pill, styles.left)}>
-        <button type="button" onClick={() => onAction?.("workspace")} {...stylex.props(styles.workspace)}>
+    <header {...stylex.props(styles.bar, hasNav && styles.barWithNav)}>
+      <div {...stylex.props(styles.pill, styles.left, hasNav && styles.leftWithNav)}>
+        <button type="button" onClick={() => onAction?.("workspace")} {...stylex.props(styles.workspace, hasNav && styles.workspacePlain)}>
           <span {...stylex.props(styles.workspaceName)}>{workspace}</span>
           <HugeiconsIcon icon={ArrowDown01Icon} size={16} strokeWidth={1.6} aria-hidden />
         </button>
+        {hasNav ? (
+          <nav aria-label="Sections" {...stylex.props(styles.nav)}>
+            <ul {...stylex.props(styles.navList)}>
+              {nav!.map((n) => {
+                const on = n.id === activeNavId
+                return (
+                  <li key={n.id} {...stylex.props(styles.li)}>
+                    <button
+                      type="button"
+                      aria-current={on ? "page" : undefined}
+                      onClick={() => onNavigate?.(n.id)}
+                      {...stylex.props(styles.navItem, on && styles.navOn)}
+                    >
+                      {n.label}
+                    </button>
+                  </li>
+                )
+              })}
+            </ul>
+          </nav>
+        ) : null}
       </div>
       <div {...stylex.props(styles.pill, styles.right)}>
         <label {...stylex.props(styles.search)}>
@@ -72,7 +95,34 @@ const styles = stylex.create({
     minWidth: 0,
   },
   left: { flexShrink: 1 },
-  right: { flexShrink: 1 },
+  right: { flexShrink: 1, marginLeft: "auto" },
+  /** With tabs, the bar wraps on phones and the tab pill takes its own full-width row under the tools. */
+  barWithNav: { flexWrap: { default: "nowrap", [NAV_ROW]: "wrap" }, rowGap: 8 },
+  leftWithNav: { gap: 10, order: { default: 0, [NAV_ROW]: 1 }, flexBasis: { default: "auto", [NAV_ROW]: "100%" } },
+  /** Next to the tabs the workspace reads as the brand slot, so only the current tab carries the cream pill. */
+  workspacePlain: { flexShrink: 0, backgroundColor: { default: "transparent", ":hover": "rgba(120,128,100,0.10)" } },
+  nav: { minWidth: 0, overflowX: "auto", scrollbarWidth: "none", borderRadius: 999 },
+  navList: { display: "flex", gap: 2, margin: 0, padding: 0, listStyle: "none" },
+  li: { display: "flex" },
+  navItem: {
+    display: "flex",
+    alignItems: "center",
+    height: 38,
+    paddingInline: 14,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "rgba(120,128,100,0.10)" },
+    color: { default: "#545E47", ":hover": "#1E2812" },
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#1E2812",
+    outlineOffset: -2,
+    transitionProperty: "background-color, color",
+    transitionDuration: "140ms",
+  },
+  navOn: { backgroundColor: { default: "#F7F4EA", ":hover": "#F7F4EA" }, color: { default: "#1E2812", ":hover": "#1E2812" }, fontWeight: 500 },
   workspace: {
     display: "inline-flex",
     alignItems: "center",

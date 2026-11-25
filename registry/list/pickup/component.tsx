@@ -11,7 +11,7 @@ const PHONE = "@media (max-width: 599px)"
 const ICON = { critical: Alert02Icon, warning: Clock01Icon, positive: CheckmarkCircle02Icon, neutral: InformationCircleIcon } as const
 
 /** Tiled to-do rows in a frosted glass card: a round tone icon, the item and its meta, the value on the right. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -29,7 +29,7 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
         {items.map((it: ListItem) => {
           const tone = it.tone ?? "neutral"
           return (
-            <li key={it.id} {...stylex.props(styles.row)}>
+            <li key={it.id} {...stylex.props(styles.row, !!it.action && styles.rowWithAction)}>
               <span aria-hidden {...stylex.props(styles.icon, tone === "critical" && styles.iconHot, tone === "positive" && styles.iconOk)}>
                 <HugeiconsIcon icon={ICON[tone]} size={18} strokeWidth={1.6} />
               </span>
@@ -38,6 +38,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                 <p {...stylex.props(styles.meta)}>{it.meta}</p>
               </div>
               {it.value ? <span {...stylex.props(styles.value, tone === "critical" && styles.valueHot)}>{it.value}</span> : <span />}
+              {it.action ? (
+                <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.rowAction)}>
+                  {it.action}
+                </button>
+              ) : null}
             </li>
           )
         })}
@@ -100,6 +105,34 @@ const styles = stylex.create({
     borderWidth: 1,
     borderStyle: "solid",
     borderColor: "rgba(31,32,29,.05)",
+  },
+  rowWithAction: {
+    gridTemplateColumns: { default: "40px minmax(0, 1fr) auto auto", [PHONE]: "36px minmax(0, 1fr) auto" },
+  },
+  // The navy solid button the source used for "Call back".
+  rowAction: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+    // Phones: the button drops under the text so the title keeps its width.
+    gridColumn: { default: "auto", [PHONE]: "2 / -1" },
+    justifySelf: { default: "auto", [PHONE]: "start" },
+    height: 40,
+    paddingInline: 16,
+    borderWidth: 0,
+    borderRadius: 12,
+    backgroundColor: { default: "#0E2440", ":hover": "#14304F" },
+    color: "#FFFFFF",
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#CC4808",
+    outlineOffset: 2,
+    transitionProperty: "background-color, transform",
+    transitionDuration: "120ms",
+    transform: { default: null, ":active": "scale(.98)" },
   },
   icon: {
     display: "grid",

@@ -14,7 +14,7 @@ const SR: Record<Tone, string> = { critical: "Urgent", warning: "Warning", posit
  * Alerts on a paper card: each row leads with a round icon badge (solid coral when urgent),
  * a medium title, a muted detail line, and its figure on the right.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(s.card)}>
       <header {...stylex.props(s.head)}>
@@ -40,6 +40,13 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
               <div {...stylex.props(s.text)}>
                 <p {...stylex.props(s.itemTitle)}>{it.title}</p>
                 <p {...stylex.props(s.detail)}>{it.meta}</p>
+                {it.action ? (
+                  <div {...stylex.props(s.foot)}>
+                    <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(s.btn)}>
+                      {it.action}
+                    </button>
+                  </div>
+                ) : null}
               </div>
               {it.value ? <span {...stylex.props(s.value)}>{it.value}</span> : null}
             </li>
@@ -121,6 +128,7 @@ const s = stylex.create({
   text: { display: "grid", gap: 4, flexGrow: 1, minWidth: 0 },
   itemTitle: { margin: 0, fontSize: 15, fontWeight: 500 },
   detail: { margin: 0, fontSize: 13, color: "#556265" },
+  foot: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, marginTop: 4 },
   value: { flexShrink: 0, paddingTop: 2, fontSize: 15, fontWeight: 500, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
   sr: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
 })

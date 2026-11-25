@@ -5,7 +5,7 @@
   "avoidWhen": ["Light interfaces", "Items with long descriptions, since meta stays on one line"],
   "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "rounded", "thin-type"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 440, "height": 500 },
+  "preview": { "width": 440, "height": 648 },
   "fonts": ["Urbanist"],
   "source": "partyline"
 }

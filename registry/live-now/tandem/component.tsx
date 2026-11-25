@@ -19,6 +19,25 @@ function Spark({ values, width, height }: { values: number[]; width: number; hei
   )
 }
 
+/** Usage against a limit: a white bar on a faint track, with a notch at 80%. */
+function Meter({ label, limit, wide }: { label: string; limit: NonNullable<LiveItem["limit"]>; wide?: boolean }) {
+  if (!(limit.max > 0)) return null
+  const pct = Math.max(0, Math.min(100, (limit.value / limit.max) * 100))
+  return (
+    <div
+      role="meter"
+      aria-label={`${label}: ${limit.value} of ${limit.max}`}
+      aria-valuemin={0}
+      aria-valuemax={limit.max}
+      aria-valuenow={limit.value}
+      {...stylex.props(s.track, wide && s.trackHero)}
+    >
+      <span {...stylex.props(s.bar, s.w(`${pct}%`))} />
+      <span aria-hidden {...stylex.props(s.mark)} />
+    </div>
+  )
+}
+
 /** Tone as a shape as well as a color: round lime, yellow ring, violet square. */
 function ToneDot({ tone }: { tone?: LiveItem["tone"] }) {
   if (!tone || tone === "neutral") return null
@@ -51,6 +70,7 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
             {hero.unit ? ` · ${hero.unit}` : ""}
           </p>
           {hero.trend?.length ? <Spark values={hero.trend} width={168} height={34} /> : null}
+          {hero.limit ? <Meter label={hero.label} limit={hero.limit} wide /> : null}
         </div>
       ) : null}
       {rest.length ? (
@@ -62,6 +82,7 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
                 {it.label}
               </p>
               <p {...stylex.props(s.value)}>{it.value}</p>
+              {it.limit ? <Meter label={it.label} limit={it.limit} /> : null}
               {it.unit ? <p {...stylex.props(s.sub)}>{it.unit}</p> : null}
               {it.trend?.length ? <Spark values={it.trend} width={84} height={22} /> : null}
             </li>
@@ -134,6 +155,11 @@ const s = stylex.create({
   label: { display: "inline-flex", alignItems: "center", gap: 6, margin: 0, fontSize: 14, color: "#FFFFFF" },
   value: { margin: 0, fontSize: 26, fontWeight: 300, letterSpacing: "-0.02em", lineHeight: 1.05, fontVariantNumeric: "tabular-nums" },
   sub: { margin: 0, fontSize: 13, color: "rgba(255,255,255,.8)" },
+  track: { position: "relative", height: 6, minWidth: 0, borderRadius: 999, backgroundColor: "rgba(255,255,255,.16)", overflow: "hidden" },
+  trackHero: { width: 168, maxWidth: "100%" },
+  bar: { position: "absolute", insetBlock: 0, left: 0, borderRadius: 999, backgroundColor: "#FFFFFF" },
+  w: (w: string) => ({ width: w }),
+  mark: { position: "absolute", insetBlock: 0, left: "80%", width: 2, backgroundColor: "#0E1F28" },
   tone: { width: 7, height: 7, flexShrink: 0, borderRadius: 999 },
   positive: { backgroundColor: "#90FF00" },
   warning: { borderWidth: 1.5, borderStyle: "solid", borderColor: "#FFCB2E" },

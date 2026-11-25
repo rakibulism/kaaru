@@ -12,6 +12,7 @@ export type DrawerProps = {
   primaryAction?: string
   secondaryAction?: string
   onPrimaryAction?: () => void
+  onSecondaryAction?: () => void
   /**
    * "modal" (default) opens over the page with the native <dialog> top layer.
    * "inline" renders the panel in place, for previews and docs.

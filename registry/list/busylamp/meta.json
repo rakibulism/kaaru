@@ -5,7 +5,7 @@
   "avoidWhen": ["Dark interfaces", "Long feeds of twenty or more items"],
   "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "round", "two-tone", "geometric"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 440, "height": 480 },
+  "preview": { "width": 440, "height": 630 },
   "fonts": ["Urbanist"],
   "source": "busylamp"
 }

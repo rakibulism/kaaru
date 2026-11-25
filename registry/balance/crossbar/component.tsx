@@ -10,7 +10,7 @@ const PHONE = "@media (max-width: 720px)"
  * The page's one hero: a blue-to-cyan-to-yellow panel. White type on the blue upper part,
  * frosted white tiles with ink type on the light lower part.
  */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, runwayDays, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const pct = usage ? Math.min(1, usage.value / (usage.max || 1)) : 0
   return (
     <section {...stylex.props(styles.card)}>
@@ -22,7 +22,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
         {primaryAction || secondaryAction ? (
           <div {...stylex.props(styles.actions)}>
             {secondaryAction ? (
-              <button type="button" {...stylex.props(styles.btn, styles.chip)}>
+              <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.chip)}>
                 {secondaryAction}
               </button>
             ) : null}
@@ -37,7 +37,10 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
 
       <div {...stylex.props(styles.hero)}>
         <p {...stylex.props(styles.amount)}>{balance}</p>
-        <p {...stylex.props(styles.runway)}>{runway}</p>
+        <p {...stylex.props(styles.runway)}>
+          {runwayDays ? <span {...stylex.props(styles.badge)}>~{Math.round(runwayDays.value)} days</span> : null}
+          {runway}
+        </p>
       </div>
 
       {autoTopUp ? (
@@ -121,7 +124,8 @@ const styles = stylex.create({
     fontVariantNumeric: "tabular-nums",
     overflowWrap: "anywhere",
   },
-  runway: { margin: 0, fontSize: 14, color: "#EAF0FF" },
+  runway: { margin: 0, display: "flex", alignItems: "center", flexWrap: "wrap", gap: 8, fontSize: 14, color: "#EAF0FF" },
+  badge: { display: "inline-flex", alignItems: "center", height: 28, paddingInline: 12, borderRadius: 999, backgroundColor: "#161616", color: "#FFFFFF", fontSize: 13, fontWeight: 500, whiteSpace: "nowrap" },
   callout: {
     display: "flex",
     flexWrap: "wrap",

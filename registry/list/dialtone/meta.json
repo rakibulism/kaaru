@@ -5,7 +5,7 @@
   "avoidWhen": ["Long scrolling feeds", "Dark interfaces"],
   "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "borderless", "hairline", "chip"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 400, "height": 440 },
+  "preview": { "width": 400, "height": 559 },
   "fonts": ["Urbanist"],
   "source": "dialtone"
 }

@@ -11,7 +11,7 @@ type Tone = NonNullable<ListItem["tone"]>
 const ICON: Record<Tone, IconSvgElement> = { critical: Alert02Icon, warning: Clock01Icon, neutral: InformationCircleIcon, positive: Tick02Icon }
 
 /** The sky card: the most urgent item as a big lead with its figure, the rest on a frosted column. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const [lead, ...rest] = items
   return (
     <section {...stylex.props(styles.card)}>
@@ -32,6 +32,12 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
             {lead.value ? <p {...stylex.props(styles.figure)}>{lead.value}</p> : null}
           </div>
         ) : null}
+        {lead?.action ? (
+          <button type="button" onClick={() => onItemAction?.(lead.id)} {...stylex.props(styles.leadAction)}>
+            <HugeiconsIcon icon={ArrowRight01Icon} size={18} strokeWidth={1.6} aria-hidden />
+            {lead.action}
+          </button>
+        ) : null}
       </div>
 
       {rest.length ? (
@@ -48,8 +54,8 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
           <ul {...stylex.props(styles.list)}>
             {rest.map((it) => {
               const tone = it.tone ?? "neutral"
-              return (
-                <li key={it.id} {...stylex.props(styles.row)}>
+              const body = (
+                <>
                   <span {...stylex.props(styles.icon, ICON_STYLE[tone])}>
                     <HugeiconsIcon icon={ICON[tone]} size={17} strokeWidth={1.6} aria-hidden />
                   </span>
@@ -58,6 +64,18 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                     <span {...stylex.props(styles.rowMeta)}>{it.meta}</span>
                   </span>
                   {it.value ? <span {...stylex.props(styles.rowFig)}>{it.value}</span> : null}
+                </>
+              )
+              return (
+                <li key={it.id}>
+                  {it.action ? (
+                    <button type="button" title={it.action} onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.row, styles.rowBtn)}>
+                      {body}
+                      <span {...stylex.props(styles.sr)}>{it.action}</span>
+                    </button>
+                  ) : (
+                    <div {...stylex.props(styles.row)}>{body}</div>
+                  )}
                 </li>
               )
             })}
@@ -138,6 +156,43 @@ const styles = stylex.create({
     backgroundColor: { default: "transparent", ":hover": "rgba(255,255,255,.85)" },
     transitionProperty: "background-color",
     transitionDuration: "160ms",
+  },
+  rowBtn: {
+    boxSizing: "border-box",
+    width: "100%",
+    margin: 0,
+    borderWidth: 0,
+    color: "inherit",
+    font: "inherit",
+    textAlign: "left",
+    cursor: "pointer",
+    outlineColor: "#111111",
+    outlineOffset: -2,
+    transform: { default: null, ":active": "scale(.99)" },
+  },
+  sr: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
+  leadAction: {
+    alignSelf: "flex-start",
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 7,
+    height: { default: 44, "@media (max-width: 860px)": 48 },
+    paddingInline: 18,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "#DCFF44", ":hover": "#CFF22F" },
+    color: "#111111",
+    font: "inherit",
+    fontSize: 15,
+    fontWeight: 500,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#111111",
+    outlineOffset: 2,
+    transitionProperty: "background-color, transform",
+    transitionDuration: "160ms",
+    transform: { default: null, ":active": "scale(.97)" },
   },
   icon: { display: "inline-grid", placeItems: "center", width: 36, height: 36, flexShrink: 0, borderRadius: 999 },
   critical: { backgroundColor: "#FCE3DE", color: "#B42318" },

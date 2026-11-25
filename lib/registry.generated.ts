@@ -419,7 +419,7 @@ export const categories: Category[] = [
     "title": "Top bars",
     "group": "Layout",
     "description": "The strip above the page: workspace, search, alerts and the signed-in person.",
-    "props": "export type TopBarAction = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TopBarProps = {\n  /** Workspace or account name, often with a switcher. */\n  workspace: string\n  searchPlaceholder: string\n  actions: TopBarAction[]\n  user: { name: string; role: string; avatar: string }\n  onAction?: (id: string) => void\n}",
+    "props": "export type TopBarAction = { id: string; label: string; icon: IconSvgElement; badge?: number }\n\nexport type TopBarNavItem = { id: string; label: string }\n\nexport type TopBarProps = {\n  /** Workspace or account name, often with a switcher. */\n  workspace: string\n  searchPlaceholder: string\n  actions: TopBarAction[]\n  user: { name: string; role: string; avatar: string }\n  onAction?: (id: string) => void\n  /** Optional section links. Variants with in-bar nav show them; others ignore them. */\n  nav?: TopBarNavItem[]\n  activeNavId?: string\n  onNavigate?: (id: string) => void\n}",
     "variants": [
       "top-bar/airtime",
       "top-bar/busylamp",
@@ -511,7 +511,7 @@ export const categories: Category[] = [
     "title": "Drawers",
     "group": "Layout",
     "description": "A side panel or bottom sheet that opens with the details behind a number.",
-    "props": "export type DrawerRow = { id: string; label: string; value: string; tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\" }\n\nexport type DrawerProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  subtitle: string\n  /** A short paragraph that leads the panel. */\n  lede?: string\n  rows: DrawerRow[]\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "props": "export type DrawerRow = { id: string; label: string; value: string; tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\" }\n\nexport type DrawerProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  subtitle: string\n  /** A short paragraph that leads the panel. */\n  lede?: string\n  rows: DrawerRow[]\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  onSecondaryAction?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
     "variants": [
       "drawer/airtime",
       "drawer/backhaul",
@@ -685,7 +685,7 @@ export const categories: Category[] = [
     "title": "Live strips",
     "group": "Data",
     "description": "A few numbers that are changing right now.",
-    "props": "export type LiveItem = {\n  id: string\n  label: string\n  value: string\n  unit?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** Recent values, oldest first, for a tiny trace. */\n  trend?: number[]\n}\n\nexport type LiveNowProps = {\n  title: string\n  subtitle: string\n  items: LiveItem[]\n}",
+    "props": "export type LiveItem = {\n  id: string\n  label: string\n  value: string\n  unit?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** Recent values, oldest first, for a tiny trace. */\n  trend?: number[]\n  /** The value against a limit, for variants that draw a bar or ring, e.g. 142 of 200 channels. */\n  limit?: { value: number; max: number }\n}\n\nexport type LiveNowProps = {\n  title: string\n  subtitle: string\n  items: LiveItem[]\n}",
     "variants": [
       "live-now/busylamp",
       "live-now/crossbar",
@@ -707,7 +707,7 @@ export const categories: Category[] = [
     "title": "Balances",
     "group": "Data",
     "description": "Prepaid credit or wallet, what it lasts, and the top-up rules.",
-    "props": "export type BalanceProps = {\n  title: string\n  subtitle: string\n  /** Formatted amount, e.g. \"$1,284.50\". */\n  balance: string\n  /** What the balance means in plain words, e.g. \"Lasts about 12 days at this week's usage\". */\n  runway: string\n  autoTopUp?: { enabled: boolean; threshold: string; amount: string }\n  /** Spend so far against a cap, if there is one. */\n  usage?: { label: string; value: number; max: number; caption: string }\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n}",
+    "props": "export type BalanceProps = {\n  title: string\n  subtitle: string\n  /** Formatted amount, e.g. \"$1,284.50\". */\n  balance: string\n  /** What the balance means in plain words, e.g. \"Lasts about 12 days at this week's usage\". */\n  runway: string\n  /** The same runway as a number, for variants that draw it, e.g. 12 of a 30-day month. */\n  runwayDays?: { value: number; max: number }\n  autoTopUp?: { enabled: boolean; threshold: string; amount: string }\n  /** Spend so far against a cap, if there is one. */\n  usage?: { label: string; value: number; max: number; caption: string }\n  primaryAction?: string\n  secondaryAction?: string\n  onPrimaryAction?: () => void\n  onSecondaryAction?: () => void\n}",
     "variants": [
       "balance/airtime",
       "balance/busylamp",
@@ -758,7 +758,7 @@ export const categories: Category[] = [
     "title": "Lists",
     "group": "Data",
     "description": "A short, scannable feed of items that need a look.",
-    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n}\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n}",
+    "props": "export type ListItem = {\n  id: string\n  title: string\n  meta: string\n  value?: string\n  tone?: \"positive\" | \"warning\" | \"critical\" | \"neutral\"\n  /** A short button label for this row, e.g. \"Call back\" or \"Fix\". */\n  action?: string\n}\n\nexport type ListProps = {\n  title: string\n  subtitle: string\n  items: ListItem[]\n  action?: string\n  onAction?: () => void\n  /** Called with the item id when a row's own action is pressed. */\n  onItemAction?: (id: string) => void\n}",
     "variants": [
       "list/airtime",
       "list/backhaul",
@@ -1689,7 +1689,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 1200,
-      "height": 86
+      "height": 88
     },
     "fonts": [
       "Urbanist"
@@ -8040,7 +8040,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 900,
-      "height": 104
+      "height": 128
     },
     "fonts": [
       "Outfit"
@@ -8189,7 +8189,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 420,
-      "height": 340
+      "height": 427
     },
     "fonts": [
       "Urbanist"
@@ -8299,7 +8299,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 960,
-      "height": 238
+      "height": 252
     },
     "source": "ringback",
     "fonts": [
@@ -8334,7 +8334,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 900,
-      "height": 243
+      "height": 257
     },
     "fonts": [
       "Lexend"
@@ -8370,7 +8370,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 520,
-      "height": 446
+      "height": 470
     },
     "source": "tandem",
     "fonts": [
@@ -8443,7 +8443,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 720,
-      "height": 230
+      "height": 253
     },
     "fonts": [
       "Figtree"
@@ -8743,7 +8743,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 400,
-      "height": 460
+      "height": 470
     },
     "fonts": [
       "Outfit"
@@ -8781,7 +8781,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 400,
-      "height": 520
+      "height": 600
     },
     "source": "offhook",
     "fonts": [
@@ -8890,7 +8890,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 520,
-      "height": 330
+      "height": 410
     },
     "fonts": [
       "Lexend"
@@ -9683,7 +9683,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 460,
-      "height": 420
+      "height": 514
     },
     "fonts": [
       "Outfit"
@@ -9759,7 +9759,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 440,
-      "height": 480
+      "height": 630
     },
     "fonts": [
       "Urbanist"
@@ -9834,7 +9834,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 400,
-      "height": 440
+      "height": 559
     },
     "fonts": [
       "Urbanist"
@@ -9872,7 +9872,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 440,
-      "height": 440
+      "height": 512
     },
     "source": "hookflash",
     "fonts": [
@@ -9912,7 +9912,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 1200,
-      "height": 420
+      "height": 445
     },
     "fonts": [
       "Urbanist"
@@ -10139,7 +10139,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 460,
-      "height": 560
+      "height": 628
     },
     "source": "offhook",
     "fonts": [
@@ -10176,7 +10176,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 440,
-      "height": 500
+      "height": 648
     },
     "fonts": [
       "Urbanist"
@@ -10214,7 +10214,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 1200,
-      "height": 253
+      "height": 285
     },
     "fonts": [
       "Urbanist"
@@ -10249,7 +10249,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 460,
-      "height": 480
+      "height": 613
     },
     "fonts": [
       "Urbanist"
@@ -10360,7 +10360,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 440,
-      "height": 480
+      "height": 594
     },
     "source": "ratedeck",
     "fonts": [
@@ -10398,7 +10398,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 520,
-      "height": 440
+      "height": 441
     },
     "source": "ringback",
     "fonts": [
@@ -10435,7 +10435,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 420,
-      "height": 520
+      "height": 587
     },
     "fonts": [
       "Urbanist"
@@ -10472,7 +10472,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 420,
-      "height": 577
+      "height": 591
     },
     "fonts": [
       "Lexend"
@@ -10510,7 +10510,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 460,
-      "height": 440
+      "height": 521
     },
     "source": "tandem",
     "fonts": [
@@ -10548,7 +10548,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 900,
-      "height": 341
+      "height": 430
     },
     "source": "trunkcall",
     "fonts": [
@@ -10586,7 +10586,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 640,
-      "height": 447
+      "height": 543
     },
     "source": "trunkcall",
     "fonts": [
@@ -10622,7 +10622,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 560,
-      "height": 543
+      "height": 565
     },
     "source": "wallboard",
     "fonts": [
@@ -10698,7 +10698,7 @@ export const variants: Variant[] = [
     ],
     "preview": {
       "width": 420,
-      "height": 560
+      "height": 673
     },
     "fonts": [
       "Figtree"

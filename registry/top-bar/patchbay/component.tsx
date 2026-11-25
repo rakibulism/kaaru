@@ -12,10 +12,31 @@ const NARROW = "@media (max-width: 860px)"
  * The header straight on the canvas with no bar behind it: wordmark left, then round hairline
  * buttons (search, alerts) and the signed-in person on the right.
  */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
   return (
-    <header {...stylex.props(styles.bar)}>
+    <header {...stylex.props(styles.bar, nav?.length ? styles.barWithNav : null)}>
       <span {...stylex.props(styles.word)}>{workspace}</span>
+      {nav?.length ? (
+        <nav aria-label="Sections" {...stylex.props(styles.nav)}>
+          <ul {...stylex.props(styles.navList)}>
+            {nav.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.pill, on && styles.pillOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
       <div {...stylex.props(styles.right)}>
         <button type="button" aria-label={searchPlaceholder} title={searchPlaceholder} onClick={() => onAction?.("search")} {...stylex.props(styles.circle)}>
           <HugeiconsIcon icon={Search01Icon} size={18} strokeWidth={1.6} aria-hidden />
@@ -49,7 +70,8 @@ const styles = stylex.create({
   bar: {
     display: "flex",
     alignItems: "center",
-    gap: { default: 28, [NARROW]: 12 },
+    columnGap: { default: 28, [NARROW]: 12 },
+    rowGap: 12,
     width: "100%",
     boxSizing: "border-box",
     minWidth: 0,
@@ -69,6 +91,44 @@ const styles = stylex.create({
     overflow: "hidden",
     textOverflow: "ellipsis",
   },
+  /** Sections as hairline capsules in a row, the current one a solid black pill. On phones they take their own scrolling row. */
+  barWithNav: {
+    display: { default: "flex", [NARROW]: "grid" },
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+  },
+  nav: {
+    gridColumn: { default: "auto", [NARROW]: "1 / -1" },
+    gridRow: { default: "auto", [NARROW]: "2" },
+    flexShrink: 1,
+    minWidth: 0,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    padding: 4,
+    margin: -4,
+  },
+  navList: { display: "flex", alignItems: "center", gap: 6, margin: 0, padding: 0, listStyle: "none" },
+  li: { display: "flex" },
+  pill: {
+    display: "inline-flex",
+    alignItems: "center",
+    height: 40,
+    paddingInline: 18,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "#D6D2DA",
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "rgba(20,19,22,.05)" },
+    color: "#141316",
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#D42E74",
+    outlineOffset: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "140ms",
+  },
+  pillOn: { borderColor: "#141316", backgroundColor: { default: "#141316", ":hover": "#141316" }, color: "#FFFFFF" },
   right: { display: "flex", alignItems: "center", gap: 8, marginLeft: "auto", flexShrink: 0 },
   circle: {
     position: "relative",

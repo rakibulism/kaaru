@@ -12,7 +12,7 @@ const iconFor = (tone: ListItem["tone"]) =>
   tone === "critical" || tone === "warning" ? Alert02Icon : tone === "positive" ? Tick02Icon : InformationCircleIcon
 
 /** A dark card of field-tile rows: a round icon, the item and its meta, and the value as a chip on the right. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -28,6 +28,12 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
             <div {...stylex.props(styles.main)}>
               <p {...stylex.props(styles.itemTitle)}>{it.title}</p>
               <p {...stylex.props(styles.meta)}>{it.meta}</p>
+              {it.action ? (
+                <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.link, styles.rowLink)}>
+                  {it.action}
+                  <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={1.6} aria-hidden />
+                </button>
+              ) : null}
             </div>
             {it.value ? <span {...stylex.props(styles.chip, styles[it.tone ?? "neutral"])}>{it.value}</span> : null}
           </li>
@@ -113,4 +119,5 @@ const styles = stylex.create({
     outlineColor: "#6ECC64",
     outlineOffset: 2,
   },
+  rowLink: { justifySelf: "start", minHeight: { default: 28, [PHONE]: 44 }, fontSize: { default: 13, [PHONE]: 15 } },
 })

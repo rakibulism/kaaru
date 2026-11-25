@@ -5,7 +5,7 @@
   "avoidWhen": ["Serious admin tools where a pastel gradient reads as playful", "Long feeds, where the rail gets tall"],
   "tags": { "theme": "dark", "density": "comfortable", "style": ["gradient", "pastel", "timeline", "soft"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 460, "height": 420 },
+  "preview": { "width": 460, "height": 514 },
   "fonts": ["Outfit"],
   "source": "airtime"
 }

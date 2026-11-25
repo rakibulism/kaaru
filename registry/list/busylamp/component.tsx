@@ -10,7 +10,7 @@ type Tone = NonNullable<ListItem["tone"]>
 const ICON = { critical: Alert02Icon, warning: Alert02Icon, positive: Tick02Icon, neutral: InformationCircleIcon }
 
 /** "Needs attention" card: round tone icons, bold titles with gray detail, an ink count tag. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const i = title.indexOf(" ")
   const head = i < 0 ? title : title.slice(0, i)
   const rest = i < 0 ? "" : title.slice(i)
@@ -44,6 +44,17 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
               <div {...stylex.props(styles.text)}>
                 <p {...stylex.props(styles.itemTitle)}>{it.title}</p>
                 <p {...stylex.props(styles.detail)}>{it.meta}</p>
+                {it.action ? (
+                  <div {...stylex.props(styles.actions)}>
+                    <button
+                      type="button"
+                      onClick={() => onItemAction?.(it.id)}
+                      {...stylex.props(styles.rowBtn, tone === "critical" ? styles.rowBtnInk : styles.rowBtnOutline)}
+                    >
+                      {it.action}
+                    </button>
+                  </div>
+                ) : null}
               </div>
               {it.value ? <span {...stylex.props(styles.value)}>{it.value}</span> : null}
             </li>
@@ -122,5 +133,30 @@ const styles = stylex.create({
   text: { display: "grid", gap: 4, minWidth: 0 },
   itemTitle: { margin: 0, fontSize: 15, fontWeight: 700, lineHeight: 1.3, letterSpacing: "-0.005em" },
   detail: { margin: 0, fontSize: 13.5, lineHeight: 1.4, color: "#5D5F66" },
+  actions: { display: "flex", alignItems: "center", gap: 6, marginTop: 6 },
+  rowBtn: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    height: { default: 32, "@media (max-width: 860px)": 44 },
+    paddingInline: 14,
+    borderWidth: 0,
+    borderStyle: "solid",
+    borderColor: "transparent",
+    borderRadius: 999,
+    font: "inherit",
+    fontSize: 13,
+    fontWeight: 600,
+    letterSpacing: "0.005em",
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#111214",
+    outlineOffset: 2,
+    transitionProperty: "background-color, transform",
+    transitionDuration: "120ms",
+    transform: { default: null, ":active": "scale(0.97)" },
+  },
+  rowBtnInk: { backgroundColor: { default: "#111214", ":hover": "#2A2C31" }, color: "#FFFFFF" },
+  rowBtnOutline: { borderWidth: 1, borderColor: "#DCDDE0", backgroundColor: { default: "transparent", ":hover": "#F0F0F1" }, color: "#111214" },
   value: { paddingTop: 1, fontSize: 15, fontWeight: 700, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
 })

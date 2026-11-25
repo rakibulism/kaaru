@@ -174,6 +174,8 @@ The strip above the page: workspace, search, alerts and the signed-in person.
 ```ts
 export type TopBarAction = { id: string; label: string; icon: IconSvgElement; badge?: number }
 
+export type TopBarNavItem = { id: string; label: string }
+
 export type TopBarProps = {
   /** Workspace or account name, often with a switcher. */
   workspace: string
@@ -181,6 +183,10 @@ export type TopBarProps = {
   actions: TopBarAction[]
   user: { name: string; role: string; avatar: string }
   onAction?: (id: string) => void
+  /** Optional section links. Variants with in-bar nav show them; others ignore them. */
+  nav?: TopBarNavItem[]
+  activeNavId?: string
+  onNavigate?: (id: string) => void
 }
 ```
 
@@ -885,6 +891,7 @@ export type DrawerProps = {
   primaryAction?: string
   secondaryAction?: string
   onPrimaryAction?: () => void
+  onSecondaryAction?: () => void
   /**
    * "modal" (default) opens over the page with the native <dialog> top layer.
    * "inline" renders the panel in place, for previews and docs.
@@ -2114,6 +2121,8 @@ export type LiveItem = {
   tone?: "positive" | "warning" | "critical" | "neutral"
   /** Recent values, oldest first, for a tiny trace. */
   trend?: number[]
+  /** The value against a limit, for variants that draw a bar or ring, e.g. 142 of 200 channels. */
+  limit?: { value: number; max: number }
 }
 
 export type LiveNowProps = {
@@ -2265,12 +2274,15 @@ export type BalanceProps = {
   balance: string
   /** What the balance means in plain words, e.g. "Lasts about 12 days at this week's usage". */
   runway: string
+  /** The same runway as a number, for variants that draw it, e.g. 12 of a 30-day month. */
+  runwayDays?: { value: number; max: number }
   autoTopUp?: { enabled: boolean; threshold: string; amount: string }
   /** Spend so far against a cap, if there is one. */
   usage?: { label: string; value: number; max: number; caption: string }
   primaryAction?: string
   secondaryAction?: string
   onPrimaryAction?: () => void
+  onSecondaryAction?: () => void
 }
 ```
 
@@ -2640,6 +2652,8 @@ export type ListItem = {
   meta: string
   value?: string
   tone?: "positive" | "warning" | "critical" | "neutral"
+  /** A short button label for this row, e.g. "Call back" or "Fix". */
+  action?: string
 }
 
 export type ListProps = {
@@ -2648,6 +2662,8 @@ export type ListProps = {
   items: ListItem[]
   action?: string
   onAction?: () => void
+  /** Called with the item id when a row's own action is pressed. */
+  onItemAction?: (id: string) => void
 }
 ```
 

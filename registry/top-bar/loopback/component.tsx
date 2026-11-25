@@ -8,7 +8,7 @@ import type { TopBarProps } from "../_contract"
 
 const NARROW = "@media (max-width: 860px)"
 
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
   return (
     <header {...stylex.props(styles.bar)}>
       <button type="button" onClick={() => onAction?.("workspace")} {...stylex.props(styles.account)}>
@@ -16,6 +16,28 @@ export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }
         <span {...stylex.props(styles.accountName)}>{workspace}</span>
         <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.6} aria-hidden />
       </button>
+
+      {nav?.length ? (
+        <nav aria-label="Sections" {...stylex.props(styles.nav)}>
+          <ul {...stylex.props(styles.group)}>
+            {nav.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.item, on && styles.itemOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
 
       <div {...stylex.props(styles.right)}>
         <label {...stylex.props(styles.search)}>
@@ -44,10 +66,12 @@ const styles = stylex.create({
   bar: {
     boxSizing: "border-box",
     width: "100%",
-    display: "flex",
+    display: "grid",
+    gridTemplateColumns: { default: "auto minmax(0, 1fr) auto", [NARROW]: "minmax(0, 1fr) auto" },
+    gridTemplateAreas: { default: '"ws nav right"', [NARROW]: '"ws right" "nav nav"' },
     alignItems: "center",
-    justifyContent: "space-between",
-    gap: 12,
+    columnGap: { default: 24, [NARROW]: 12 },
+    rowGap: 12,
     paddingBlock: { default: 20, [NARROW]: 14 },
     paddingInline: { default: 32, [NARROW]: 16 },
     backgroundColor: "#F6F6F6",
@@ -56,6 +80,10 @@ const styles = stylex.create({
     fontSize: 14,
   },
   account: {
+    gridArea: "ws",
+    justifySelf: "start",
+    boxSizing: "border-box",
+    maxWidth: "100%",
     display: "inline-flex",
     alignItems: "center",
     gap: 8,
@@ -74,8 +102,8 @@ const styles = stylex.create({
     transitionDuration: "140ms",
   },
   dot: { width: 8, height: 8, flexShrink: 0, borderRadius: 999, backgroundColor: "#76FB91", outlineWidth: 1, outlineStyle: "solid", outlineColor: "rgba(10,10,10,.12)" },
-  accountName: { maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" },
-  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, flexShrink: 0 },
+  accountName: { minWidth: 0, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis" },
+  right: { gridArea: "right", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, flexShrink: 0 },
   search: {
     boxSizing: "border-box",
     display: "flex",
@@ -128,4 +156,27 @@ const styles = stylex.create({
   name: { fontSize: 14, fontWeight: 500, whiteSpace: "nowrap" },
   role: { fontSize: 12, fontWeight: 300, color: "#0A0A0A" },
   searchIcon: { flexShrink: 0 },
+  /** The section links as one pill group in a gray well, the current one a black pill. Scrolls when it runs out of room. */
+  nav: { gridArea: "nav", minWidth: 0, display: "flex", justifyContent: { default: "center", "@media (max-width: 1360px)": "flex-start" }, overflowX: "auto", scrollbarWidth: "none" },
+  group: { display: "inline-flex", gap: 2, margin: 0, padding: 4, listStyle: "none", borderRadius: 999, backgroundColor: "#E9E9E9" },
+  li: { display: "flex" },
+  item: {
+    display: "flex",
+    alignItems: "center",
+    height: 36,
+    paddingInline: 13,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "rgba(10,10,10,.06)" },
+    color: { default: "#5A5A5A", ":hover": "#0A0A0A" },
+    font: "inherit",
+    fontSize: 13,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#0A0A0A",
+    outlineOffset: -2,
+    transitionProperty: "background-color, color",
+    transitionDuration: "140ms",
+  },
+  itemOn: { backgroundColor: { default: "#0A0A0A", ":hover": "#0A0A0A" }, color: { default: "#FFFFFF", ":hover": "#FFFFFF" }, fontWeight: 500 },
 })

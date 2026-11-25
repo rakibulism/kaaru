@@ -68,7 +68,13 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
           return (
             <article key={item.id} style={{ backgroundImage: background }} {...stylex.props(styles.tile)}>
               <h3 {...stylex.props(styles.tileTitle)}>{item.label}</h3>
-              <div {...stylex.props(styles.art)}>{item.trend && item.trend.length > 1 ? <Trace values={item.trend} /> : <Art index={i} />}</div>
+              <div {...stylex.props(styles.art)}>{item.trend && item.trend.length > 1 ? (
+                  <Trace values={item.trend} />
+                ) : item.limit && item.limit.max > 0 ? (
+                  <LimitArt label={item.label} limit={item.limit} />
+                ) : (
+                  <Art index={i} />
+                )}</div>
               <p {...stylex.props(styles.foot)}>
                 <span {...stylex.props(styles.value)}>{item.value}</span>
                 {item.unit ? <span {...stylex.props(styles.unit)}>{item.unit}</span> : null}
@@ -98,6 +104,36 @@ function Trace({ values }: { values: number[] }) {
       <line x1="0" y1="70" x2={AW} y2="70" stroke={INK} strokeWidth={1.1} strokeDasharray="2 3" />
       <path d={d} fill="none" stroke={INK} strokeWidth={1.1} />
       <circle cx={x(last)} cy={y(values[last])} r={2.6} fill={INK} />
+    </svg>
+  )
+}
+
+/** Used of a limit as line art: a dashed half arc from 0 to the max, solid up to the value, a dot where it stops. */
+function LimitArt({ label, limit }: { label: string; limit: { value: number; max: number } }) {
+  const share = Math.max(0, Math.min(1, limit.value / limit.max))
+  const cx = 80
+  const cy = 72
+  const r = 56
+  const a = Math.PI * (1 - share)
+  const ex = cx + r * Math.cos(a)
+  const ey = cy - r * Math.sin(a)
+  return (
+    <svg viewBox={`0 0 ${AW} ${AH}`} role="img" aria-label={`${label}: ${limit.value} of ${limit.max}`} {...stylex.props(styles.svg)}>
+      <g fill="none" stroke={INK} strokeWidth={1.1}>
+        <path d={`M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}`} strokeDasharray="2 3" />
+        {share > 0 ? <path d={`M${cx - r} ${cy} A${r} ${r} 0 0 1 ${ex.toFixed(2)} ${ey.toFixed(2)}`} /> : null}
+        <path d={`M${cx - r + 14} ${cy} A${r - 14} ${r - 14} 0 0 1 ${cx + r - 14} ${cy}`} />
+        <line x1="8" y1={cy} x2={AW - 8} y2={cy} strokeDasharray="2 3" />
+      </g>
+      {dot(cx - r, cy)}
+      {dot(cx + r, cy)}
+      <circle cx={ex} cy={ey} r={3.2} fill={INK} />
+      <text x={cx - r} y={cy + 14} textAnchor="middle" {...stylex.props(styles.artLabel)}>
+        0
+      </text>
+      <text x={cx + r} y={cy + 14} textAnchor="middle" {...stylex.props(styles.artLabel)}>
+        {limit.max}
+      </text>
     </svg>
   )
 }
@@ -225,6 +261,7 @@ const styles = stylex.create({
   tileTitle: { margin: 0, fontSize: 17, fontWeight: 400, lineHeight: 1.15, maxWidth: "9ch", minHeight: 40 },
   art: { alignSelf: "center", paddingInline: 6 },
   svg: { width: "100%", height: "auto", display: "block", overflow: "visible" },
+  artLabel: { fill: INK, fontSize: 9, fontFamily: "inherit" },
   foot: { margin: 0, display: "flex", alignItems: "baseline", gap: 8 },
   value: { fontSize: 38, fontWeight: 300, letterSpacing: "-0.03em", lineHeight: 1, fontVariantNumeric: "tabular-nums" },
   unit: { fontSize: 12, fontWeight: 400, color: "rgba(20,22,26,.72)" },

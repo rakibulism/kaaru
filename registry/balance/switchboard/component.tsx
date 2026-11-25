@@ -5,8 +5,13 @@ import * as stylex from "@stylexjs/stylex"
 
 import type { BalanceProps } from "../_contract"
 
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, runwayDays, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const id = useId()
+  const horizon = runwayDays ? Math.max(1, runwayDays.max) : 1
+  const runAt = runwayDays ? Math.min(100, Math.max(0, (runwayDays.value / horizon) * 100)) : 0
+  /* The hatched low zone: a runway in the first quarter of the horizon is short. */
+  const lowAt = 25
+  const step = horizon <= 30 ? 5 : horizon <= 90 ? 10 : Math.ceil(horizon / 12)
   const at = usage ? Math.min(100, Math.max(0, (usage.value / (usage.max || 1)) * 100)) : 0
   return (
     <section aria-labelledby={id} {...stylex.props(styles.card)}>
@@ -22,8 +27,27 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
           <span {...stylex.props(styles.value)}>{balance}</span>
           <span {...stylex.props(styles.runway)}>{runway}</span>
         </div>
-        {usage ? (
+        {runwayDays ? (
           <div {...stylex.props(styles.meter)}>
+            <span {...stylex.props(styles.label)}>Runway</span>
+            <div {...stylex.props(styles.track, styles.runTrack)} role="img" aria-label={runway}>
+              <span {...stylex.props(styles.lowZone, styles.width(lowAt))} />
+              <span {...stylex.props(styles.runFill, styles.width(runAt))} />
+              {Array.from({ length: Math.floor(horizon / step) + 1 }, (_, i) => (
+                <span key={i} {...stylex.props(styles.tick, styles.left(((i * step) / horizon) * 100), i % 2 === 0 && styles.tickMajor)} />
+              ))}
+              <span {...stylex.props(styles.marker, styles.left(runAt))}>
+                <span {...stylex.props(styles.markerLabel, runAt < 12 ? styles.markerStart : runAt > 88 ? styles.markerEnd : null)}>~{Math.round(runwayDays.value)} days</span>
+              </span>
+            </div>
+            <div {...stylex.props(styles.scale)} aria-hidden>
+              <span>Today</span>
+              <span>{Math.round(runwayDays.max)} days</span>
+            </div>
+          </div>
+        ) : null}
+        {usage ? (
+          <div {...stylex.props(styles.meter, runwayDays && styles.meterWide)}>
             <span {...stylex.props(styles.label)}>{usage.label}</span>
             <div {...stylex.props(styles.track)} role="img" aria-label={usage.caption}>
               <span {...stylex.props(styles.fill, styles.width(at))} />
@@ -54,7 +78,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
 
       {primaryAction || secondaryAction ? (
         <div {...stylex.props(styles.actions)}>
-          {secondaryAction ? <button type="button" {...stylex.props(styles.btn, styles.outline)}>{secondaryAction}</button> : null}
+          {secondaryAction ? <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.outline)}>{secondaryAction}</button> : null}
           {primaryAction ? (
             <button type="button" onClick={onPrimaryAction} {...stylex.props(styles.btn, styles.solid)}>
               {primaryAction}
@@ -103,6 +127,27 @@ const styles = stylex.create({
   tick: { position: "absolute", bottom: 0, width: 1, height: 4, backgroundColor: "rgba(255,255,255,0.15)" },
   tickMajor: { height: 7 },
   marker: { position: "absolute", top: -3, bottom: -3, width: 3, marginLeft: -1.5, borderRadius: 2, backgroundColor: "#F2F4F3" },
+  meterWide: { gridColumn: "1 / -1" },
+  runTrack: { marginTop: 18 },
+  lowZone: {
+    position: "absolute",
+    insetBlock: 0,
+    left: 0,
+    borderRadius: "6px 0 0 6px",
+    backgroundImage: "repeating-linear-gradient(135deg, rgba(230,87,83,0.28) 0 4px, transparent 4px 8px)",
+  },
+  runFill: {
+    position: "absolute",
+    top: 8,
+    height: 6,
+    left: 0,
+    borderRadius: 999,
+    backgroundImage: "linear-gradient(90deg, #E65753, #F2B45A 30%, #4FBF8F 60%)",
+  },
+  markerLabel: { position: "absolute", bottom: "100%", left: "50%", transform: "translateX(-50%)", marginBottom: 4, fontSize: 12, color: "#F2F4F3", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" },
+  markerStart: { left: 0, transform: "none" },
+  markerEnd: { left: "auto", right: 0, transform: "none" },
+  scale: { display: "flex", justifyContent: "space-between", fontSize: 11, color: "#99A8A3" },
   caption: { fontSize: 12, color: "#F2F4F3", fontVariantNumeric: "tabular-nums" },
   width: (v: number) => ({ width: `${v}%` }),
   left: (v: number) => ({ left: `${v}%` }),

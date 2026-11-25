@@ -10,7 +10,7 @@ const PHONE = "@media (max-width: 860px)"
  * Status rows on frosted glass: a small hollow ring per healthy item, a hot-pink dot with a soft ring
  * for critical ones, the name over a gray detail line, and the reading right-aligned.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const cut = title.indexOf(" ")
   const first = cut < 0 ? title : title.slice(0, cut)
   const rest = cut < 0 ? "" : title.slice(cut + 1)
@@ -34,13 +34,18 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
         {items.map((it) => {
           const tone = it.tone ?? "neutral"
           return (
-            <li key={it.id} {...stylex.props(styles.row)}>
+            <li key={it.id} {...stylex.props(styles.row, !!it.action && styles.rowWithAction)}>
               <span aria-hidden {...stylex.props(styles.status, status[tone])} />
               <span {...stylex.props(styles.name)}>
                 <span {...stylex.props(styles.strong)}>{it.title}</span>
                 <span {...stylex.props(styles.muted)}>{it.meta}</span>
               </span>
               {it.value ? <span {...stylex.props(styles.strong, styles.metric, tone === "critical" && styles.down, tone === "warning" && styles.warn)}>{it.value}</span> : <span />}
+              {it.action ? (
+                <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.button, styles.rowButton)}>
+                  {it.action}
+                </button>
+              ) : null}
             </li>
           )
         })}
@@ -112,6 +117,9 @@ const styles = stylex.create({
     borderRadius: 12,
     backgroundColor: { default: "transparent", ":hover": "rgba(20,19,22,.05)" },
   },
+  rowWithAction: { gridTemplateColumns: { default: "auto minmax(0, 1fr) auto auto", "@media (max-width: 599px)": "auto minmax(0, 1fr) auto" } },
+  // Phones: the button drops under the name so the name keeps its width.
+  rowButton: { gridColumn: { default: "auto", "@media (max-width: 599px)": "2 / -1" }, justifySelf: { default: "auto", "@media (max-width: 599px)": "start" } },
   status: { width: 8, height: 8, boxSizing: "border-box", borderRadius: 999, borderWidth: 1.5, borderStyle: "solid", borderColor: "#141316" },
   name: { display: "grid", gap: 2, minWidth: 0 },
   strong: { fontSize: 15, fontWeight: 400, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },

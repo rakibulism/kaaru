@@ -9,7 +9,7 @@ import type { ListItem, ListProps } from "../_contract"
 const ICON = { critical: Alert02Icon, warning: Alert02Icon, positive: CheckmarkCircle02Icon, neutral: InformationCircleIcon }
 
 /** Rows split by soft hairlines, each led by a round tile; urgent rows get the ink tile. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -28,33 +28,43 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       </header>
       <ul {...stylex.props(styles.list)}>
         {items.map((it) => (
-          <Row key={it.id} item={it} />
+          <Row key={it.id} item={it} onItemAction={onItemAction} />
         ))}
       </ul>
     </section>
   )
 }
 
-function Row({ item }: { item: ListItem }) {
+function Row({ item, onItemAction }: { item: ListItem; onItemAction?: (id: string) => void }) {
   const tone = item.tone ?? "neutral"
+  const value = item.value ? (
+    <span {...stylex.props(styles.value)}>
+      {tone === "warning" || tone === "positive" ? <span aria-hidden {...stylex.props(styles.dot, tone === "warning" ? styles.dotWarn : styles.dotOk)} /> : null}
+      {item.value}
+    </span>
+  ) : null
   return (
-    <li {...stylex.props(styles.row)}>
+    <li {...stylex.props(styles.row, item.action ? styles.rowWrap : null)}>
       <span aria-hidden {...stylex.props(styles.icon, tone === "critical" && styles.iconHigh)}>
         <HugeiconsIcon icon={ICON[tone]} size={17} strokeWidth={1.6} />
       </span>
-      <div {...stylex.props(styles.rowText)}>
+      <div {...stylex.props(styles.rowText, item.action ? styles.textWrap : null)}>
         <p {...stylex.props(styles.rowTitle)}>
           {item.title}
           {tone === "critical" ? <span {...stylex.props(styles.sr)}> (urgent)</span> : null}
         </p>
         <p {...stylex.props(styles.detail)}>{item.meta}</p>
       </div>
-      {item.value ? (
-        <span {...stylex.props(styles.value)}>
-          {tone === "warning" || tone === "positive" ? <span aria-hidden {...stylex.props(styles.dot, tone === "warning" ? styles.dotWarn : styles.dotOk)} /> : null}
-          {item.value}
+      {item.action ? (
+        <span {...stylex.props(styles.end)}>
+          {value}
+          <button type="button" onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.button)}>
+            {item.action}
+          </button>
         </span>
-      ) : null}
+      ) : (
+        value
+      )}
     </li>
   )
 }
@@ -93,6 +103,8 @@ const styles = stylex.create({
     cursor: "pointer",
     transitionProperty: "background-color",
     transitionDuration: "140ms",
+    outlineColor: "#0A0A0A",
+    outlineOffset: 2,
   },
   list: { listStyle: "none", margin: 0, padding: 0, display: "grid" },
   row: {
@@ -104,6 +116,9 @@ const styles = stylex.create({
     borderTopStyle: "solid",
     borderTopColor: "#EFEFEF",
   },
+  rowWrap: { flexWrap: "wrap" },
+  textWrap: { flexBasis: 200 },
+  end: { display: "inline-flex", alignItems: "flex-start", gap: 12, marginLeft: "auto", flexShrink: 0 },
   icon: { display: "inline-grid", placeItems: "center", width: 36, height: 36, flexShrink: 0, borderRadius: 999, backgroundColor: "#F1F1F1" },
   iconHigh: { backgroundColor: "#0A0A0A", color: "#FFFFFF" },
   rowText: { display: "grid", gap: 2, flexGrow: 1, minWidth: 0 },

@@ -1,11 +1,36 @@
 {
   "title": "Hookflash",
   "description": "Dusk card running oxblood to crimson with a heavy uppercase title; rows open with round checklist circles (flame for urgent, white for done) and end in a small value pill.",
-  "useWhen": ["A ranked to-do of problems on a warm, bold dashboard", "When one card should pull the eye as the alarm"],
-  "avoidWhen": ["Calm feeds of neutral activity", "Pages that already have a dark hero card"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "warm", "gradient", "bold"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 440, "height": 440 },
+  "useWhen": [
+    "A ranked to-do of problems on a warm, bold dashboard",
+    "When one card should pull the eye as the alarm"
+  ],
+  "avoidWhen": [
+    "Calm feeds of neutral activity",
+    "Pages that already have a dark hero card"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "gradient",
+      "bold"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 512
+  },
   "source": "hookflash",
-  "fonts": ["Urbanist", "Doto"]
+  "fonts": [
+    "Urbanist",
+    "Doto"
+  ]
 }

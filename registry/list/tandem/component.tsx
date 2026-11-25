@@ -23,7 +23,7 @@ function Tag({ tone, children }: { tone: Tone; children: ReactNode }) {
 }
 
 /** Rows in a gray tile: a rounded icon square (violet when urgent), a small meta line over the title, the value in a tone pill. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(s.card)}>
       <header {...stylex.props(s.head)}>
@@ -50,6 +50,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                 <p {...stylex.props(s.title)}>{it.title}</p>
               </div>
               {it.value ? <Tag tone={tone}>{it.value}</Tag> : null}
+              {it.action ? (
+                <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(s.btn)}>
+                  {it.action}
+                </button>
+              ) : null}
             </li>
           )
         })}

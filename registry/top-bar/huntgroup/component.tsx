@@ -16,12 +16,14 @@ const MARK: [string, number][] = [
 
 const NARROW = "@media (max-width: 1100px)"
 const SMALL = "@media (max-width: 639px)"
+const NAV_ROW = "@media (max-width: 980px)"
 
 /** Logo and workspace left, a frosted pill search in the middle, white round tools with lime counts and the account right. */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
+  const hasNav = Boolean(nav?.length)
   return (
-    <header {...stylex.props(styles.bar)}>
-      <div {...stylex.props(styles.left)}>
+    <header {...stylex.props(styles.bar, hasNav && styles.barWithNav)}>
+      <div {...stylex.props(styles.left, hasNav && styles.areaLeft)}>
         <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" {...stylex.props(styles.mark)}>
           {MARK.map(([d, opacity]) => (
             <path key={d} d={d} fill="currentColor" opacity={opacity} />
@@ -30,12 +32,34 @@ export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }
         <span {...stylex.props(styles.word)}>{workspace}</span>
       </div>
 
-      <label {...stylex.props(styles.search)}>
+      {hasNav ? (
+        <nav aria-label="Sections" {...stylex.props(styles.nav)}>
+          <ul {...stylex.props(styles.navList)}>
+            {nav!.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.item, on && styles.itemOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
+
+      <label {...stylex.props(styles.search, hasNav && styles.areaSearch)}>
         <HugeiconsIcon icon={Search01Icon} size={18} strokeWidth={1.6} aria-hidden="true" {...stylex.props(styles.searchIcon)} />
         <input type="search" placeholder={searchPlaceholder} aria-label={searchPlaceholder} {...stylex.props(styles.input)} />
       </label>
 
-      <div {...stylex.props(styles.right)}>
+      <div {...stylex.props(styles.right, hasNav && styles.areaRight)}>
         {actions.map((a) => (
           <button
             key={a.id}
@@ -78,6 +102,60 @@ const styles = stylex.create({
     fontFamily: "inherit",
     minWidth: 0,
   },
+  /** With sections, the black-pill nav bar takes the middle and search moves right; below 980 px the nav gets its own scrolling row. */
+  barWithNav: {
+    gridTemplateColumns: { default: "auto minmax(0, 1fr) minmax(160px, 240px) auto", [NAV_ROW]: "auto minmax(0, 1fr) auto" },
+    gridTemplateAreas: { default: '"left nav search right"', [NAV_ROW]: '"left search right" "nav nav nav"' },
+    rowGap: 12,
+  },
+  areaLeft: { gridArea: "left" },
+  areaSearch: { gridArea: "search" },
+  areaRight: { gridArea: "right" },
+  nav: {
+    gridArea: "nav",
+    justifySelf: { default: "center", [NAV_ROW]: "stretch" },
+    minWidth: 0,
+    maxWidth: "100%",
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    borderRadius: 999,
+  },
+  navList: {
+    display: "inline-flex",
+    gap: 2,
+    margin: 0,
+    padding: 5,
+    listStyle: "none",
+    borderRadius: 999,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "#E1E2E4",
+    backgroundColor: "rgba(255,255,255,.66)",
+    backdropFilter: "blur(14px)",
+  },
+  li: { display: "flex" },
+  item: {
+    display: "inline-flex",
+    alignItems: "center",
+    minHeight: 40,
+    paddingInline: { default: 16, [NARROW]: 12 },
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "#F3F3F4" },
+    color: { default: "#5F6267", ":hover": "#151515" },
+    font: "inherit",
+    fontSize: 14,
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#151515",
+    outlineOffset: -2,
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    transitionProperty: "background-color, color",
+    transitionDuration: "140ms",
+  },
+  itemOn: { backgroundColor: { default: "#151515", ":hover": "#151515" }, color: { default: "#FFFFFF", ":hover": "#FFFFFF" } },
   left: { display: "flex", alignItems: "center", gap: 9, minWidth: 0, minHeight: 44 },
   mark: { flexShrink: 0 },
   word: {

@@ -5,7 +5,7 @@ import * as stylex from "@stylexjs/stylex"
 import type { BalanceProps } from "../_contract"
 
 /** The black account card: the figure in a raised tile, top-up rules beside it, spend as a warm capacity bar. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const pct = usage ? Math.max(0, Math.min(100, (usage.value / usage.max) * 100)) : 0
   const hot = pct >= 80
   return (
@@ -55,7 +55,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
       {primaryAction || secondaryAction ? (
         <div {...stylex.props(styles.actions)}>
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.btn, styles.ghost)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.ghost)}>
               {secondaryAction}
             </button>
           ) : null}

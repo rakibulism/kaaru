@@ -11,7 +11,7 @@ import type { DrawerProps, DrawerRow } from "../_contract"
  * A cream sheet that floats 12px in from the edge with a 24px radius: a light 22px title,
  * hairline fact rows, and pill buttons in the footer. "inline" renders it in place; "modal" uses the top layer.
  */
-export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, presentation = "modal" }: DrawerProps) {
+export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction, presentation = "modal" }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const inline = presentation === "inline"
@@ -49,7 +49,7 @@ export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primar
       {primaryAction || secondaryAction ? (
         <footer {...stylex.props(s.foot)}>
           {secondaryAction ? (
-            <button type="button" onClick={close} {...stylex.props(s.btn, s.ghost)}>
+            <button type="button" onClick={() => { onSecondaryAction?.(); onOpenChange(false) }} {...stylex.props(s.btn, s.ghost)}>
               {secondaryAction}
             </button>
           ) : null}

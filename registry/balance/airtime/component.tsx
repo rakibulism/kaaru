@@ -7,7 +7,7 @@ import type { BalanceProps } from "../_contract"
 const DOTS = 12
 
 /** A grainy lime-to-butter gradient card: the balance in big dot-matrix type, frosted cells for the cap and auto top-up, ink and glass pills. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const lit = usage && usage.max ? Math.round(Math.max(0, Math.min(1, usage.value / usage.max)) * DOTS) : 0
   return (
     <section {...stylex.props(styles.card)}>
@@ -56,7 +56,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             </button>
           ) : null}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.pill, styles.glass)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.pill, styles.glass)}>
               {secondaryAction}
             </button>
           ) : null}

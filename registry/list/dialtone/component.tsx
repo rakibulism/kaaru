@@ -14,7 +14,7 @@ const WORD: Record<NonNullable<ListItem["tone"]>, string> = {
 }
 
 /** Items that need a decision: a status chip in its own column, then the title and a light two-line detail. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)} aria-label={title}>
       <header {...stylex.props(styles.head)}>
@@ -40,6 +40,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                   {item.meta}
                 </p>
               </div>
+              {item.action ? (
+                <button type="button" onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.action)}>
+                  {item.action}
+                </button>
+              ) : null}
             </li>
           )
         })}
@@ -125,5 +130,27 @@ const styles = stylex.create({
     WebkitLineClamp: 2,
     WebkitBoxOrient: "vertical",
     overflow: "hidden",
+  },
+  action: {
+    gridColumn: 2,
+    justifySelf: "start",
+    marginTop: 4,
+    height: 30,
+    paddingInline: 12,
+    borderRadius: 999,
+    borderWidth: 0,
+    font: "inherit",
+    fontSize: 13,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    color: "#0f1114",
+    backgroundColor: { default: "#eef0f1", ":hover": "#e4e6e8" },
+    outlineColor: "#0f1114",
+    outlineOffset: 2,
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    transform: { default: null, ":active": "scale(.96)" },
+    transitionProperty: "background-color, transform",
+    transitionDuration: "160ms",
   },
 })

@@ -7,7 +7,7 @@ import { Add01Icon, ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import type { BalanceProps } from "../_contract"
 
 /** A dark card: the balance in a raised tile with a white action, then quiet ledger lines and a thin meter. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const pct = usage ? Math.max(0, Math.min(1, usage.value / (usage.max || 1))) : 0
   return (
     <section {...stylex.props(styles.card)}>
@@ -71,7 +71,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
 
       {secondaryAction ? (
         <footer {...stylex.props(styles.foot)}>
-          <button type="button" {...stylex.props(styles.link)}>
+          <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.link)}>
             {secondaryAction}
             <HugeiconsIcon icon={ArrowRight01Icon} size={14} strokeWidth={1.6} aria-hidden />
           </button>

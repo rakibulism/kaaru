@@ -5,7 +5,7 @@
   "avoidWhen": ["Long feeds of more than eight items", "Dark interfaces"],
   "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "dotted", "pill"] },
   "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 460, "height": 480 },
+  "preview": { "width": 460, "height": 613 },
   "fonts": ["Urbanist"],
   "source": "patchbay"
 }

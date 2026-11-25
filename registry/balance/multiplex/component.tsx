@@ -9,7 +9,7 @@ import type { BalanceProps } from "../_contract"
 const PHONE = "@media (max-width: 860px)"
 
 /** The acid-yellow block: the balance is the biggest number on the page, cents set small and raised. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, runwayDays, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const dot = balance.lastIndexOf(".")
   const whole = dot > 0 ? balance.slice(0, dot) : balance
   const cents = dot > 0 ? balance.slice(dot) : ""
@@ -34,6 +34,8 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
         </p>
         <p {...stylex.props(styles.runway)}>{runway}</p>
       </div>
+
+      {runwayDays ? <Ruler value={runwayDays.value} max={runwayDays.max} label={runway} /> : null}
 
       {usage ? (
         <div {...stylex.props(styles.month)}>
@@ -65,13 +67,52 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             </button>
           ) : null}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.button, styles.light)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.button, styles.light)}>
               {secondaryAction}
             </button>
           ) : null}
         </div>
       ) : null}
     </section>
+  )
+}
+
+/**
+ * The tick-mark ruler: one tick per day ahead (a tall one each week), a pin for today, an outlined
+ * pin where the balance runs out, and a white dot at month end. Days past the run-out fade to olive.
+ */
+function Ruler({ value, max, label }: { value: number; max: number; label: string }) {
+  const span = Math.max(1, Math.round(max))
+  const step = Math.ceil(span / 60)
+  const ticks = Math.floor(span / step)
+  const out = Math.max(0, Math.min(value, span))
+  const at = (out / span) * 100
+  const nearEnd = at > 60
+  const nearStart = at < 33
+  return (
+    <div role="img" aria-label={label} {...stylex.props(styles.ruler)}>
+      <div {...stylex.props(styles.ticks)}>
+        {Array.from({ length: ticks + 1 }, (_, i) => (
+          <span key={i} {...stylex.props(styles.tick, (i * step) % 7 === 0 && styles.tickTall, i * step > out && styles.tickPast)} />
+        ))}
+      </div>
+      <span {...stylex.props(styles.pin)} style={{ left: "0%" }} />
+      <span {...stylex.props(styles.dot)} style={{ left: "100%" }} />
+      <span {...stylex.props(styles.pin, styles.pinOut)} style={{ left: `${at}%` }} />
+      {!nearStart ? (
+        <span {...stylex.props(styles.label)} style={{ left: "0%" }}>
+          Today
+        </span>
+      ) : null}
+      {!nearEnd ? (
+        <span {...stylex.props(styles.label, styles.end)} style={{ left: "100%" }}>
+          Month end
+        </span>
+      ) : null}
+      <span {...stylex.props(styles.label, styles.strong, nearEnd ? styles.end : !nearStart && styles.mid)} style={{ left: nearEnd ? "100%" : nearStart ? "0%" : `${at}%` }}>
+        {value > span ? `Past month end · ${Math.round(value)} days` : `Runs out · day ${Math.round(value)}`}
+      </span>
+    </div>
   )
 }
 
@@ -98,6 +139,18 @@ const styles = stylex.create({
   pre: { fontSize: "0.46em", fontWeight: 400, letterSpacing: 0, lineHeight: 1, marginTop: "0.12em", marginRight: "0.06em" },
   cents: { fontSize: 22, fontWeight: 300, marginTop: 6, letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" },
   runway: { margin: 0, fontSize: 15, color: "#45461A" },
+  ruler: { position: "relative", paddingTop: 10, paddingBottom: 26, marginInline: 5 },
+  ticks: { display: "flex", justifyContent: "space-between", alignItems: "flex-end", height: 16 },
+  tick: { width: 1, height: 7, backgroundColor: "#0A0A0A" },
+  tickTall: { height: 15 },
+  tickPast: { backgroundColor: "#D2D51C" },
+  pin: { position: "absolute", top: 0, width: 8, height: 8, marginLeft: -4, borderRadius: 1, backgroundColor: "#0A0A0A" },
+  pinOut: { top: -2, width: 10, height: 10, marginLeft: -5, boxSizing: "border-box", borderWidth: 2, borderStyle: "solid", borderColor: "#0A0A0A", backgroundColor: "#F1F42B" },
+  dot: { position: "absolute", top: 1, width: 7, height: 7, marginLeft: -3.5, borderRadius: 999, backgroundColor: "#FFFFFF", outlineWidth: 1, outlineStyle: "solid", outlineColor: "#0A0A0A" },
+  label: { position: "absolute", bottom: 0, fontSize: 12, color: "#45461A", whiteSpace: "nowrap" },
+  mid: { transform: "translateX(-50%)" },
+  end: { transform: "translateX(-100%)" },
+  strong: { color: "#0A0A0A", fontWeight: 500 },
   month: { display: "grid", gap: 8 },
   row: { display: "flex", justifyContent: "space-between", gap: 8, fontSize: 14, color: "#45461A" },
   num: { color: "#0A0A0A", fontWeight: 500 },

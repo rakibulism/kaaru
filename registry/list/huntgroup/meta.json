@@ -5,7 +5,7 @@
   "avoidWhen": ["Long feeds or anything over about eight items", "Dark interfaces", "Strict, text-only admin screens"],
   "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "line-art", "thin-type"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1200, "height": 420 },
+  "preview": { "width": 1200, "height": 445 },
   "fonts": ["Urbanist"],
   "source": "huntgroup"
 }

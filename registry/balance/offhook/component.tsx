@@ -19,11 +19,13 @@ export function Balance({
   subtitle,
   balance,
   runway,
+  runwayDays,
   autoTopUp,
   usage,
   primaryAction,
   secondaryAction,
   onPrimaryAction,
+  onSecondaryAction,
 }: BalanceProps) {
   const pct = usage ? Math.max(0, Math.min(1, usage.value / usage.max)) : 0
   const on = Math.round(pct * DASHES)
@@ -36,7 +38,7 @@ export function Balance({
           <p {...stylex.props(styles.lede)}>{subtitle}</p>
         </div>
         {secondaryAction ? (
-          <button type="button" {...stylex.props(styles.btn, styles.outline, styles.sm)}>
+          <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.outline, styles.sm)}>
             <HugeiconsIcon icon={Settings02Icon} size={15} strokeWidth={1.6} aria-hidden />
             {secondaryAction}
           </button>
@@ -47,6 +49,8 @@ export function Balance({
         <p {...stylex.props(styles.amount)}>{balance}</p>
         <p {...stylex.props(styles.runway)}>{runway}</p>
       </div>
+
+      {runwayDays ? <Runway value={runwayDays.value} max={runwayDays.max} label={runway} /> : null}
 
       {usage ? (
         <div {...stylex.props(styles.block)}>
@@ -104,6 +108,38 @@ export function Balance({
   )
 }
 
+/**
+ * The balance projected day by day: one capsule per day, draining toward zero. The last fifth turns
+ * red, and the day the money runs out is a red ring. Past the horizon the drain stops at the edge.
+ */
+function Runway({ value, max, label }: { value: number; max: number; label: string }) {
+  const span = Math.max(1, Math.round(max))
+  const out = Math.max(0, Math.round(value))
+  const stops = out <= span
+  const n = (stops ? out : span) + 1
+  return (
+    <div role="img" aria-label={label} {...stylex.props(styles.chart)}>
+      <div {...stylex.props(styles.bars)} style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
+        {Array.from({ length: n }, (_, i) => {
+          if (stops && i === out) return <span key={i} {...stylex.props(styles.capsule, styles.stop)} />
+          const left = out > 0 ? 1 - i / out : 0
+          return (
+            <span
+              key={i}
+              {...stylex.props(styles.capsule, i === 0 ? styles.today : left < 0.2 ? styles.low : styles.future)}
+              style={{ height: `${Math.max(8, left * 100)}%` }}
+            />
+          )
+        })}
+      </div>
+      <div {...stylex.props(styles.axis)}>
+        <span>Today</span>
+        {stops ? <span {...stylex.props(styles.stopText)}>Runs out · day {out}</span> : <span>Day {span}</span>}
+      </div>
+    </div>
+  )
+}
+
 const styles = stylex.create({
   card: {
     display: "flex",
@@ -134,6 +170,15 @@ const styles = stylex.create({
     overflowWrap: "anywhere",
   },
   runway: { margin: 0, fontSize: 14, color: "#A3A09A" },
+  chart: { display: "grid", gap: 6 },
+  bars: { display: "grid", gridTemplateRows: "92px", alignItems: "end", columnGap: 2 },
+  capsule: { justifySelf: "center", width: "min(14px, 60%)", minWidth: 3, borderRadius: 999 },
+  today: { backgroundColor: "#FFFFFF" },
+  future: { backgroundColor: "#A3A09A", opacity: 0.55 },
+  low: { backgroundColor: "#FF6247" },
+  stop: { width: 10, minWidth: 10, height: 10, boxSizing: "border-box", borderWidth: 2, borderStyle: "solid", borderColor: "#FF6247" },
+  axis: { display: "flex", justifyContent: "space-between", gap: 8, fontSize: 11, color: "#A3A09A", fontVariantNumeric: "tabular-nums" },
+  stopText: { color: "#FF6247", fontWeight: 500 },
   block: { display: "grid", gap: 10 },
   blockHead: { display: "grid", gap: 2 },
   h3: { margin: 0, fontSize: 13, fontWeight: 500 },

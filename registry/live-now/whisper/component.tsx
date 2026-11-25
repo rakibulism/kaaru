@@ -55,7 +55,28 @@ function Tile({ item }: { item: LiveItem }) {
       ) : (
         <span aria-hidden {...stylex.props(styles.stems)} />
       )}
+      {item.limit && item.limit.max > 0 ? <Seats limit={item.limit} label={item.label} tone={tone} /> : null}
     </li>
+  )
+}
+
+/** Used of a limit as a field of seats: one dot per seat up to 50, rows of 25, the used ones lit in the tone. */
+function Seats({ limit, label, tone }: { limit: NonNullable<LiveItem["limit"]>; label: string; tone: NonNullable<LiveItem["tone"]> }) {
+  const count = limit.max <= 50 ? Math.round(limit.max) : 50
+  const lit = Math.round(Math.max(0, Math.min(1, limit.value / limit.max)) * count)
+  return (
+    <span
+      role="meter"
+      aria-label={`${label}: ${limit.value} of ${limit.max}`}
+      aria-valuemin={0}
+      aria-valuemax={limit.max}
+      aria-valuenow={limit.value}
+      {...stylex.props(styles.seats)}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} {...stylex.props(styles.seat, i < lit && styles[`seat_${tone}`])} />
+      ))}
+    </span>
   )
 }
 
@@ -116,5 +137,11 @@ const styles = stylex.create({
   stem_warning: { backgroundColor: "#F2B85A", opacity: 1 },
   stem_critical: { backgroundColor: "#7DB6FF", opacity: 1 },
   stem_neutral: { opacity: 0.9 },
+  seats: { display: "grid", gridTemplateColumns: "repeat(25, minmax(0, 1fr))", gap: 3, width: "100%" },
+  seat: { aspectRatio: "1", borderRadius: 999, backgroundColor: "#302F4A" },
+  seat_positive: { backgroundColor: "#5FD08E" },
+  seat_warning: { backgroundColor: "#F2B85A" },
+  seat_critical: { backgroundColor: "#7DB6FF" },
+  seat_neutral: { backgroundColor: "#FFFFFF" },
   stemH: (h: number) => ({ height: `${h}%` }),
 })

@@ -5,7 +5,7 @@
   "avoidWhen": ["Dark interfaces", "Products that need a menu of sections inside the bar (pair with a Huntgroup tabs strip instead)"],
   "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "round", "lime-accent"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1200, "height": 86 },
+  "preview": { "width": 1200, "height": 88 },
   "fonts": ["Urbanist"],
   "source": "huntgroup"
 }

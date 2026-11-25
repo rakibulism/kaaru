@@ -17,7 +17,7 @@ const rad = (deg: number) => (deg * Math.PI) / 180
  * (spend against the cap as a solid ink arc with a flame knob), the runway under it, an auto
  * top-up switch in flame, and a foot with the cap caption and a burnt-black "Add credit" pill.
  */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const [auto, setAuto] = useState(autoTopUp?.enabled ?? false)
   const switchLabel = autoTopUp ? `Auto top-up ${autoTopUp.amount} under ${autoTopUp.threshold}` : ""
   return (
@@ -53,7 +53,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
           {usage ? <p {...stylex.props(styles.cap)}>{usage.caption}</p> : <span />}
           <div {...stylex.props(styles.buttons)}>
             {secondaryAction ? (
-              <button type="button" {...stylex.props(styles.btn, styles.ghost)}>
+              <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.ghost)}>
                 {secondaryAction}
               </button>
             ) : null}

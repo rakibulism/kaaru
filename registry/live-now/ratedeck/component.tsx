@@ -37,6 +37,11 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
               </p>
               {m.trend && m.trend.length > 1 ? <Ticks values={m.trend} last={TICK[m.tone ?? "neutral"]} /> : null}
             </div>
+            {m.limit && m.limit.max > 0 ? (
+              <p {...stylex.props(s.peak)}>
+                {Math.round((m.limit.value / m.limit.max) * 100)}% of {m.limit.max}
+              </p>
+            ) : null}
           </li>
         ))}
       </ul>
@@ -108,5 +113,6 @@ const s = stylex.create({
   row: { display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: 8, minWidth: 0 },
   value: { margin: 0, fontSize: 32, fontWeight: 400, letterSpacing: "-0.02em", lineHeight: 1.05, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
   unit: { marginLeft: 6, fontSize: 13, letterSpacing: 0, color: "#556265" },
+  peak: { margin: 0, fontSize: 12, color: "#556265", fontVariantNumeric: "tabular-nums" },
   svg: { display: "block", flexShrink: 1, minWidth: 0 },
 })

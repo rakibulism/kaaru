@@ -7,7 +7,7 @@ import { Add01Icon, CreditCardIcon, Settings02Icon } from "@hugeicons/core-free-
 import type { BalanceProps } from "../_contract"
 
 /** The page's one loud surface: an electric-blue card with a big light balance and a lime runway chip. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, runwayDays, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const pct = usage ? Math.max(0, Math.min(100, (usage.value / (usage.max || 1)) * 100)) : 0
   return (
     <section {...stylex.props(styles.card)}>
@@ -21,9 +21,18 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
 
       <div {...stylex.props(styles.main)}>
         <Figure text={balance} />
-        <p {...stylex.props(styles.runway)}>
-          <span {...stylex.props(styles.chip)}>{runway}</span>
-        </p>
+        {runwayDays ? (
+          <p {...stylex.props(styles.runway, styles.split)}>
+            <span {...stylex.props(styles.chip)}>
+              About {Math.round(runwayDays.value)} {Math.round(runwayDays.value) === 1 ? "day" : "days"} left
+            </span>
+            <span {...stylex.props(styles.rate)}>{runway}</span>
+          </p>
+        ) : (
+          <p {...stylex.props(styles.runway)}>
+            <span {...stylex.props(styles.chip)}>{runway}</span>
+          </p>
+        )}
       </div>
 
       {autoTopUp ? (
@@ -60,7 +69,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             </button>
           ) : null}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.button, styles.secondary)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.button, styles.secondary)}>
               <HugeiconsIcon icon={Settings02Icon} size={17} strokeWidth={1.6} aria-hidden />
               {secondaryAction}
             </button>
@@ -115,6 +124,8 @@ const styles = stylex.create({
   figSmall: { fontSize: "0.38em", fontWeight: 400, letterSpacing: 0, marginTop: "0.12em" },
   figAfter: { marginLeft: "0.12em" },
   runway: { margin: 0, display: "flex" },
+  split: { alignItems: "center", gap: 8, flexWrap: "wrap" },
+  rate: { fontSize: 14, color: "#D6DCFF" },
   chip: {
     display: "inline-flex",
     alignItems: "center",

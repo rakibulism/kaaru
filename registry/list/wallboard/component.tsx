@@ -9,7 +9,7 @@ type Tone = NonNullable<ListItem["tone"]>
 const TONE_WORD: Record<Tone, string> = { positive: "On target", warning: "Watch", critical: "Over target", neutral: "Info" }
 
 /** Capsule rows on a white card. The first critical item gets the dark green-into-orange row. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -31,7 +31,7 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
           const tone: Tone = it.tone ?? "neutral"
           const urgent = i === 0 && tone === "critical"
           return (
-            <li key={it.id} {...stylex.props(styles.row, urgent && styles.urgent)}>
+            <li key={it.id} {...stylex.props(styles.row, !!it.action && styles.rowWithAction, urgent && styles.urgent)}>
               <div {...stylex.props(styles.meta)}>
                 <span {...stylex.props(styles.badge, styles[tone], urgent && styles.onColor)}>
                   <span aria-hidden {...stylex.props(styles.dot, tone === "warning" && styles.ring, tone === "critical" && styles.sq)} />
@@ -41,6 +41,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
               </div>
               <p {...stylex.props(styles.rowTitle)}>{it.title}</p>
               {it.value ? <span {...stylex.props(styles.value)}>{it.value}</span> : null}
+              {it.action ? (
+                <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.btn, styles.rowBtn, urgent && styles.rowBtnUrgent)}>
+                  {it.action}
+                </button>
+              ) : null}
             </li>
           )
         })}
@@ -104,6 +109,16 @@ const styles = stylex.create({
     backgroundColor: "#F2F2F3",
     color: "#1B1A1D",
   },
+  rowWithAction: { gridTemplateColumns: { default: "minmax(0, 1fr) auto auto", [PHONE]: "minmax(0, 1fr) auto" } },
+  // Desktop: the action sits at the row's right edge, across its lines; phones put it under the text.
+  rowBtn: {
+    gridColumn: { default: "3", [PHONE]: "1 / -1" },
+    gridRow: { default: "1 / span 2", [PHONE]: "auto" },
+    alignSelf: "center",
+    justifySelf: "start",
+    marginTop: { default: 0, [PHONE]: 4 },
+  },
+  rowBtnUrgent: { borderColor: "transparent", backgroundColor: { default: "#FFFFFF", ":hover": "#E6E6E8" }, color: "#1B1A1D", outlineColor: "#FFFFFF" },
   urgent: {
     backgroundColor: "#1F4436",
     backgroundImage: "linear-gradient(110deg, #1F4436 0%, #1F4436 30%, #B4500C 100%)",

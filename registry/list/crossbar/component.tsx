@@ -13,7 +13,7 @@ const iconFor = (tone: ListItem["tone"]) =>
   tone === "critical" || tone === "warning" ? Alert02Icon : tone === "positive" ? CheckmarkCircle02Icon : InformationCircleIcon
 
 /** Gray rounded tiles in a white panel. Trouble gets an orange icon circle; each tile can be dismissed. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const [dismissed, setDismissed] = useState<string[]>([])
   const shown = items.filter((i) => !dismissed.includes(i.id))
   return (
@@ -51,6 +51,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                 </div>
                 <p {...stylex.props(styles.text)}>{item.meta}</p>
                 <div {...stylex.props(styles.actions)}>
+                  {item.action ? (
+                    <button type="button" onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.btn, styles.solid)}>
+                      {item.action}
+                    </button>
+                  ) : null}
                   <button type="button" onClick={() => setDismissed((d) => [...d, item.id])} {...stylex.props(styles.btn, styles.light)}>
                     Dismiss
                   </button>
@@ -113,6 +118,7 @@ const styles = stylex.create({
     transitionDuration: "140ms",
     transform: { default: null, ":active": "scale(.98)" },
   },
+  solid: { backgroundColor: { default: "#161616", ":hover": "#2E2E2E" }, color: "#FFFFFF" },
   light: { backgroundColor: { default: "#FFFFFF", ":hover": "#EFEFEF" }, color: "#161616" },
   outline: { backgroundColor: { default: "#F6F6F6", ":hover": "#ECECEC" }, color: "#161616" },
   ghost: { backgroundColor: { default: "transparent", ":hover": "#F6F6F6" }, color: "#161616" },

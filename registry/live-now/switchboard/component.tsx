@@ -30,16 +30,44 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
                 <span aria-hidden {...stylex.props(styles.lamp, LAMP[tone])} />
                 <span {...stylex.props(styles.label)}>{it.label}</span>
               </span>
-              <span {...stylex.props(styles.value, tone === "critical" && styles.hot)}>
-                {it.value}
-                {it.unit ? <span {...stylex.props(styles.suffix)}> {it.unit}</span> : null}
-              </span>
+              {it.limit && it.limit.max > 0 ? (
+                <span {...stylex.props(styles.timerRow)}>
+                  <Ring label={it.label} limit={it.limit} tone={tone} />
+                  <span {...stylex.props(styles.value, tone === "critical" && styles.hot)}>
+                    {it.value}
+                    {it.unit ? <span {...stylex.props(styles.suffix)}> {it.unit}</span> : null}
+                  </span>
+                </span>
+              ) : (
+                <span {...stylex.props(styles.value, tone === "critical" && styles.hot)}>
+                  {it.value}
+                  {it.unit ? <span {...stylex.props(styles.suffix)}> {it.unit}</span> : null}
+                </span>
+              )}
               {it.trend && it.trend.length ? <Lane values={it.trend} tone={tone} /> : <span aria-hidden {...stylex.props(styles.laneEmpty)} />}
             </li>
           )
         })}
       </ul>
     </section>
+  )
+}
+
+/** Used of a limit as the console's timer ring: a faint track that fills toward the max in the tone color. */
+function Ring({ label, limit, tone }: { label: string; limit: NonNullable<LiveItem["limit"]>; tone: Tone }) {
+  const share = Math.max(0, Math.min(1, limit.value / limit.max))
+  return (
+    <svg
+      viewBox="0 0 44 44"
+      width="52"
+      height="52"
+      role="img"
+      aria-label={`${label}: ${limit.value} of ${limit.max}`}
+      {...stylex.props(styles.ring)}
+    >
+      <circle cx="22" cy="22" r="18" {...stylex.props(styles.ringTrack)} />
+      <circle cx="22" cy="22" r="18" strokeDasharray={`${share * 113} 113`} {...stylex.props(styles.ringFill, RING[tone])} />
+    </svg>
   )
 }
 
@@ -120,7 +148,16 @@ const styles = stylex.create({
   barInfo: { backgroundImage: "linear-gradient(180deg, #7CC4CC, rgba(124,196,204,0.25))" },
   barNow: { animationName: breathe, animationDuration: "1.6s", animationIterationCount: "infinite" },
   h: (pct: number) => ({ height: `${pct}%` }),
+  timerRow: { display: "flex", alignItems: "center", gap: 10, minWidth: 0, flexWrap: "wrap" },
+  ring: { flexShrink: 0, transform: "rotate(-90deg)" },
+  ringTrack: { fill: "none", stroke: "rgba(255,255,255,0.08)", strokeWidth: 4 },
+  ringFill: { fill: "none", strokeWidth: 4, strokeLinecap: "round", transitionProperty: "stroke-dasharray", transitionDuration: "900ms" },
+  ringGood: { stroke: "#3DDC68" },
+  ringWarn: { stroke: "#F2B45A" },
+  ringBad: { stroke: "#E65753" },
+  ringInfo: { stroke: "#7CC4CC" },
 })
 
 const LAMP: Record<Tone, stylex.StyleXStyles> = { positive: styles.lampGood, warning: styles.lampWarn, critical: styles.lampBad, neutral: styles.lampInfo }
+const RING: Record<Tone, stylex.StyleXStyles> = { positive: styles.ringGood, warning: styles.ringWarn, critical: styles.ringBad, neutral: styles.ringInfo }
 const BAR: Record<Tone, stylex.StyleXStyles> = { positive: styles.barGood, warning: styles.barWarn, critical: styles.barBad, neutral: styles.barInfo }

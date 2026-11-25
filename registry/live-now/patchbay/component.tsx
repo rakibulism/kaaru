@@ -1,6 +1,6 @@
 import * as stylex from "@stylexjs/stylex"
 
-import type { LiveNowProps } from "../_contract"
+import type { LiveItem, LiveNowProps } from "../_contract"
 
 const PHONE = "@media (max-width: 860px)"
 
@@ -13,6 +13,8 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
   const cut = title.indexOf(" ")
   const first = cut < 0 ? title : title.slice(0, cut)
   const second = cut < 0 ? "" : title.slice(cut + 1)
+  const leadShare = lead?.limit && lead.limit.max > 0 ? Math.max(0, lead.limit.value / lead.limit.max) : null
+  const capped = rest.filter((it) => it.limit && it.limit.max > 0)
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -23,10 +25,15 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
         <p {...stylex.props(styles.lede)}>{subtitle}</p>
       </header>
       {lead ? (
-        <p {...stylex.props(styles.stat)}>
-          <span {...stylex.props(styles.big)}>{lead.value}</span>
-          <span {...stylex.props(styles.per)}>/{lead.unit ?? lead.label.toLowerCase()}</span>
-        </p>
+        <div {...stylex.props(styles.top)}>
+          <p {...stylex.props(styles.stat)}>
+            <span {...stylex.props(styles.big)}>{lead.value}</span>
+            <span {...stylex.props(styles.per)}>/{lead.unit ?? lead.label.toLowerCase()}</span>
+          </p>
+          {leadShare !== null && lead.limit ? (
+            <Arc share={leadShare} label={`${lead.label}: ${lead.limit.value} of ${lead.limit.max}`} />
+          ) : null}
+        </div>
       ) : null}
       {rest.length ? (
         <dl {...stylex.props(styles.facts)}>
@@ -45,7 +52,62 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
         </dl>
       ) : null}
       {lead?.trend && lead.trend.length > 1 ? <Trace values={lead.trend} /> : null}
+      {capped.map((it) => (
+        <Capacity key={it.id} item={it} />
+      ))}
     </section>
+  )
+}
+
+/** The dashed arc from 7 o'clock round to 5 o'clock, solid up to the share in use, with a white dot there. */
+function Arc({ share, label }: { share: number; label: string }) {
+  const R = 46
+  const C = 56
+  const start = Math.PI * 0.75
+  const sweep = Math.PI * 1.5
+  const f = Math.min(share, 1)
+  const pt = (t: number) => [C + R * Math.cos(start + sweep * t), C + R * Math.sin(start + sweep * t)] as const
+  const [x0, y0] = pt(0)
+  const [x1, y1] = pt(1)
+  const [xs, ys] = pt(f)
+  return (
+    <svg width={112} height={104} viewBox="0 0 112 104" role="img" aria-label={label} {...stylex.props(styles.arc)}>
+      <path d={`M${x0} ${y0} A${R} ${R} 0 1 1 ${x1} ${y1}`} fill="none" stroke="#FFFFFF" strokeWidth={1.5} strokeDasharray="2 5" strokeLinecap="round" opacity={0.7} />
+      {f > 0 ? <path d={`M${x0} ${y0} A${R} ${R} 0 ${f * sweep > Math.PI ? 1 : 0} 1 ${xs} ${ys}`} fill="none" stroke="#FFFFFF" strokeWidth={1.5} /> : null}
+      <circle cx={xs} cy={ys} r={5} fill="#FFFFFF" />
+      <text x={C} y={C + 6} textAnchor="middle" {...stylex.props(styles.pct)}>
+        {Math.round(share * 100)}%
+      </text>
+    </svg>
+  )
+}
+
+/** A used-of-limit runway: a solid hairline up to the value, a small pink marker, then dots for what is left. */
+function Capacity({ item }: { item: LiveItem }) {
+  const limit = item.limit as NonNullable<LiveItem["limit"]>
+  const pct = Math.max(0, Math.min(100, (limit.value / limit.max) * 100))
+  return (
+    <div {...stylex.props(styles.cap)}>
+      <div {...stylex.props(styles.capRow)}>
+        <span>{item.label}</span>
+        <span {...stylex.props(styles.num)}>
+          {limit.value} of {limit.max}
+        </span>
+      </div>
+      <div
+        role="meter"
+        aria-label={`${item.label}: ${limit.value} of ${limit.max}`}
+        aria-valuemin={0}
+        aria-valuemax={limit.max}
+        aria-valuenow={limit.value}
+        {...stylex.props(styles.track)}
+      >
+        <span aria-hidden {...stylex.props(styles.rest)} />
+        <span aria-hidden {...stylex.props(styles.bar, styles.w(`${pct}%`))} />
+        <span aria-hidden {...stylex.props(styles.mark, styles.at("80%"))} />
+        <span aria-hidden {...stylex.props(styles.knob, styles.at(`${pct}%`))} />
+      </div>
+    </div>
   )
 }
 
@@ -100,5 +162,27 @@ const styles = stylex.create({
   dot: { width: 7, height: 7, boxSizing: "border-box", borderRadius: 999, flexShrink: 0 },
   num: { margin: 0, fontVariantNumeric: "tabular-nums", fontWeight: 400 },
   unit: { fontSize: 13, color: "#F3E6FA" },
+  top: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, minWidth: 0 },
+  arc: { flexShrink: 0, overflow: "visible" },
+  pct: { fill: "#FFFFFF", fontSize: 15, fontWeight: 400, fontFamily: "inherit" },
+  cap: { display: "grid", gap: 10 },
+  capRow: { display: "flex", justifyContent: "space-between", gap: 12, fontSize: 13, color: "#F3E6FA" },
+  track: { position: "relative", height: 10, minWidth: 40 },
+  rest: {
+    position: "absolute",
+    left: 0,
+    right: 0,
+    top: 4,
+    height: 2,
+    color: "rgba(255,255,255,.55)",
+    backgroundImage: "radial-gradient(circle, currentColor 1px, transparent 1.2px)",
+    backgroundSize: "6px 2px",
+    backgroundRepeat: "repeat-x",
+  },
+  bar: { position: "absolute", left: 0, top: 4, height: 2, borderRadius: 999, backgroundColor: "#FFFFFF" },
+  mark: { position: "absolute", top: 1, width: 1, height: 8, backgroundColor: "rgba(255,255,255,.55)" },
+  knob: { position: "absolute", top: 2, width: 6, height: 6, marginLeft: -3, borderRadius: 999, backgroundColor: "#FFE2F0" },
+  w: (w: string) => ({ width: w }),
+  at: (l: string) => ({ left: l }),
   trace: { display: "block", width: "100%", height: 44, overflow: "visible" },
 })

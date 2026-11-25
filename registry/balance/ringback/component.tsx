@@ -6,7 +6,7 @@ import * as stylex from "@stylexjs/stylex"
 import type { BalanceProps } from "../_contract"
 
 /** The black credits card: big light balance, a lime dash meter for spend, and an auto top-up switch on a dark tile. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const [on, setOn] = useState(autoTopUp?.enabled ?? false)
   return (
     <section {...stylex.props(styles.card)}>
@@ -54,7 +54,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             </button>
           ) : null}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.btn, styles.ghost)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.ghost)}>
               {secondaryAction}
             </button>
           ) : null}

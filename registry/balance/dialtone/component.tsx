@@ -13,7 +13,7 @@ function splitMoney(text: string) {
 const INK = "rgba(255,255,255,.92)"
 
 /** A tall amber mesh-gradient tile: title, a white line-art dial, the runway in one sentence, then the big balance. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const { cur, int, dec, rest } = splitMoney(balance)
   const pct = usage ? Math.min(100, Math.max(0, (usage.value / (usage.max || 1)) * 100)) : 0
   return (
@@ -87,7 +87,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             </button>
           ) : null}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.button)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.button)}>
               {secondaryAction}
             </button>
           ) : null}

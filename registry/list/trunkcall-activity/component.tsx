@@ -9,7 +9,7 @@ import type { ListProps } from "../_contract"
 const ICON = { critical: Alert02Icon, warning: Clock01Icon, positive: Tick02Icon, neutral: InformationCircleIcon }
 
 /** A ledger: round cream icon, title over a muted detail line, the amount on the right. Rows tint on hover. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -27,6 +27,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
               <span {...stylex.props(styles.text)}>
                 <span {...stylex.props(styles.itemTitle)}>{it.title}</span>
                 <span {...stylex.props(styles.detail)}>{it.meta}</span>
+                {it.action ? (
+                  <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.rowAction)}>
+                    {it.action}
+                  </button>
+                ) : null}
               </span>
               {it.value ? <span {...stylex.props(styles.amount, tone === "positive" && styles.incoming)}>{it.value}</span> : <span />}
             </li>
@@ -81,6 +86,27 @@ const styles = stylex.create({
   text: { display: "grid", gap: 1, minWidth: 0 },
   itemTitle: { fontSize: 14, fontWeight: 500 },
   detail: { fontSize: 13, color: "#545E47" },
+  // A quiet ledger link: its text lines up with the detail line above.
+  rowAction: {
+    justifySelf: "start",
+    height: 28,
+    marginTop: 4,
+    marginLeft: -10,
+    paddingInline: 10,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "rgba(120,128,100,0.10)", ":hover": "rgba(120,128,100,0.20)" },
+    color: "#1E2812",
+    font: "inherit",
+    fontSize: 13,
+    fontWeight: 500,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#1E2812",
+    outlineOffset: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "140ms",
+  },
   amount: { fontSize: 14, fontWeight: 500, fontVariantNumeric: "tabular-nums", paddingTop: 6, whiteSpace: "nowrap", color: "#1E2812" },
   incoming: { color: "#3B6B1E" },
   ghost: {

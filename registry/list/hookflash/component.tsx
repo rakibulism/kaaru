@@ -14,7 +14,7 @@ const ICON = { critical: Alert02Icon, warning: Alert02Icon, neutral: Information
  * checklist circle (flame for urgent, glass for the rest), then the title and its detail, and the
  * value as a small pill at the end.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -30,25 +30,34 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       </header>
       <ul {...stylex.props(styles.list)}>
         {items.map((it) => (
-          <Row key={it.id} item={it} />
+          <Row key={it.id} item={it} onItemAction={onItemAction} />
         ))}
       </ul>
     </section>
   )
 }
 
-function Row({ item }: { item: ListItem }) {
+function Row({ item, onItemAction }: { item: ListItem; onItemAction?: (id: string) => void }) {
   const tone = item.tone ?? "neutral"
   return (
-    <li {...stylex.props(styles.row)}>
+    <li {...stylex.props(styles.row, item.action ? styles.rowWrap : null)}>
       <span aria-hidden {...stylex.props(styles.icon, tone === "critical" && styles.iconHigh, tone === "positive" && styles.iconDone)}>
         <HugeiconsIcon icon={ICON[tone]} size={18} strokeWidth={1.6} />
       </span>
-      <div {...stylex.props(styles.text)}>
+      <div {...stylex.props(styles.text, item.action ? styles.textWrap : null)}>
         <p {...stylex.props(styles.itemTitle)}>{item.title}</p>
         <p {...stylex.props(styles.meta)}>{item.meta}</p>
       </div>
-      {item.value ? <span {...stylex.props(styles.tag, tone === "critical" && styles.tagStrong)}>{item.value}</span> : null}
+      {item.action ? (
+        <span {...stylex.props(styles.end)}>
+          {item.value ? <span {...stylex.props(styles.tag, tone === "critical" && styles.tagStrong)}>{item.value}</span> : null}
+          <button type="button" onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.action)}>
+            {item.action}
+          </button>
+        </span>
+      ) : item.value ? (
+        <span {...stylex.props(styles.tag, tone === "critical" && styles.tagStrong)}>{item.value}</span>
+      ) : null}
     </li>
   )
 }
@@ -102,6 +111,9 @@ const styles = stylex.create({
     borderTopStyle: "solid",
     borderTopColor: "rgba(255,255,255,.12)",
   },
+  rowWrap: { flexWrap: "wrap" },
+  textWrap: { flexBasis: 160 },
+  end: { display: "inline-flex", alignItems: "center", gap: 8, marginLeft: "auto", flexShrink: 0 },
   icon: { display: "inline-grid", placeItems: "center", width: 36, height: 36, flexShrink: 0, borderRadius: 999, backgroundColor: "rgba(255,255,255,.12)", color: "#FFFFFF" },
   iconHigh: { backgroundColor: "#FF7A3D", color: "#1E1214" },
   iconDone: { backgroundColor: "#FFFFFF", color: "#1E1214" },

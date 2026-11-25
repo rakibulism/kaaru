@@ -16,7 +16,16 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
             <dt {...stylex.props(styles.dt)}>{it.label}</dt>
             <dd {...stylex.props(styles.dd)}>
               <strong {...stylex.props(styles.num, it.tone === "critical" && styles.hot)}>{it.value}</strong>
-              {it.unit ? <span {...stylex.props(styles.of)}>{it.unit}</span> : null}
+              {it.unit ? (
+                <span {...stylex.props(styles.of)}>{it.unit}</span>
+              ) : it.limit ? (
+                <span {...stylex.props(styles.of)}>/ {it.limit.max}</span>
+              ) : null}
+              {it.limit && it.limit.max > 0 ? (
+                <span aria-hidden {...stylex.props(styles.track)}>
+                  <span {...stylex.props(styles.fill, styles.w(Math.min(1, Math.max(0, it.limit.value / it.limit.max))))} />
+                </span>
+              ) : null}
             </dd>
           </div>
         ))}
@@ -69,5 +78,8 @@ const styles = stylex.create({
   num: { fontSize: 15, fontWeight: 500, color: "#E6E6E6", fontVariantNumeric: "tabular-nums" },
   hot: { color: "#FF5401" },
   of: { fontSize: 13, color: "#9A9A9A" },
+  track: { display: "inline-block", width: 44, height: 4, borderRadius: 999, backgroundColor: "#474747", overflow: "hidden" },
+  fill: { display: "block", height: "100%", backgroundColor: "#FF5401", transitionProperty: "width", transitionDuration: "400ms" },
+  w: (p: number) => ({ width: `${p * 100}%` }),
   sub: { margin: 0, paddingInline: 8, fontSize: 12, color: "#9A9A9A" },
 })

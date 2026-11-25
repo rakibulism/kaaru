@@ -2,14 +2,14 @@
 
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Alert02Icon, InformationCircleIcon, Tick02Icon } from "@hugeicons/core-free-icons"
+import { Alert02Icon, ArrowRight01Icon, InformationCircleIcon, Tick02Icon } from "@hugeicons/core-free-icons"
 
 import type { ListItem, ListProps } from "../_contract"
 
 const ICON = { critical: Alert02Icon, warning: Alert02Icon, positive: Tick02Icon, neutral: InformationCircleIcon }
 
 /** "Needs you" rows: a tinted circle by state (pink, amber, green or gray), a bold line over a muted one. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -25,17 +25,17 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       </header>
       <ul {...stylex.props(styles.list)}>
         {items.map((it) => (
-          <Row key={it.id} item={it} />
+          <Row key={it.id} item={it} onItemAction={onItemAction} />
         ))}
       </ul>
     </section>
   )
 }
 
-function Row({ item }: { item: ListItem }) {
+function Row({ item, onItemAction }: { item: ListItem; onItemAction?: (id: string) => void }) {
   const tone = item.tone ?? "neutral"
-  return (
-    <li {...stylex.props(styles.row)}>
+  const body = (
+    <>
       <span aria-hidden {...stylex.props(styles.circle, CIRCLE[tone])}>
         <HugeiconsIcon icon={ICON[tone]} size={17} strokeWidth={1.6} />
       </span>
@@ -44,9 +44,20 @@ function Row({ item }: { item: ListItem }) {
           {item.title}
           {tone === "critical" ? <span {...stylex.props(styles.sr)}> (urgent)</span> : null}
         </span>
-        <span {...stylex.props(styles.detail)}>{item.meta}</span>
+        <span {...stylex.props(styles.detail)}>{item.action ? `${item.action} · ${item.meta}` : item.meta}</span>
       </span>
       {item.value ? <span {...stylex.props(styles.value, tone === "critical" && styles.valueBad)}>{item.value}</span> : null}
+    </>
+  )
+  if (!item.action) return <li {...stylex.props(styles.row)}>{body}</li>
+  return (
+    <li>
+      <button type="button" onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.row, styles.rowBtn)}>
+        {body}
+        <span aria-hidden {...stylex.props(styles.chev)}>
+          <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.6} />
+        </span>
+      </button>
     </li>
   )
 }
@@ -91,8 +102,23 @@ const styles = stylex.create({
     outlineColor: "#1754EA",
     outlineOffset: 2,
   },
-  list: { listStyle: "none", margin: 0, padding: 0, display: "grid" },
-  row: { display: "flex", alignItems: "center", gap: 14, minHeight: 60, paddingBlock: 10 },
+  list: { listStyle: "none", margin: 0, padding: 0, display: "grid", marginInline: -8 },
+  row: { boxSizing: "border-box", display: "flex", alignItems: "center", gap: 14, minHeight: 60, paddingBlock: 10, paddingInline: 8 },
+  rowBtn: {
+    width: "100%",
+    margin: 0,
+    borderWidth: 0,
+    borderRadius: 12,
+    backgroundColor: { default: "transparent", ":hover": "#F5F5F7" },
+    color: "inherit",
+    font: "inherit",
+    textAlign: "left",
+    cursor: "pointer",
+    outlineColor: "#1754EA",
+    outlineOffset: -2,
+    transform: { default: null, ":active": "scale(.99)" },
+  },
+  chev: { display: "inline-flex", flexShrink: 0, color: "#9A9AA0" },
   circle: { display: "inline-grid", placeItems: "center", width: 40, height: 40, flexShrink: 0, borderRadius: 999 },
   critical: { backgroundColor: "#FCE8F1", color: "#C2255C" },
   warning: { backgroundColor: "#FDEED9", color: "#8C5410" },

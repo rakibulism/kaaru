@@ -13,7 +13,7 @@ const ORDER: Tone[] = ["critical", "warning", "neutral", "positive"]
 const WORD: Record<Tone, string> = { critical: "Urgent", warning: "Soon", neutral: "Info", positive: "Done" }
 const ICON = { critical: Alert02Icon, warning: Clock01Icon, neutral: InformationCircleIcon, positive: CheckmarkCircle02Icon }
 
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const id = useId()
   const tones = ORDER.filter((t) => items.some((i) => (i.tone ?? "neutral") === t))
   return (
@@ -57,6 +57,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                 <div {...stylex.props(styles.row)}>
                   <span {...stylex.props(styles.chip, CHIP[tone])}>{WORD[tone]}</span>
                   {i.value ? <span {...stylex.props(styles.value)}>{i.value}</span> : null}
+                  {i.action ? (
+                    <button type="button" onClick={() => onItemAction?.(i.id)} {...stylex.props(styles.rail)}>
+                      {i.action}
+                    </button>
+                  ) : null}
                 </div>
               </div>
             </li>
@@ -137,6 +142,29 @@ const styles = stylex.create({
   row: { display: "flex", alignItems: "center", gap: 8, marginTop: 4, flexWrap: "wrap" },
   chip: { display: "inline-flex", alignItems: "center", height: 24, paddingInline: 10, borderRadius: 999, fontSize: 12, whiteSpace: "nowrap" },
   value: { fontSize: 15, fontWeight: 300, fontVariantNumeric: "tabular-nums" },
+  // The source's rail button; its inset highlight is a 1px line here.
+  rail: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 30,
+    paddingInline: 10,
+    flexShrink: 0,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "rgba(255,255,255,0.06)",
+    borderRadius: 999,
+    backgroundColor: { default: "#2A2C2E", ":hover": "#373739" },
+    color: "#F2F4F3",
+    font: "inherit",
+    fontSize: 13,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#3DDC68",
+    outlineOffset: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "120ms",
+  },
 })
 
 const COUNT: Record<Tone, stylex.StyleXStyles> = { critical: styles.cBad, warning: styles.cWarn, neutral: styles.cInfo, positive: styles.cGood }

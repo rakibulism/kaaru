@@ -10,10 +10,32 @@ const PHONE = "@media (max-width: 720px)"
 const MID = "@media (max-width: 1100px)"
 
 /** Charcoal strip: the workspace as the chosen pill, then search, action circles and the account pill. */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
+  const hasNav = Boolean(nav?.length)
   return (
-    <header {...stylex.props(styles.bar)}>
-      <span {...stylex.props(styles.workspace)}>{workspace}</span>
+    <header {...stylex.props(styles.bar, hasNav && styles.barWithNav)}>
+      <span {...stylex.props(styles.workspace, hasNav && styles.workspacePlain)}>{workspace}</span>
+      {hasNav ? (
+        <nav aria-label="Sections" {...stylex.props(styles.nav)}>
+          <ul {...stylex.props(styles.navList)}>
+            {nav!.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.pill, on && styles.pillOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
       <div {...stylex.props(styles.right)}>
         <label {...stylex.props(styles.search)}>
           <HugeiconsIcon icon={Search01Icon} size={18} strokeWidth={1.6} aria-hidden />
@@ -81,7 +103,54 @@ const styles = stylex.create({
     overflow: "hidden",
     textOverflow: "ellipsis",
   },
-  right: { display: "flex", alignItems: "center", gap: 8, marginLeft: "auto", minWidth: 0, flexShrink: 1 },
+  /** With section pills beside it, the workspace drops its chosen-pill look so only the current section reads as selected. */
+  workspacePlain: { justifySelf: "start", maxWidth: "100%", paddingInline: 4, borderColor: "transparent", backgroundColor: "transparent", color: "#E6E6E6" },
+  /** Product sections as outlined glass pills, the current one filled. On phones they take their own scrolling row. */
+  /** On phones the bar becomes a two-row grid: workspace and tools, then the pills in their own scrolling row. */
+  barWithNav: {
+    display: { default: "flex", [PHONE]: "grid" },
+    gridTemplateColumns: "minmax(0, 1fr) auto",
+    rowGap: 12,
+  },
+  nav: {
+    minWidth: 0,
+    flexShrink: 1,
+    gridColumn: { default: "auto", [PHONE]: "1 / -1" },
+    gridRow: { default: "auto", [PHONE]: "2" },
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    margin: -4,
+    padding: 4,
+  },
+  navList: { display: "flex", gap: 6, margin: 0, padding: 0, listStyle: "none" },
+  li: { display: "flex" },
+  pill: {
+    display: "inline-flex",
+    alignItems: "center",
+    height: 40,
+    paddingInline: 18,
+    borderWidth: 1,
+    borderStyle: "solid",
+    borderColor: "#2E2E2E",
+    borderRadius: 999,
+    backgroundColor: { default: "rgba(22,22,22,.72)", ":hover": "#2D2D2D" },
+    color: { default: "#9A9A9A", ":hover": "#E6E6E6" },
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#E6E6E6",
+    outlineOffset: 2,
+    transitionProperty: "background-color, color",
+    transitionDuration: "140ms",
+  },
+  pillOn: {
+    borderColor: "#A1A1A1",
+    backgroundColor: { default: "#A1A1A1", ":hover": "#A1A1A1" },
+    color: { default: "#161616", ":hover": "#161616" },
+    fontWeight: 500,
+  },
+  right: { display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 8, marginLeft: "auto", minWidth: 0, flexShrink: 1 },
   search: {
     borderWidth: 1,
     borderStyle: "solid",

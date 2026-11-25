@@ -12,7 +12,7 @@ type Tone = NonNullable<ListItem["tone"]>
  * A receipt on a pastel gradient card: each item is a step on a thin rail, marked done (ink check),
  * failed (coral cross), live (pulsing lime) or waiting (dashed ring), with its value in the time column.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <div {...stylex.props(styles.head)}>
@@ -41,6 +41,11 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
               <span {...stylex.props(styles.text)}>
                 <span {...stylex.props(styles.title, tone === "neutral" && styles.titleWait, tone === "critical" && styles.titleFail)}>{it.title}</span>
                 <span {...stylex.props(styles.sub)}>{it.meta}</span>
+                {it.action ? (
+                  <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.pill, styles.rowPill)}>
+                    {it.action}
+                  </button>
+                ) : null}
               </span>
             </li>
           )
@@ -124,5 +129,6 @@ const styles = stylex.create({
   title: { fontSize: 14.5, fontWeight: 600, lineHeight: 1.3 },
   titleWait: { fontWeight: 500, color: "#2E2E33" },
   titleFail: { color: "#B0301C" },
+  rowPill: { justifySelf: "start", minHeight: 34, marginTop: 6, paddingInline: 14, fontSize: 13, fontWeight: 500 },
   sub: { fontSize: 13, lineHeight: 1.4, color: "#2E2E33" },
 })

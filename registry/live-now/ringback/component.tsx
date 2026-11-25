@@ -31,11 +31,32 @@ export function LiveNow({ title, subtitle, items }: LiveNowProps) {
                 {it.unit ? <span {...stylex.props(styles.unit)}>{it.unit}</span> : null}
               </span>
               {it.trend && it.trend.length > 1 ? <Trace values={it.trend} /> : null}
+              {it.limit && it.limit.max > 0 ? <Meter label={it.label} limit={it.limit} /> : null}
             </li>
           )
         })}
       </ul>
     </section>
+  )
+}
+
+/** Used of a limit as a row of 30 short pill dashes, filled in lime up to the share. */
+function Meter({ label, limit }: { label: string; limit: NonNullable<LiveItem["limit"]> }) {
+  const count = 30
+  const filled = Math.round(Math.max(0, Math.min(1, limit.value / limit.max)) * count)
+  return (
+    <div
+      role="meter"
+      aria-label={`${label}: ${limit.value} of ${limit.max}`}
+      aria-valuemin={0}
+      aria-valuemax={limit.max}
+      aria-valuenow={limit.value}
+      {...stylex.props(styles.meter)}
+    >
+      {Array.from({ length: count }, (_, i) => (
+        <span key={i} aria-hidden {...stylex.props(styles.dash, i < filled && styles.dashOn)} />
+      ))}
+    </div>
   )
 }
 
@@ -109,5 +130,8 @@ const styles = stylex.create({
   value: { display: "inline-flex", alignItems: "baseline", gap: 6, fontSize: { default: 40, "@media (max-width: 520px)": 32 }, fontWeight: 300, letterSpacing: "-0.03em", lineHeight: 1, fontVariantNumeric: "tabular-nums" },
   unit: { fontSize: 13, letterSpacing: 0, color: "#9AA0A6" },
   trace: { display: "block", width: "100%", height: 22, overflow: "visible" },
+  meter: { display: "grid", gridTemplateColumns: "repeat(30, minmax(0, 1fr))", columnGap: 3, alignItems: "center", minHeight: 10, width: "100%" },
+  dash: { height: 4, borderRadius: 999, backgroundColor: "#2E3134" },
+  dashOn: { backgroundColor: "#C3FF00" },
   sr: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
 })

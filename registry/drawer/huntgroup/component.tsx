@@ -28,6 +28,7 @@ export function Drawer({
   primaryAction,
   secondaryAction,
   onPrimaryAction,
+  onSecondaryAction,
   presentation = "modal",
 }: DrawerProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
@@ -85,7 +86,7 @@ export function Drawer({
       {primaryAction || secondaryAction ? (
         <footer {...stylex.props(styles.foot)}>
           {secondaryAction ? (
-            <button type="button" onClick={close} {...stylex.props(styles.pill, styles.pillLight)}>
+            <button type="button" onClick={() => { onSecondaryAction?.(); onOpenChange(false) }} {...stylex.props(styles.pill, styles.pillLight)}>
               {secondaryAction}
             </button>
           ) : null}

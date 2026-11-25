@@ -13,7 +13,7 @@ const ICON = { critical: Alert02Icon, warning: Alert02Icon, positive: Tick02Icon
 const WORD: Record<Tone, string> = { critical: "Urgent", warning: "Warning", positive: "Done", neutral: "Notice" }
 
 /** White alert tiles in the tray, a black count pill in the corner; urgent rows get a red-orange icon well. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const [all, setAll] = useState(false)
   const shown = all ? items : items.slice(0, FIRST)
   return (
@@ -41,6 +41,13 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
               <div {...stylex.props(styles.body)}>
                 <p {...stylex.props(styles.itemTitle)}>{it.title}</p>
                 <p {...stylex.props(styles.detail)}>{it.meta}</p>
+                {it.action ? (
+                  <div {...stylex.props(styles.act)}>
+                    <button type="button" onClick={() => onItemAction?.(it.id)} {...stylex.props(styles.btn, styles.outline)}>
+                      {it.action}
+                    </button>
+                  </div>
+                ) : null}
               </div>
               {it.value ? <span {...stylex.props(styles.value)}>{it.value}</span> : null}
             </li>
@@ -116,6 +123,7 @@ const styles = stylex.create({
   body: { display: "grid", gap: 2, flexGrow: 1, minWidth: 0 },
   itemTitle: { margin: 0, fontSize: 14, fontWeight: 500 },
   detail: { margin: 0, fontSize: 13, color: "#5F646C" },
+  act: { marginTop: 6 },
   value: { flexShrink: 0, alignSelf: "center", fontSize: 18, fontWeight: 300, letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
   foot: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap", marginTop: -6 },
   btn: {

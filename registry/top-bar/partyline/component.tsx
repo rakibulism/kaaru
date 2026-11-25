@@ -8,11 +8,13 @@ import type { TopBarProps } from "../_contract"
 
 const MID = "@media (max-width: 1199px)"
 const PHONE = "@media (max-width: 640px)"
+const NAV_ROW = "@media (max-width: 1024px)"
 
 /** Frosted pill nav on near-black: the workspace on a white tile, a search pill, square-round action buttons, then you. */
-export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }: TopBarProps) {
+export function TopBar({ workspace, searchPlaceholder, actions, user, onAction, nav, activeNavId, onNavigate }: TopBarProps) {
+  const hasNav = Boolean(nav?.length)
   return (
-    <header {...stylex.props(styles.bar)}>
+    <header {...stylex.props(styles.bar, hasNav && styles.barWithNav)}>
       <span {...stylex.props(styles.logo)}>
         <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden {...stylex.props(styles.mark)}>
           <rect width="24" height="24" rx="7" fill="#FFFFFF" />
@@ -23,8 +25,29 @@ export function TopBar({ workspace, searchPlaceholder, actions, user, onAction }
         </svg>
         <span {...stylex.props(styles.word)}>{workspace}</span>
       </span>
+      {hasNav ? (
+        <nav aria-label="Main" {...stylex.props(styles.pills)}>
+          <ul {...stylex.props(styles.pillList)}>
+            {nav!.map((n) => {
+              const on = n.id === activeNavId
+              return (
+                <li key={n.id} {...stylex.props(styles.li)}>
+                  <button
+                    type="button"
+                    aria-current={on ? "page" : undefined}
+                    onClick={() => onNavigate?.(n.id)}
+                    {...stylex.props(styles.pill, on && styles.pillOn)}
+                  >
+                    {n.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </nav>
+      ) : null}
       <div {...stylex.props(styles.nav)}>
-        <label {...stylex.props(styles.search)}>
+        <label {...stylex.props(styles.search, hasNav && styles.searchBesideNav)}>
           <HugeiconsIcon icon={Search01Icon} size={18} strokeWidth={1.6} aria-hidden />
           <input type="search" placeholder={searchPlaceholder} aria-label={searchPlaceholder} {...stylex.props(styles.input)} />
         </label>
@@ -73,6 +96,45 @@ const styles = stylex.create({
   logo: { display: "inline-flex", alignItems: "center", gap: 10, minWidth: 0, flexShrink: 1 },
   mark: { flexShrink: 0 },
   word: { fontSize: 17, fontWeight: 500, letterSpacing: "-0.01em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" },
+  /** With sections, the frosted pills sit after the logo (current one white); below 1024 px they take their own scrolling row. */
+  barWithNav: {
+    display: { default: "flex", [NAV_ROW]: "grid" },
+    gridTemplateColumns: "minmax(0, 1fr) auto auto",
+    rowGap: 12,
+  },
+  /** A narrower search when the pills share the row, so the workspace name keeps its room. */
+  searchBesideNav: { width: { default: 220, [MID]: 180, [PHONE]: 44 } },
+  pills: {
+    gridColumn: { default: "auto", [NAV_ROW]: "1 / -1" },
+    gridRow: { default: "auto", [NAV_ROW]: "2" },
+    flexShrink: 1,
+    minWidth: 0,
+    overflowX: "auto",
+    scrollbarWidth: "none",
+    padding: 4,
+    margin: -4,
+  },
+  pillList: { display: "flex", alignItems: "center", gap: 6, margin: 0, padding: 0, listStyle: "none" },
+  li: { display: "flex" },
+  pill: {
+    display: "inline-flex",
+    alignItems: "center",
+    height: 44,
+    paddingInline: { default: 18, [MID]: 14 },
+    borderWidth: 0,
+    borderRadius: 14,
+    backgroundColor: { default: "rgba(255,255,255,.12)", ":hover": "rgba(255,255,255,.2)" },
+    color: "rgba(245,244,242,.82)",
+    font: "inherit",
+    fontSize: 14,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#6ECC64",
+    outlineOffset: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "140ms",
+  },
+  pillOn: { backgroundColor: { default: "#FFFFFF", ":hover": "#FFFFFF" }, color: "#111013", fontWeight: 500 },
   nav: { display: "flex", alignItems: "center", gap: 6, flexGrow: 1, justifyContent: "flex-end", minWidth: 0 },
   search: {
     boxSizing: "border-box",

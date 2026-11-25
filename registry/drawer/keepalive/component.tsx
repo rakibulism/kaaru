@@ -10,7 +10,7 @@ import type { DrawerProps, DrawerRow } from "../_contract"
 type Tone = NonNullable<DrawerRow["tone"]>
 
 /** A floating white side sheet: bold title, round close button, facts as soft tiles, lime primary action. */
-export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, presentation = "modal" }: DrawerProps) {
+export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction, presentation = "modal" }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
 
@@ -49,7 +49,7 @@ export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primar
       {primaryAction || secondaryAction ? (
         <footer {...stylex.props(styles.foot)}>
           {secondaryAction ? (
-            <button type="button" onClick={() => onOpenChange(false)} {...stylex.props(styles.btn, styles.ghost)}>
+            <button type="button" onClick={() => { onSecondaryAction?.(); onOpenChange(false) }} {...stylex.props(styles.btn, styles.ghost)}>
               {secondaryAction}
             </button>
           ) : null}

@@ -28,7 +28,7 @@ function splitLead(item: ListItem) {
 }
 
 /** A sideways row of pastel aura tiles, each with white line art, one big light number and its sentence. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const track = useRef<HTMLUListElement>(null)
   const scroll = (dir: 1 | -1) => {
     const el = track.current
@@ -87,6 +87,14 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                   <span>{sentence}</span>
                 </h3>
                 <p {...stylex.props(styles.detail)}>{item.meta}</p>
+                {item.action ? (
+                  <button type="button" onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.action)}>
+                    {item.action}
+                    <span aria-hidden="true" {...stylex.props(styles.actionDot)}>
+                      <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.8} />
+                    </span>
+                  </button>
+                ) : null}
               </div>
             </li>
           )
@@ -258,4 +266,30 @@ const styles = stylex.create({
     overflowWrap: "anywhere",
   },
   detail: { margin: 0, fontSize: 13, lineHeight: 1.4, color: "rgba(21,21,21,.78)" },
+  action: {
+    justifySelf: "start",
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 10,
+    minHeight: 44,
+    paddingLeft: 16,
+    paddingRight: 6,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "rgba(255,255,255,.82)", ":hover": "#FFFFFF" },
+    color: "#151515",
+    font: "inherit",
+    fontSize: 13,
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#151515",
+    outlineOffset: 2,
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    transform: { default: null, ":active": "scale(.97)" },
+    transitionProperty: "transform, background-color",
+    transitionDuration: "140ms",
+  },
+  actionDot: { display: "inline-grid", placeItems: "center", width: 32, height: 32, borderRadius: 999, backgroundColor: "#151515", color: "#FFFFFF" },
 })

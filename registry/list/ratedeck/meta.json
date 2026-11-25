@@ -5,7 +5,7 @@
   "avoidWhen": ["Dark interfaces", "Long feeds where 40px badges take too much room"],
   "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "hairline", "coral"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 440, "height": 480 },
+  "preview": { "width": 440, "height": 594 },
   "source": "ratedeck",
   "fonts": ["Urbanist"]
 }

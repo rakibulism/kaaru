@@ -9,7 +9,7 @@ import type { ListItem, ListProps } from "../_contract"
 const ICON = { critical: Alert02Icon, warning: Clock01Icon, positive: CheckmarkCircle02Icon, neutral: InformationCircleIcon }
 
 /** Each item is a charcoal mini card with a round tone icon, a title, its context and a value. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -25,14 +25,14 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       </header>
       <ul {...stylex.props(styles.list)}>
         {items.map((i) => (
-          <Row key={i.id} item={i} />
+          <Row key={i.id} item={i} onAction={onItemAction} />
         ))}
       </ul>
     </section>
   )
 }
 
-function Row({ item }: { item: ListItem }) {
+function Row({ item, onAction }: { item: ListItem; onAction?: (id: string) => void }) {
   const tone = item.tone ?? "neutral"
   return (
     <li {...stylex.props(styles.item)}>
@@ -42,6 +42,13 @@ function Row({ item }: { item: ListItem }) {
       <div {...stylex.props(styles.body)}>
         <p {...stylex.props(styles.itemTitle)}>{item.title}</p>
         <p {...stylex.props(styles.meta)}>{item.meta}</p>
+        {item.action ? (
+          <div {...stylex.props(styles.row)}>
+            <button type="button" onClick={() => onAction?.(item.id)} {...stylex.props(styles.solid)}>
+              {item.action}
+            </button>
+          </div>
+        ) : null}
       </div>
       {item.value ? <span {...stylex.props(styles.value, tone === "critical" && styles.bad)}>{item.value}</span> : null}
     </li>
@@ -89,6 +96,29 @@ const styles = stylex.create({
   body: { display: "grid", gap: 4, minWidth: 0, flexGrow: 1 },
   itemTitle: { margin: 0, fontSize: 14, fontWeight: 500 },
   meta: { margin: 0, fontSize: 13, color: "#9e9e9e" },
+  row: { display: "flex", alignItems: "center", gap: 6, marginTop: 4, flexWrap: "wrap" },
+  // The source's solid white pill.
+  solid: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    height: 32,
+    paddingInline: 14,
+    flexShrink: 0,
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "#FFFFFF", ":hover": "#E6E6E6" },
+    color: "#111111",
+    font: "inherit",
+    fontSize: 13,
+    fontWeight: 600,
+    whiteSpace: "nowrap",
+    cursor: "pointer",
+    outlineColor: "#d7ff00",
+    outlineOffset: 2,
+    transitionProperty: "background-color",
+    transitionDuration: "120ms",
+  },
   value: { flexShrink: 0, alignSelf: "center", fontSize: 15, fontWeight: 700, letterSpacing: "-0.01em", fontVariantNumeric: "tabular-nums" },
   bad: { color: "#ff7a6b" },
 })

@@ -7,6 +7,7 @@ import { ArrowRight01Icon } from "@hugeicons/core-free-icons"
 import type { ListItem, ListProps } from "../_contract"
 
 const PHONE = "@media (max-width: 860px)"
+const SMALL = "@media (max-width: 599px)"
 type Tone = NonNullable<ListItem["tone"]>
 const TONE_WORD: Record<Tone, string> = { positive: "On target", warning: "Watch", critical: "Over target", neutral: "Info" }
 const SHADES = ["#E4E5E5", "#D2D3D3", "#C1C2C2", "#B0B1B1"]
@@ -16,7 +17,7 @@ const TONE_COLOR: Record<Tone, string> = { positive: "#1F5C41", warning: "#6E480
  * Stacked gray "tickets" inside a dark card with a green corner tint, darker down the stack,
  * with round notches where two tickets meet. Each ticket is a button.
  */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -45,7 +46,7 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                   <span aria-hidden {...stylex.props(styles.notch, styles.n3)} />
                 </>
               ) : null}
-              <button type="button" onClick={onAction} {...stylex.props(styles.hit)}>
+              <button type="button" onClick={it.action ? () => onItemAction?.(it.id) : onAction} {...stylex.props(styles.hit)}>
                 <span {...stylex.props(styles.name)}>
                   <strong {...stylex.props(styles.strong)}>{it.title}</strong>
                   <span {...stylex.props(styles.sub)}>{it.meta}</span>
@@ -56,7 +57,8 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
                     <span aria-hidden {...stylex.props(styles.dot, tone === "warning" && styles.ring, tone === "critical" && styles.sq)} />
                     <span {...stylex.props(styles.sr)}>{TONE_WORD[tone]}</span>
                   </span>
-                  <span {...stylex.props(styles.arrow)}>
+                  <span {...stylex.props(styles.arrow, !!it.action && styles.arrowLabel)}>
+                    {it.action ? <span {...stylex.props(styles.arrowText)}>{it.action}</span> : null}
                     <HugeiconsIcon icon={ArrowRight01Icon} size={16} strokeWidth={1.6} aria-hidden />
                   </span>
                 </span>
@@ -151,5 +153,18 @@ const styles = stylex.create({
   ring: { backgroundColor: "transparent", borderWidth: 2, borderStyle: "solid", borderColor: "currentColor" },
   sq: { borderRadius: 2 },
   arrow: { display: "inline-grid", placeItems: "center", width: 32, height: 32, borderRadius: 999, backgroundColor: "#FFFFFF", color: "#1B1A1D" },
+  // With a row action, the white arrow circle grows into a pill that names it.
+  // Phones keep the round arrow; the label stays in the ticket's accessible name.
+  arrowLabel: { display: "inline-flex", alignItems: "center", gap: 4, width: { default: "auto", [SMALL]: 32 }, paddingLeft: { default: 12, [SMALL]: 0 }, paddingRight: { default: 8, [SMALL]: 0 }, justifyContent: "center" },
+  arrowText: {
+    fontSize: 13,
+    fontWeight: 500,
+    whiteSpace: "nowrap",
+    position: { default: "static", [SMALL]: "absolute" },
+    width: { default: "auto", [SMALL]: 1 },
+    height: { default: "auto", [SMALL]: 1 },
+    overflow: { default: "visible", [SMALL]: "hidden" },
+    clipPath: { default: "none", [SMALL]: "inset(50%)" },
+  },
   sr: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
 })

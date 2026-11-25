@@ -7,7 +7,7 @@ import { Clock01Icon } from "@hugeicons/core-free-icons"
 import type { BalanceProps } from "../_contract"
 
 /** The lime wallet card: a huge thin balance with a raised currency sign, hairline rows, the runway, and an auto top-up tile. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const m = /^([^\d\-−]*)(.*)$/.exec(balance)
   const sign = m?.[1].trim() ?? ""
   const amount = m?.[2] ?? balance
@@ -61,7 +61,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             <span {...stylex.props(styles.autoText)} />
           )}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.button, styles.sm, styles.outline)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.button, styles.sm, styles.outline)}>
               {secondaryAction}
             </button>
           ) : null}

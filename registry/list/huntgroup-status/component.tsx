@@ -10,7 +10,7 @@ const PHONE = "@media (max-width: 860px)"
 const WORD: Record<NonNullable<ListItem["tone"]>, string> = { positive: "OK", warning: "Check", critical: "Action", neutral: "Info" }
 
 /** Rounded gray pill rows in a white tile: label over a muted value, a dot-and-word state badge and a chevron. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   const [first, ...rest] = title.split(" ")
   return (
     <section aria-label={title} {...stylex.props(styles.panel)}>
@@ -31,19 +31,29 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       <ul {...stylex.props(styles.rows)}>
         {items.map((item) => {
           const tone = item.tone ?? "neutral"
+          const body = (
+            <>
+              <span {...stylex.props(styles.rowMain)}>
+                <span {...stylex.props(styles.rowLabel)}>{item.title}</span>
+                <span {...stylex.props(styles.rowVal)}>{item.meta}</span>
+              </span>
+              <span {...stylex.props(styles.badge, styles[tone])}>
+                <span aria-hidden="true" {...stylex.props(styles.badgeDot)} />
+                {item.value ?? WORD[tone]}
+              </span>
+              {item.action ? <span {...stylex.props(styles.sr)}>{item.action}</span> : null}
+              <HugeiconsIcon icon={ArrowRight01Icon} size={17} strokeWidth={1.6} aria-hidden="true" {...stylex.props(styles.chev)} />
+            </>
+          )
           return (
             <li key={item.id}>
-              <div {...stylex.props(styles.row)}>
-                <span {...stylex.props(styles.rowMain)}>
-                  <span {...stylex.props(styles.rowLabel)}>{item.title}</span>
-                  <span {...stylex.props(styles.rowVal)}>{item.meta}</span>
-                </span>
-                <span {...stylex.props(styles.badge, styles[tone])}>
-                  <span aria-hidden="true" {...stylex.props(styles.badgeDot)} />
-                  {item.value ?? WORD[tone]}
-                </span>
-                <HugeiconsIcon icon={ArrowRight01Icon} size={17} strokeWidth={1.6} aria-hidden="true" {...stylex.props(styles.chev)} />
-              </div>
+              {item.action ? (
+                <button type="button" title={item.action} onClick={() => onItemAction?.(item.id)} {...stylex.props(styles.row, styles.rowBtn)}>
+                  {body}
+                </button>
+              ) : (
+                <div {...stylex.props(styles.row)}>{body}</div>
+              )}
             </li>
           )
         })}
@@ -103,6 +113,21 @@ const styles = stylex.create({
     transitionProperty: "background-color",
     transitionDuration: "140ms",
   },
+  rowBtn: {
+    width: "100%",
+    margin: 0,
+    borderWidth: 0,
+    color: "inherit",
+    font: "inherit",
+    textAlign: "left",
+    cursor: "pointer",
+    outlineColor: "#151515",
+    outlineOffset: 2,
+    outlineStyle: { default: "none", ":focus-visible": "solid" },
+    outlineWidth: 2,
+    transform: { default: null, ":active": "scale(.99)" },
+  },
+  sr: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
   rowMain: { display: "grid", gap: 2, flexGrow: 1, minWidth: 0 },
   rowLabel: { fontSize: 14, fontWeight: 600 },
   rowVal: { fontSize: 13, color: "#5F6267", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },

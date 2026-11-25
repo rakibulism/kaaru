@@ -24,7 +24,7 @@ function Tag({ tone, children }: { tone?: Tone; children: ReactNode }) {
  * A side sheet on a near-white ground with a large thin title, a two-column list of graded figures,
  * and pill buttons in a footer. "inline" renders the panel in place; "modal" opens it in the top layer.
  */
-export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, presentation = "modal" }: DrawerProps) {
+export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction, presentation = "modal" }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   const inline = presentation === "inline"
@@ -67,7 +67,7 @@ export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primar
       {primaryAction || secondaryAction ? (
         <footer {...stylex.props(s.foot)}>
           {secondaryAction ? (
-            <button type="button" onClick={close} {...stylex.props(s.btn, s.ghost)}>
+            <button type="button" onClick={() => { onSecondaryAction?.(); onOpenChange(false) }} {...stylex.props(s.btn, s.ghost)}>
               {secondaryAction}
             </button>
           ) : null}

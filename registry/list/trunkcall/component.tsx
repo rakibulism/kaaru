@@ -9,7 +9,7 @@ import type { ListItem, ListProps } from "../_contract"
 const ICON = { critical: Alert02Icon, warning: Clock01Icon, positive: Tick02Icon, neutral: InformationCircleIcon }
 
 /** Items as soft tiles in a wrapping grid, each with a round chip icon, a title and a plain explanation. */
-export function List({ title, subtitle, items, action, onAction }: ListProps) {
+export function List({ title, subtitle, items, action, onAction, onItemAction }: ListProps) {
   return (
     <section {...stylex.props(styles.card)}>
       <header {...stylex.props(styles.head)}>
@@ -25,14 +25,14 @@ export function List({ title, subtitle, items, action, onAction }: ListProps) {
       </header>
       <ul {...stylex.props(styles.list)}>
         {items.map((it) => (
-          <Row key={it.id} item={it} />
+          <Row key={it.id} item={it} onAction={onItemAction} />
         ))}
       </ul>
     </section>
   )
 }
 
-function Row({ item }: { item: ListItem }) {
+function Row({ item, onAction }: { item: ListItem; onAction?: (id: string) => void }) {
   const tone = item.tone ?? "neutral"
   return (
     <li {...stylex.props(styles.row)}>
@@ -45,6 +45,13 @@ function Row({ item }: { item: ListItem }) {
           {item.value ? <span {...stylex.props(styles.value)}>{item.value}</span> : null}
         </div>
         <p {...stylex.props(styles.detail)}>{item.meta}</p>
+        {item.action ? (
+          <span {...stylex.props(styles.rowAction)}>
+            <button type="button" onClick={() => onAction?.(item.id)} {...stylex.props(styles.action)}>
+              {item.action}
+            </button>
+          </span>
+        ) : null}
       </div>
     </li>
   )
@@ -111,4 +118,5 @@ const styles = stylex.create({
   itemTitle: { margin: 0, fontSize: 14, fontWeight: 500, minWidth: 0 },
   value: { fontSize: 14, fontWeight: 500, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
   detail: { margin: 0, fontSize: 13, color: "#545E47" },
+  rowAction: { justifySelf: "start", marginTop: 10 },
 })

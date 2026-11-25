@@ -7,7 +7,7 @@ import { CreditCardIcon } from "@hugeicons/core-free-icons"
 import type { BalanceProps } from "../_contract"
 
 /** Dark band card: the balance in light dot-matrix numerals, a tick meter that turns amber past 75%, lime and dark pill actions. */
-export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction }: BalanceProps) {
+export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction }: BalanceProps) {
   const sp = title.indexOf(" ")
   const used = usage && usage.max ? usage.value / usage.max : 0
   return (
@@ -58,7 +58,7 @@ export function Balance({ title, subtitle, balance, runway, autoTopUp, usage, pr
             </button>
           ) : null}
           {secondaryAction ? (
-            <button type="button" {...stylex.props(styles.btn, styles.band)}>
+            <button type="button" onClick={onSecondaryAction} {...stylex.props(styles.btn, styles.band)}>
               {secondaryAction}
             </button>
           ) : null}

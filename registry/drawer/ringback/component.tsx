@@ -11,7 +11,7 @@ type Tone = NonNullable<DrawerRow["tone"]>
 const WORD: Record<Tone, string> = { positive: "good", warning: "watch", critical: "needs action", neutral: "" }
 
 /** A white side sheet with big rounded leading corners, a light title, hairline rows and a lime primary. */
-export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, presentation = "modal" }: DrawerProps) {
+export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primaryAction, secondaryAction, onPrimaryAction, onSecondaryAction, presentation = "modal" }: DrawerProps) {
   const ref = useRef<HTMLDialogElement>(null)
   const modal = presentation === "modal"
 
@@ -56,7 +56,7 @@ export function Drawer({ open, onOpenChange, title, subtitle, lede, rows, primar
       {primaryAction || secondaryAction ? (
         <footer {...stylex.props(styles.foot)}>
           {secondaryAction ? (
-            <button type="button" onClick={close} {...stylex.props(styles.btn, styles.ghost)}>
+            <button type="button" onClick={() => { onSecondaryAction?.(); onOpenChange(false) }} {...stylex.props(styles.btn, styles.ghost)}>
               {secondaryAction}
             </button>
           ) : null}
