@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Plain hairline table on a charcoal card: gray headers, right-aligned figures, and status words in lime, amber or coral.",
+  "useWhen": ["Per-site or per-queue numbers on a dark dashboard", "Five to ten rows where a few values are out of range"],
+  "avoidWhen": ["Light interfaces", "Tables that need sorting, selection or paging"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "hairline", "rounded"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 760, "height": 420 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

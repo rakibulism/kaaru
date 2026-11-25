@@ -1,0 +1,33 @@
+{
+  "title": "Ringback",
+  "description": "Pill bars stacked in ink, red-orange and gray on a dashed grid, with a white readout pill that fills on hover or arrow keys.",
+  "useWhen": [
+    "Two or three parts of a total over days or hours",
+    "Light dashboards that need a big hero chart"
+  ],
+  "avoidWhen": [
+    "More than three parts",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill-bars",
+      "hairline",
+      "readout"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 473
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

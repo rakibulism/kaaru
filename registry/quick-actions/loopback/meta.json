@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "Gray tiles in a white card, each with a round white icon, a label over a muted detail and a small corner arrow.",
+  "useWhen": [
+    "Four to six common shortcuts on a home page",
+    "Light monochrome consoles"
+  ],
+  "avoidWhen": [
+    "Primary calls to action that need weight",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 240
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

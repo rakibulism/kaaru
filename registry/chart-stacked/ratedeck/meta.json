@@ -1,0 +1,33 @@
+{
+  "title": "Ratedeck",
+  "description": "Each period's parts as paired hairline ticks in green and coral over faint idle ticks and a dotted grid, with a gray readout tile that fills in on hover.",
+  "useWhen": [
+    "Connected against failed calls over many periods",
+    "Light dashboards with a precise, instrument-like feel"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When the stacked total per bar matters more than the split"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "ticks",
+      "hairline",
+      "coral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 452
+  },
+  "source": "ratedeck",
+  "fonts": [
+    "Urbanist"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "White side sheet with 28px leading corners, a 22px light title, a round close button, hairline stat rows on a gray tile and a lime primary.",
+  "useWhen": [
+    "Details behind a number on light dashboards",
+    "Short confirm-and-act panels"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "sheet",
+      "pill",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 560
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

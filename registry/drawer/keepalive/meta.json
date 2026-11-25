@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "A floating white side sheet inset 12px from the edges with a 28px radius, a round close button, facts as soft tiles and a lime primary pill.",
+  "useWhen": ["Light dashboards that open the details behind a number", "Short panels with a handful of facts and one clear action"],
+  "avoidWhen": ["Dark interfaces", "Long forms that need a full-height edge-to-edge panel"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "pill", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 460, "height": 480 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

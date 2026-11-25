@@ -11,14 +11,14 @@ export type DonutChartProps = {
 }
 
 export const sample: DonutChartProps = {
-  title: "Orders by channel",
+  title: "Calls by outcome",
   subtitle: "This month",
   segments: [
-    { label: "Web store", value: 2140 },
-    { label: "Wholesale", value: 960 },
-    { label: "Marketplace", value: 610 },
-    { label: "Retail", value: 290 },
+    { label: "Answered", value: 31420 },
+    { label: "Voicemail", value: 3180 },
+    { label: "Missed", value: 1940 },
+    { label: "Abandoned", value: 860 },
   ],
-  centerValue: "4,000",
-  centerLabel: "orders",
+  centerValue: "37,400",
+  centerLabel: "calls",
 }

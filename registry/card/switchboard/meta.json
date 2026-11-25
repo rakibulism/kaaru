@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Tinted dark-glass panel on a near-black control-room ground, 20px corners, a faint diagonal sheen and a hairline edge.",
+  "useWhen": ["Dark operations or live-monitoring dashboards", "Grids of mixed widgets that should read as one console"],
+  "avoidWhen": ["Light interfaces", "Marketing pages that need warmth and color"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["glass", "hairline", "console"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 200 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

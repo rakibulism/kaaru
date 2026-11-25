@@ -11,16 +11,16 @@ export type BarChartProps = {
 }
 
 export const sample: BarChartProps = {
-  title: "Orders by weekday",
+  title: "Calls by weekday",
   subtitle: "Average over the last eight weeks",
   data: [
-    { label: "Mon", value: 182 },
-    { label: "Tue", value: 214 },
-    { label: "Wed", value: 196 },
-    { label: "Thu", value: 241 },
-    { label: "Fri", value: 268 },
-    { label: "Sat", value: 151 },
-    { label: "Sun", value: 97 },
+    { label: "Mon", value: 1824 },
+    { label: "Tue", value: 2014 },
+    { label: "Wed", value: 1966 },
+    { label: "Thu", value: 2241 },
+    { label: "Fri", value: 2386 },
+    { label: "Sat", value: 826 },
+    { label: "Sun", value: 518 },
   ],
   highlight: "Fri",
 }

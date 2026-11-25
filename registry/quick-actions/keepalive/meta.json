@@ -1,0 +1,34 @@
+{
+  "title": "Keepalive",
+  "description": "Soft field tiles in a white card, led by a full-width lime tile with a black icon chip; every tile carries a round corner arrow.",
+  "useWhen": [
+    "Light dashboards with one action that clearly comes first",
+    "Four to six shortcuts with short descriptions"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Equal-weight shortcuts, where the lime lead tile misleads"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 474
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "keepalive"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Wallboard",
+  "description": "White card with a thick round-capped orange ring on a gray disc, a light center figure and a shape-coded target capsule.",
+  "useWhen": [
+    "One score against a target on a light dashboard",
+    "Plan or quality scores that read as a share of a whole"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Scores that can go negative or have no fixed max"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "ring",
+      "orange-accent",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 277
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

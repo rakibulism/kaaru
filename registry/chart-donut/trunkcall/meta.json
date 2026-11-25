@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Thick teal and burnt-orange ring on a faint olive track with the total in its middle and a hairline legend of counts and shares.",
+  "useWhen": ["Light, warm dashboards showing how a total splits into two to five parts", "Plan coverage, call outcomes, spend by type"],
+  "avoidWhen": ["Dark interfaces", "More than five parts, where a bar list reads better"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "warm", "sage"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 480, "height": 260 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

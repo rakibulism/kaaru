@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "A solid ink run with a mint cap over a finely hatched track, thresholds as thin ink ticks, the reading set light on the right.",
+  "useWhen": [
+    "Usage against a cap or plan limit",
+    "Light monochrome cards"
+  ],
+  "avoidWhen": [
+    "Dark surfaces",
+    "Meters that must show several segments"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 84
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

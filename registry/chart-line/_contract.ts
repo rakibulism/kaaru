@@ -12,12 +12,12 @@ export type LineChartProps = {
 }
 
 export const sample: LineChartProps = {
-  title: "Orders by hour",
+  title: "Calls by hour",
   subtitle: "Today against the same day last week",
   labels: ["8a", "9a", "10a", "11a", "12p", "1p", "2p", "3p", "4p", "5p", "6p", "7p"],
   series: [
-    { id: "today", label: "Today", values: [8, 14, 22, 31, 38, 34, 29, 33, 41, 46, 39, 27] },
-    { id: "last", label: "Last Tuesday", values: [6, 11, 19, 24, 30, 31, 27, 26, 30, 35, 33, 22] },
+    { id: "today", label: "Today", values: [64, 118, 176, 214, 198, 172, 186, 205, 231, 194, 122, 58] },
+    { id: "last", label: "Last Tuesday", values: [58, 104, 160, 188, 184, 166, 170, 181, 196, 176, 114, 52] },
   ],
-  insight: "+18% orders since noon",
+  insight: "+14% calls since noon",
 }

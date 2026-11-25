@@ -1,0 +1,33 @@
+{
+  "title": "Dialtone",
+  "description": "Live-calls style table in an off-white card: hairline rows, small muted headers, right-aligned tabular numbers and soft tinted status chips.",
+  "useWhen": [
+    "Short tables of recent or live records on a light dashboard",
+    "Rows where one status column matters most"
+  ],
+  "avoidWhen": [
+    "Large sortable data grids",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "borderless",
+      "hairline",
+      "chip"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 386
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "dialtone"
+}

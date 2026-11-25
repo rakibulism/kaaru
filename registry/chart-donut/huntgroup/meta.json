@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Share of a whole as a segmented bar on a blush pink panel: the total in big light numerals, one rounded split bar, then each part with a swatch, share and thin progress line.",
+  "useWhen": ["Invoice or spend breakdowns where the parts are read as a list", "Light dashboards that want one soft pink accent panel"],
+  "avoidWhen": ["When a literal ring is required", "Dark interfaces", "More than six parts"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "gradient", "segmented-bar", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 420 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "White panel of gray rounded rows, each with a white icon circle, label and hint, and a black arrow circle on the right.",
+  "useWhen": ["Three to five starts people make from a home page", "Very round, friendly dashboards"],
+  "avoidWhen": ["Long lists of shortcuts", "All-dark interfaces"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "rounded"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 380, "height": 380 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

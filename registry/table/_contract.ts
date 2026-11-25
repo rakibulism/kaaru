@@ -19,22 +19,22 @@ export type TableProps = {
 }
 
 export const sample: TableProps = {
-  title: "Latest orders",
+  title: "Recent calls",
   subtitle: "Updated a minute ago",
   columns: [
-    { key: "order", label: "Order" },
-    { key: "customer", label: "Customer" },
-    { key: "placed", label: "Placed", kind: "muted" },
+    { key: "caller", label: "Caller" },
+    { key: "line", label: "Line" },
+    { key: "time", label: "Time", kind: "muted" },
     { key: "status", label: "Status", kind: "status" },
-    { key: "total", label: "Total", kind: "number" },
+    { key: "duration", label: "Duration", kind: "number" },
   ],
   rows: [
-    { id: "1", order: "#10482", customer: "Northfield Café", placed: "10:42", status: "Paid", total: "$412.00" },
-    { id: "2", order: "#10481", customer: "Omar Siddiqui", placed: "10:37", status: "Packing", total: "$38.50" },
-    { id: "3", order: "#10480", customer: "Bluebird Market", placed: "10:21", status: "Paid", total: "$1,206.40" },
-    { id: "4", order: "#10479", customer: "Daniel Okafor", placed: "10:09", status: "Refunded", total: "$22.00" },
-    { id: "5", order: "#10478", customer: "Lantern Books", placed: "09:58", status: "Overdue", total: "$318.75" },
-    { id: "6", order: "#10477", customer: "Ravi Menon", placed: "09:44", status: "Paid", total: "$64.20" },
+    { id: "1", caller: "+1 415 555 0198", line: "Sales", time: "10:42", status: "Answered", duration: "6:12" },
+    { id: "2", caller: "Omar Siddiqui", line: "Support", time: "10:37", status: "In queue", duration: "1:48" },
+    { id: "3", caller: "+44 20 7946 0321", line: "Main line", time: "10:21", status: "Answered", duration: "12:04" },
+    { id: "4", caller: "Daniel Okafor", line: "Billing", time: "10:09", status: "Voicemail", duration: "0:42" },
+    { id: "5", caller: "+1 646 555 0117", line: "Sales", time: "09:58", status: "Missed", duration: "0:00" },
+    { id: "6", caller: "Ravi Menon", line: "Support", time: "09:44", status: "Answered", duration: "4:37" },
   ],
-  statusTone: { Paid: "positive", Packing: "neutral", Refunded: "warning", Overdue: "critical" },
+  statusTone: { Answered: "positive", "In queue": "neutral", Voicemail: "warning", Missed: "critical" },
 }

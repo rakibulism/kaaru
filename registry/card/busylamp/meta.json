@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "Off-white card with large 28px corners on a cool gray canvas; a bold two-tone title (first word ink, the rest gray), gray lede and an outline pill action.",
+  "useWhen": ["Light dashboards with a soft gray page and white cards", "Friendly, rounded admin pages"],
+  "avoidWhen": ["Dark interfaces", "Dense data tools where 28px corners waste space"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "rounded", "two-tone", "geometric"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 230 },
+  "fonts": ["Urbanist"],
+  "source": "busylamp"
+}

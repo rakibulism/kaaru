@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "A warm translucent tray with a 1px white edge and 28px corners that holds white tiles; the corner action is a white pill with a round arrow.",
+  "useWhen": [
+    "Framing any widget on a light, warm dashboard",
+    "Grids where cards should feel soft, not boxed"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very dense layouts where 22px padding is too much"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "tray",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 240
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

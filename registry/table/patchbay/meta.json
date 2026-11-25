@@ -1,0 +1,32 @@
+{
+  "title": "Patchbay",
+  "description": "Open hairline table on a soft pink-to-lilac wash tile: light gray headers, thin tabular numbers, a filled red chip for critical statuses; folds into two-line rows on phones.",
+  "useWhen": [
+    "Ranked records such as routes, destinations or recent calls on a light dashboard",
+    "When one tinted tile should hold the money table"
+  ],
+  "avoidWhen": [
+    "Dense tables with ten or more columns",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "tile",
+      "hairline",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 484
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "patchbay"
+}

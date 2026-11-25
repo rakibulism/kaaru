@@ -1,0 +1,35 @@
+{
+  "title": "Partyline",
+  "description": "Dark card with the balance as a 40px thin figure in a raised tile beside a white add button, then quiet ledger lines, a green chip for auto top-up and a thin meter that turns yellow past 80%.",
+  "useWhen": [
+    "Prepaid balances shown next to plan and usage",
+    "Dark dashboards that keep money calm"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "When the balance should be the loudest card on the page"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 463
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "partyline"
+}

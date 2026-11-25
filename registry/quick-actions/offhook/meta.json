@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "A stack of white tile buttons in a warm tray, each with a round gray icon, label, detail and a small round arrow.",
+  "useWhen": [
+    "Three to five common jobs beside a light, warm dashboard",
+    "Narrow side columns"
+  ],
+  "avoidWhen": [
+    "Wide rows of many shortcuts",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "tray",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 391
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

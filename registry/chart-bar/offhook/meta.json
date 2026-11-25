@@ -1,0 +1,33 @@
+{
+  "title": "Offhook",
+  "description": "Horizontal bars as rows of pill dashes on one white tile; the highlighted bar is off-hook red, the rest ink, each with its value and share in text.",
+  "useWhen": [
+    "Ranking a handful of categories, like where spend goes",
+    "Light, warm dashboards that use dashes as their data mark"
+  ],
+  "avoidWhen": [
+    "Many categories or time series",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "dashes",
+      "tray"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 683
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

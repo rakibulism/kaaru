@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "Text tabs on a dark strip: gray labels with faint counts, the chosen one light with a thin 1.5px green underline.",
+  "useWhen": ["Switching a card between two to five views in a dark dashboard", "Quiet controls that should not look like buttons"],
+  "avoidWhen": ["Light interfaces", "Tabs that need to read as a segmented control"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "underline", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 520, "height": 44 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

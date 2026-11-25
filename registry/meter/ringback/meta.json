@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "White tile with a muted label, 28px light reading and a row of ink pill dashes; marks are taller dashes.",
+  "useWhen": [
+    "Usage against a limit or a rate against a goal",
+    "Light cards that pair with dash bar lists"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Values that need an exact scale"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "dashes",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 150
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

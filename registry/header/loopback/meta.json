@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "A huge light 64px title with a dot-separated breadcrumb above and a light meta line below; actions are white pills with one black primary.",
+  "useWhen": [
+    "Overview pages where the title should own the top of the page",
+    "Light, monochrome dashboards"
+  ],
+  "avoidWhen": [
+    "Dense tool pages where vertical space is tight",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 180
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

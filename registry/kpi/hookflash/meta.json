@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "Frosted glass tile with a big thin figure, a tinted arrow-and-number change pill and an ink sparkline at the foot; made to sit on a warm coral and gold aura.",
+  "useWhen": ["Rows of four or five headline numbers on a warm, gradient-backed page", "When the change and its direction matter more than its color"],
+  "avoidWhen": ["Plain white or dark pages, where the glass has nothing to frost", "Dense rows of six or more KPIs"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "glass", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 300, "height": 200 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "Round icon rail on a cool canvas: 44px gray wells, the current page a brand-lime well, labels as tooltips, the person's photo at the foot.",
+  "useWhen": [
+    "Dashboards with six or fewer sections",
+    "When the page content needs the width"
+  ],
+  "avoidWhen": [
+    "Apps where labels must be visible",
+    "Long or nested navigation"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "rail",
+      "icon-only",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 84,
+    "height": 620
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

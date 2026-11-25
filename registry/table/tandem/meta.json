@@ -1,0 +1,33 @@
+{
+  "title": "Tandem",
+  "description": "Hairline-ruled table in a soft gray tile with muted 13px headers, tabular 15px cells and statuses as lime, yellow, violet or outline pills.",
+  "useWhen": [
+    "Light dashboards with five to ten rows of records",
+    "Tables where each row's status is graded"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very wide tables with many columns on phones"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "hairline",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 470
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}

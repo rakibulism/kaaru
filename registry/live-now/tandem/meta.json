@@ -1,0 +1,33 @@
+{
+  "title": "Tandem",
+  "description": "Dark live block with a pulsing lime dot, one huge ultra-thin number centered over its trace, and the other live numbers in a row under a hairline.",
+  "useWhen": [
+    "One live number matters most (active calls, sessions) and the rest support it",
+    "Dark hero areas at the top of an overview"
+  ],
+  "avoidWhen": [
+    "Light pages without a dark block",
+    "Four equally important live numbers that should sit side by side"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "lime",
+      "hero"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 446
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}

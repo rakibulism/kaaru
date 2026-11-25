@@ -1,0 +1,35 @@
+{
+  "title": "Trunkcall",
+  "description": "Needs-attention items as soft olive tiles in a wrapping grid, each with an apricot, lime or cream chip icon and a plain-words explanation.",
+  "useWhen": [
+    "Three to six alerts that each need a sentence of context",
+    "Light, friendly consumer dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long feeds where a dense row list scans faster"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "tiles",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 341
+  },
+  "source": "trunkcall",
+  "fonts": [
+    "Manrope"
+  ]
+}

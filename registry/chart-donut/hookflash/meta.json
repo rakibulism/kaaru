@@ -1,0 +1,33 @@
+{
+  "title": "Hookflash",
+  "description": "Frosted glass card with a thin ring donut in burnt ink, ember red and apricot (extra parts fold into Other) and a legend of round swatches with tabular counts.",
+  "useWhen": [
+    "Share of a whole with two to six parts on a warm, gradient-backed page",
+    "When the exact count of each part matters"
+  ],
+  "avoidWhen": [
+    "Comparing many similar-sized parts, where only three slices show",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "glass",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 277
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist"
+  ]
+}

@@ -7,9 +7,9 @@ import { VariantTile } from "@/components/variant-tile"
 import { categories, variants } from "@/lib/catalog"
 
 const NARROW = "@media (max-width: 859px)"
-const example = "npx kaaru add sidebar/paper"
 
 export default function Home() {
+  const example = `npx kaaru add ${variants.find((v) => v.category === "sidebar")?.id ?? variants[0]?.id ?? "<category>/<variant>"}`
   return (
     <>
       <section {...stylex.props(styles.hero)}>

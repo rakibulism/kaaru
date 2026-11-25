@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "iOS large-title header on a pale canvas: the admin's photo on the left, a round ink plus on the right, then a bold 34px title.",
+  "useWhen": [
+    "Phone views of light admin apps",
+    "One primary create action per screen"
+  ],
+  "avoidWhen": [
+    "Screens that need a text action",
+    "Dark phone apps"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 150
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

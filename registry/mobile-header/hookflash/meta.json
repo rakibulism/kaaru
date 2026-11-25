@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "Clear iOS large-title header on a warm aura: a burnt-black capsule with a flame-chip action and the person's photo, over a 44px thin title.",
+  "useWhen": ["Phone screens of a warm, bold dashboard", "Pairing with the Hookflash tab bar"],
+  "avoidWhen": ["Dark interfaces", "Screens that need a back button or search in the header"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "thin-type", "capsule"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 170 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

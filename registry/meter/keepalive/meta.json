@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "A pill capacity bar whose warm gradient (yellow, orange, coral) runs hotter as it fills, with white tick marks and an orange \"used\" pill past 80%.",
+  "useWhen": ["Seats, minutes or pooled allowances against a limit", "Light cards where heat should signal how close the limit is"],
+  "avoidWhen": ["Dark interfaces", "Values where full is good, like a quality score"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "warm-gradient"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 360, "height": 80 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

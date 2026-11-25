@@ -1,0 +1,11 @@
+{
+  "title": "Patchbay",
+  "description": "Tall frosted glass tiles with a round hairline icon, a corner arrow, and the label pinned to the bottom under a two-tone heading.",
+  "useWhen": ["Four to six shortcuts on a tinted, glassy dashboard", "When each action needs a one-line detail"],
+  "avoidWhen": ["Dark interfaces", "Long action lists, where a menu is better"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["glass", "hairline", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 720, "height": 230 },
+  "fonts": ["Urbanist"],
+  "source": "patchbay"
+}

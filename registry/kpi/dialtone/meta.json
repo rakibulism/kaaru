@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Off-white KPI card with a big thin figure whose trailing digits go soft, a solid green or red arrow dot, and a hairline trend with a marker and change pill.",
+  "useWhen": ["Light dashboards where each KPI deserves its own card and trend", "Metrics that are read by their shape over the last few days"],
+  "avoidWhen": ["Rows of six or more small KPIs", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "borderless", "thin-type", "hairline"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons", "d3-shape"],
+  "preview": { "width": 360, "height": 330 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

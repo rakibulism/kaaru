@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "Charcoal page header with a 56px light-weight title, a single meta line and pill actions: solid white for the main one, outlined for the rest.",
+  "useWhen": ["Dark consoles where the page title should feel editorial", "Headers with one or two actions"],
+  "avoidWhen": ["Light interfaces", "Dense tools where vertical space is tight"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "pill", "thin-type", "charcoal"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1100, "height": 150 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

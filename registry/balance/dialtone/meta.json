@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Tall amber mesh-gradient tile with a white line-art dial, the runway said in one light sentence and a big thin balance with smaller currency and cents.",
+  "useWhen": ["A warm, eye-catching balance card on a light overview", "When the runway sentence matters as much as the number"],
+  "avoidWhen": ["Strict finance screens that need a plain, neutral card", "Dark interfaces", "Wide, short slots"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "line-art", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 340, "height": 560 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

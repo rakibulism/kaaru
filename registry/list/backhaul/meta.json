@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "Needs-you rows: a tinted circle by state (pink, amber, green or gray) with its glyph, a medium title over a muted line and the value on the right.",
+  "useWhen": [
+    "Alerts and tasks that need an owner",
+    "Light admin dashboards"
+  ],
+  "avoidWhen": [
+    "Neutral feeds with no states",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 420
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

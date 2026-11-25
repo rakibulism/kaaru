@@ -1,0 +1,34 @@
+{
+  "title": "Wallboard",
+  "description": "Hot orange gradient hero with a big two-weight title, a 5-second tick row and the live numbers in dark glass capsules.",
+  "useWhen": [
+    "The one loud, real-time block on a light wallboard",
+    "Two to four live numbers that change every few seconds"
+  ],
+  "avoidWhen": [
+    "Pages that already have a strong accent block",
+    "Calm, low-urgency dashboards"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "gradient",
+      "glass",
+      "orange-accent",
+      "hero"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 388
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

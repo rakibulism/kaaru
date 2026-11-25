@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Pill-shaped top strip on a pale lavender canvas: workspace in a gray capsule, round gray icon buttons and a round photo.",
+  "useWhen": ["Light dashboards built from round, pill-shaped controls", "Top-menu products where the bar sits straight on the page"],
+  "avoidWhen": ["Dark interfaces", "Bars that need a hard bottom edge or many text links"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "round", "soft"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 72 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

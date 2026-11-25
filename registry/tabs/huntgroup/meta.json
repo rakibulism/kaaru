@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Frosted white pill track with the selected tab filled near-black and its count in lime; the rest are muted gray.",
+  "useWhen": ["Top-level section switching on a light page, in or under the top strip", "Interfaces built from pills with a black selection"],
+  "avoidWhen": ["Dark interfaces", "Many long tab names that would scroll"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 560, "height": 60 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

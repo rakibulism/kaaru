@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "White side sheet with a 32px rounded leading edge, a gray close circle, a gray lede tile, dot-keyed rows with an orange pill for the critical value, and ink and gray pill actions.",
+  "useWhen": ["Detail panels over a dark console", "Showing four to eight figures behind a number"],
+  "avoidWhen": ["Long forms that need many inputs", "All-dark interfaces"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "rounded"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 488, "height": 560 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

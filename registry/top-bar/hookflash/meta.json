@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "No strip at all: a white workspace pill with a flame chevron, a frosted glass search pill and a burnt-black capsule of round buttons, sitting straight on a warm aura.",
+  "useWhen": ["Warm, gradient-backed dashboards where the top of the page should stay airy", "Pairing with the Hookflash sidebar"],
+  "avoidWhen": ["Dark interfaces", "Plain white pages, where the glass search pill loses its edge"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "glass", "pill", "capsule"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 72 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

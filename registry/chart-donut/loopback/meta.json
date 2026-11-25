@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "A thick ring in ink, mint and grays with a light center figure, beside a legend that carries every value and share in text.",
+  "useWhen": [
+    "Spend or volume split across three to six parts",
+    "Light monochrome dashboards"
+  ],
+  "avoidWhen": [
+    "More than six parts",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 295
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

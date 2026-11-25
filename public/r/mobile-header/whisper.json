@@ -1,0 +1,19 @@
+{
+  "id": "mobile-header/whisper",
+  "title": "Whisper",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "mobile-header/_contract.ts",
+      "content": "/** Every mobile-header variant takes these props: the large-title header of a phone screen. */\nexport type MobileHeaderProps = {\n  title: string\n  subtitle?: string\n  user: { name: string; avatar: string }\n  /** Short label for the trailing button, e.g. \"New\". */\n  action?: string\n  onAction?: () => void\n}\n\nexport const sample: MobileHeaderProps = {\n  title: \"Overview\",\n  subtitle: \"Tuesday, November 25\",\n  user: { name: \"Faisal Rahman\", avatar: \"/avatars/faisal.svg\" },\n  action: \"New\",\n}\n"
+    },
+    {
+      "path": "mobile-header/whisper.tsx",
+      "content": "\"use client\"\n\nimport * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\nimport { Add01Icon } from \"@hugeicons/core-free-icons\"\n\nimport type { MobileHeaderProps } from \"./_contract\"\n\nexport function MobileHeader({ title, subtitle, user, action, onAction }: MobileHeaderProps) {\n  return (\n    <header {...stylex.props(styles.root)}>\n      <div {...stylex.props(styles.bar)}>\n        {action ? (\n          <button type=\"button\" onClick={onAction} {...stylex.props(styles.action)}>\n            <HugeiconsIcon icon={Add01Icon} size={18} strokeWidth={1.6} aria-hidden />\n            {action}\n          </button>\n        ) : null}\n        <img src={user.avatar} alt={user.name} width={44} height={44} {...stylex.props(styles.avatar)} />\n      </div>\n      <div {...stylex.props(styles.title)}>\n        {subtitle ? <p {...stylex.props(styles.crumb)}>{subtitle}</p> : null}\n        <h1 {...stylex.props(styles.h1)}>{title}</h1>\n      </div>\n    </header>\n  )\n}\n\nconst styles = stylex.create({\n  root: {\n    display: \"grid\",\n    gap: 10,\n    paddingTop: 6,\n    paddingBottom: 14,\n    paddingInline: 16,\n    backgroundColor: \"#ECECF0\",\n    color: \"#15142A\",\n    fontFamily: \"inherit\",\n  },\n  bar: { display: \"flex\", alignItems: \"center\", justifyContent: \"flex-end\", gap: 8, minHeight: 56 },\n  action: {\n    display: \"inline-flex\",\n    alignItems: \"center\",\n    gap: 6,\n    height: 44,\n    paddingLeft: 12,\n    paddingRight: 16,\n    borderWidth: 0,\n    borderRadius: 999,\n    backgroundColor: { default: \"#FFFFFF\", \":active\": \"#F1F1F5\" },\n    color: \"#15142A\",\n    font: \"inherit\",\n    fontSize: 15,\n    fontWeight: 500,\n    cursor: \"pointer\",\n    WebkitTapHighlightColor: \"transparent\",\n    transform: { default: null, \":active\": \"scale(.97)\" },\n    transitionProperty: \"background-color, transform\",\n    transitionDuration: \"140ms\",\n    outlineColor: \"#1E63E0\",\n    outlineOffset: 2,\n  },\n  avatar: { display: \"block\", width: 44, height: 44, borderRadius: 999, objectFit: \"cover\", backgroundColor: \"#17162B\" },\n  title: { display: \"grid\", gap: 2, minWidth: 0 },\n  crumb: { margin: 0, fontSize: 14, color: \"#3E3D52\" },\n  h1: { margin: 0, fontSize: 40, fontWeight: 300, letterSpacing: \"-0.04em\", lineHeight: 0.98, overflowWrap: \"anywhere\" },\n})\n"
+    }
+  ]
+}

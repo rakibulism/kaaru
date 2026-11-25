@@ -1,0 +1,35 @@
+{
+  "title": "Multiplex",
+  "description": "A round white side sheet on desktop, an iOS bottom sheet with a grabber on phones; big thin values on dotted rules with square state tags, two even pills at the foot.",
+  "useWhen": [
+    "Details behind a number on light dashboards",
+    "Apps used on phones as much as desktop"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 560
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

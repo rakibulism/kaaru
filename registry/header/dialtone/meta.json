@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Editorial page header: an oversized light title, a soft greeting line and a row of frosted pill actions on a cool gray canvas.",
+  "useWhen": ["Overview pages that open with a greeting or a one-line status", "Light, airy dashboards with plenty of top space"],
+  "avoidWhen": ["Dense pages where the header must stay short", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "glass", "pill", "big-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 300 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

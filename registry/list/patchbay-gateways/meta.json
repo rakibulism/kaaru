@@ -1,0 +1,32 @@
+{
+  "title": "Patchbay gateways",
+  "description": "Status rows on frosted glass: hollow rings for healthy items, a hot-pink dot with a soft ring for down ones, name over a gray detail and a right-aligned reading.",
+  "useWhen": [
+    "Health lists of gateways, trunks, devices or services",
+    "Light glassy dashboards"
+  ],
+  "avoidWhen": [
+    "Lists where each row needs a long explanation (use the stepper)",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "status"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 426
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "patchbay"
+}

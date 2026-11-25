@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "Tall 64px rows on soft hairlines under tiny uppercase headers; statuses are tinted pills in green, amber, pink or blue.",
+  "useWhen": [
+    "Orders, ports and accounts with a status column",
+    "Light, cool admin pages"
+  ],
+  "avoidWhen": [
+    "Very dense data tables",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 526
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

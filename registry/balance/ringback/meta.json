@@ -1,0 +1,33 @@
+{
+  "title": "Ringback",
+  "description": "Black credits card: 40px light balance, a lime dash meter for spend, an auto top-up switch on a dark tile and a lime primary.",
+  "useWhen": [
+    "Prepaid credit next to live or usage cards",
+    "When auto top-up needs a visible switch"
+  ],
+  "avoidWhen": [
+    "All-dark pages",
+    "Postpaid invoices without a balance"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "dashes",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 380
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

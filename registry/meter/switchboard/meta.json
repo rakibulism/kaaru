@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Instrument-style meter: a deep-black track with tick marks, a thin green fill that turns amber past an alert mark, and a white needle at the reading.",
+  "useWhen": ["Dark consoles showing usage against a plan or cap", "Readings with an alert threshold"],
+  "avoidWhen": ["Light interfaces", "Many meters stacked tightly, where the track ticks get busy"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["instrument", "console", "ticks"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 120 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

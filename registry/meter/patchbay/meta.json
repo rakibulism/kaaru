@@ -1,0 +1,11 @@
+{
+  "title": "Patchbay",
+  "description": "Runway meter: a 2px black hairline up to the value, a tiny red stop dot, then a dotted gray remainder with tick marks for thresholds.",
+  "useWhen": ["Quiet usage-against-limit readouts inside cards", "Light editorial dashboards that avoid chunky bars"],
+  "avoidWhen": ["When the meter must be readable at a glance from far away", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "compact", "style": ["hairline", "dotted", "flat"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 360, "height": 80 },
+  "fonts": ["Urbanist"],
+  "source": "patchbay"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "Near-black hero header: a 64px thin display title with a light gray eyebrow and lede, and rounded-square actions at the lower right, white and one green.",
+  "useWhen": ["Dark overview pages that open with a greeting or big page name", "One standout green action"],
+  "avoidWhen": ["Light interfaces", "Dense tools where vertical space is tight"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "thin-type", "rounded", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1200, "height": 240 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

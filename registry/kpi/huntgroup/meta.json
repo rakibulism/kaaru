@@ -1,0 +1,35 @@
+{
+  "title": "Huntgroup",
+  "description": "White hairline tile: an outlined icon circle, a semibold label, a thin 44px figure whose decimals drop to half size, a tinted arrow pill and a strip of purple micro-bars.",
+  "useWhen": [
+    "Two-by-two grids of secondary KPIs on a light admin dashboard",
+    "Metrics where the decimal part matters less than the whole number"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "A single hero number, where a larger layout reads better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "thin-type",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 209
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "huntgroup"
+}

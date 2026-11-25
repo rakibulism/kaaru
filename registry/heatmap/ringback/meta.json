@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "Rounded cells in five lime steps, darkest busiest, with the busiest slot written out and a Fewer to More key.",
+  "useWhen": [
+    "Busy hours by weekday and hour",
+    "Light dashboards with a lime accent"
+  ],
+  "avoidWhen": [
+    "Diverging data",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "rounded-cells",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 323
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

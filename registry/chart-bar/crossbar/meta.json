@@ -1,0 +1,32 @@
+{
+  "title": "Crossbar",
+  "description": "Horizontal breakdown rows on a white panel: label, bold figure and share above an 8px rounded track filled orange, with the called-out row in ink.",
+  "useWhen": [
+    "Where the money or volume goes, across four to eight parts",
+    "Labels too long for a vertical bar axis"
+  ],
+  "avoidWhen": [
+    "Ordered time series such as weekdays across a month",
+    "All-dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 489
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "crossbar"
+}

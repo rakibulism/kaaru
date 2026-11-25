@@ -1,0 +1,34 @@
+{
+  "title": "Multiplex",
+  "description": "A dark frosted capsule with five icon-and-label tabs; the live tab sits on an acid-yellow pill.",
+  "useWhen": [
+    "Phone views of light dashboards with a yellow accent",
+    "Four or five top-level sections"
+  ],
+  "avoidWhen": [
+    "More than five tabs",
+    "Apps where yellow already means warning"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 80
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

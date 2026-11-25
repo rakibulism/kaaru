@@ -1,0 +1,35 @@
+{
+  "title": "Multiplex",
+  "description": "Round white card of rows on dotted rules, each led by a square-cornered tile; urgent rows get an ink tile with a yellow glyph, values sit in gray pills.",
+  "useWhen": [
+    "Needs-attention feeds on light dashboards",
+    "Five to eight items with a short value each"
+  ],
+  "avoidWhen": [
+    "Long feeds",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 440
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

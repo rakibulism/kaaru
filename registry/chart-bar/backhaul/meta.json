@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "Barcode bars: thick rounded gray lines, the called-out one solid blue; picking a bar turns it ink inside a soft halo with a dark tooltip.",
+  "useWhen": [
+    "Comparing a handful of categories with one called out",
+    "Light, cool dashboards"
+  ],
+  "avoidWhen": [
+    "Many categories with long labels",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 406
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

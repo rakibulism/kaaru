@@ -1,0 +1,32 @@
+{
+  "title": "Partyline",
+  "description": "A white 28px-round card that stands forward on a dark page: rounded cells in a five-step lavender-to-violet ramp, gray day and hour labels, and a Fewer-to-More key.",
+  "useWhen": [
+    "Busiest day and hour, for staffing",
+    "One bright card to anchor an otherwise dark dashboard"
+  ],
+  "avoidWhen": [
+    "Pages that already have a white hero card",
+    "Diverging data that needs two hues"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "purple"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 327
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "partyline"
+}

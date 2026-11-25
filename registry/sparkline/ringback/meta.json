@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "White pill-rounded tile: muted label and 22px light figure beside an ink hairline that ends in a lime or red-orange dot.",
+  "useWhen": [
+    "Small metric strips on light pages",
+    "Side panels with a few trends"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When exact values per point matter"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 300,
+    "height": 76
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

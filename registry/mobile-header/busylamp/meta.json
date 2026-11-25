@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "Phone header on a cool gray canvas with a warm corner bloom: photo and round white action up top, a bold two-tone large title below.",
+  "useWhen": ["Light phone apps that pair with a floating capsule tab bar", "Home screens that greet with a big, friendly title"],
+  "avoidWhen": ["Dark phone apps", "Inner screens that need a back button"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "ios", "two-tone", "geometric"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 150 },
+  "fonts": ["Urbanist"],
+  "source": "busylamp"
+}

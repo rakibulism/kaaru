@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "A warm side sheet (bottom sheet with a grabber on phones) with a round white close button, a light title, rows on a white tile with tone pills, and ghost and ink pill actions.",
+  "useWhen": [
+    "Details behind a number on a light, warm dashboard",
+    "Phone flows that want a native bottom sheet"
+  ],
+  "avoidWhen": [
+    "Long forms that need a full page",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "sheet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 560
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

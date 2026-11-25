@@ -1,0 +1,33 @@
+{
+  "title": "Wallboard",
+  "description": "Near-black card with a big light total, a thick round-capped ring on a raised disc, and a hairline legend whose rows highlight their slice.",
+  "useWhen": [
+    "Usage or outcome splits on a light page that wants a dark block",
+    "Three to five parts where the biggest one leads the story"
+  ],
+  "avoidWhen": [
+    "Light-only pages",
+    "Parts that are nearly equal, where a bar reads better"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "ring",
+      "hairline",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 415
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

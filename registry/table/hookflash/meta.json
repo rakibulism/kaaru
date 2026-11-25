@@ -1,0 +1,34 @@
+{
+  "title": "Hookflash",
+  "description": "Frosted glass card with airy 60px rows split by soft hairlines, a bold first column and small status pills (flame for critical, dashed for warning); muted columns drop out on phones.",
+  "useWhen": [
+    "Short tables of recent activity on a warm, gradient-backed page",
+    "Five or fewer columns"
+  ],
+  "avoidWhen": [
+    "Dense data tables with many columns or sorting",
+    "Dark or plain white pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "glass",
+      "hairline",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 680,
+    "height": 530
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist"
+  ]
+}

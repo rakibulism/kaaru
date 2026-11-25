@@ -1,0 +1,32 @@
+{
+  "title": "Switchboard",
+  "description": "Dark glass KPI tile: muted label, a 30px thin figure with a tinted arrow pill, and a green hairline sparkline with its last point lit.",
+  "useWhen": [
+    "Dark dashboards with a row of four to six KPIs",
+    "Metrics where better can be down (wait times), shown by the pill color"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "A single hero number that needs more room"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "glass",
+      "thin-type",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 180
+  },
+  "fonts": [
+    "Lexend"
+  ],
+  "source": "switchboard"
+}

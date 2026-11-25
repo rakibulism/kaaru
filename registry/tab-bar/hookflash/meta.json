@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "A floating burnt-black capsule: the active tab grows into a white pill with icon and label, the rest are round glass buttons with a flame count badge.",
+  "useWhen": ["Phone screens of a warm, bold dashboard", "Apps with four or five tabs"],
+  "avoidWhen": ["Apps where every tab label must stay visible", "More than five tabs"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "warm", "capsule", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
+  "preview": { "width": 390, "height": 88 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

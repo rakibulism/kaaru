@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "A pill track filled with diagonal blue hatching up to the value; thresholds are ink ticks that overhang the track.",
+  "useWhen": [
+    "Usage against a cap where a threshold matters",
+    "Light, cool admin cards"
+  ],
+  "avoidWhen": [
+    "Loud warning meters",
+    "Dark surfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 70
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "A floating dark-glass capsule with a hairline edge; the current tab is a solid white pill, the rest gray icon-over-label with green count badges.",
+  "useWhen": ["Dark phone apps that float the tab bar over content", "Four or five top-level sections"],
+  "avoidWhen": ["Light phone apps", "More than five tabs"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "frosted", "pill", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
+  "preview": { "width": 390, "height": 92 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

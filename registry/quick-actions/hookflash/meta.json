@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "Burnt-black card with a faint ember glow; shortcuts are soft glass pills with a cream icon disc, a label over a short line, and a small arrow.",
+  "useWhen": ["Shortcuts that should sit apart from light data cards", "Four to six actions with a one-line description each"],
+  "avoidWhen": ["Light-only pages that should stay calm", "More than eight actions"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "warm", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 480, "height": 260 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

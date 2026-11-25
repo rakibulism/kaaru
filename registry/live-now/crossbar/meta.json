@@ -1,0 +1,32 @@
+{
+  "title": "Crossbar",
+  "description": "A wrap of charcoal pills led by an orange live pill with a dot; each pill holds a gray label and a bright figure, and critical figures turn orange.",
+  "useWhen": [
+    "Under a dark page header, for three or four live counts",
+    "Pill-shaped consoles"
+  ],
+  "avoidWhen": [
+    "When each reading needs its own trend line",
+    "Light interfaces"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "charcoal"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 104
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "crossbar"
+}

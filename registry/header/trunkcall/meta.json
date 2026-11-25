@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Large, thin 44px title under a small eyebrow, a plain meta line, and pill actions with the primary in soft lime.",
+  "useWhen": ["Friendly consumer home pages with a greeting-style title", "Light pages where the header should feel airy"],
+  "avoidWhen": ["Dark interfaces", "Dense admin pages that need search and breadcrumbs in the header"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "thin-type", "pill", "lime"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1100, "height": 140 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

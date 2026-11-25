@@ -1,0 +1,33 @@
+{
+  "title": "Ringback",
+  "description": "Translucent cool-gray tray with a 1px white edge and 28px corners; 18px regular title, muted lede, a white pill action.",
+  "useWhen": [
+    "Light dashboards on a cool canvas",
+    "Holding white tiles inside a soft tray"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Pure white pages, where the tray edge disappears"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "tray",
+      "pill",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 220
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

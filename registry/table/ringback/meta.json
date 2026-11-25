@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "Quiet table inside a white tile in the tray: muted 12px heads, hairline rows, right-aligned numbers and small status pills.",
+  "useWhen": [
+    "Leaderboards and recent records on light dashboards",
+    "Five to fifteen rows"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very wide tables that need sticky columns"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "hairline",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 448
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

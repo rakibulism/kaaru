@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "A floating frosted capsule: the current tab grows into a midnight pill holding its icon and label, with a sky-blue dot on the icon's shoulder.",
+  "useWhen": ["Phone layouts of light dashboards", "Apps with four or five top-level sections"],
+  "avoidWhen": ["Dark interfaces", "More than five tabs"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "frosted", "ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 80 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

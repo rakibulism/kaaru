@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "Black and coral stacked pill bars on a white card, a dotted average line, and a black value chip with a lime label that follows the pointer.",
+  "useWhen": ["Light dashboards showing volume split into two or three parts", "When the peak and the average both matter"],
+  "avoidWhen": ["Dark interfaces", "More than about 31 buckets, where the pills get too thin"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "monochrome", "coral"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 720, "height": 440 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

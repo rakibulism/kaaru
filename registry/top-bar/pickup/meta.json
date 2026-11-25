@@ -1,0 +1,11 @@
+{
+  "title": "Pickup",
+  "description": "A thin 64px bar on a warm cream canvas: an orange logo tile and a light wordmark, then translucent white 12px-round search, icon buttons and a photo chip with an orange status dot.",
+  "useWhen": ["Warm, light apps where the bar should almost disappear", "Agent or personal dashboards with a status"],
+  "avoidWhen": ["Dark interfaces", "Bars that must hold many navigation links"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "warm", "translucent", "orange-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 64 },
+  "fonts": ["Outfit"],
+  "source": "pickup"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Trunkcall",
+  "description": "Light table on sage glass with faint hairline rows, a slightly larger first column and lime, apricot or rust status pills.",
+  "useWhen": [
+    "Short lists of records on warm, light consumer dashboards",
+    "Upcoming charges, renewals or recent calls"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Wide data grids with many columns or sorting"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "hairline",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 404
+  },
+  "source": "trunkcall",
+  "fonts": [
+    "Manrope"
+  ]
+}

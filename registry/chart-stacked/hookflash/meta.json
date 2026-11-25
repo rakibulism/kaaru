@@ -1,0 +1,33 @@
+{
+  "title": "Hookflash",
+  "description": "White card with a large thin title, chips to isolate one part, and fully rounded capsule bars in burnt ink, ember red and apricot over dotted grid lines, read out in a tinted pill on hover.",
+  "useWhen": [
+    "Inbound and outbound (or two or three parts) by hour or day",
+    "Warm light dashboards where the chart is a main card"
+  ],
+  "avoidWhen": [
+    "Very long ranges with hundreds of bars",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "capsule",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 482
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist"
+  ]
+}

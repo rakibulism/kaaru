@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "Big-radius white card with a bold 18px title, muted subtitle and a white outline pill action in the corner.",
+  "useWhen": ["Light, airy dashboards on a soft gray canvas", "Grids of widgets that should read as calm white tiles"],
+  "avoidWhen": ["Dark interfaces", "Dense data screens where a 28px radius wastes room"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "rounded", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 400, "height": 240 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

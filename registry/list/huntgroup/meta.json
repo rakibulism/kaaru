@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Needs-attention row of pastel aura tiles that scroll sideways: warm amber-to-rose for urgent items, cool sky-to-lilac for the rest, each with white line art and one big light number.",
+  "useWhen": ["A short set of alerts that should be the first thing on the page", "Light dashboards that can take a strip of soft gradients"],
+  "avoidWhen": ["Long feeds or anything over about eight items", "Dark interfaces", "Strict, text-only admin screens"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "line-art", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 420 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

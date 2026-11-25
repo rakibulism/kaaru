@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Dark large-title phone header: round gray controls and a photo at the top right, a 36px title and a muted subtitle with a green live dot.",
+  "useWhen": ["Dark phone dashboards that show live data", "Screens with one trailing action"],
+  "avoidWhen": ["Light interfaces", "Screens that need a back button or search in the header"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["large-title", "pill", "console"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 140 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

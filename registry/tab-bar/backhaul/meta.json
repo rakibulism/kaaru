@@ -1,0 +1,34 @@
+{
+  "title": "Backhaul",
+  "description": "The ink capsule: near-black with white glyphs; the live tab widens into a white pill with its icon and label, the rest stay icon-only with pink dots.",
+  "useWhen": [
+    "Phone views with four or five sections",
+    "Light apps that want a strong, compact tab bar"
+  ],
+  "avoidWhen": [
+    "Apps where every tab label must stay visible",
+    "Dark apps, where the capsule loses contrast"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 72
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

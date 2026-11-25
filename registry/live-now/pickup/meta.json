@@ -1,0 +1,33 @@
+{
+  "title": "Pickup",
+  "description": "Frosted cream glass card with a softly pulsing orange dot, big light numbers on a shared baseline, and the recent trend as floating amber dashes on hairline guides, the latest in orange.",
+  "useWhen": [
+    "A live team or queue signal on a warm, light page",
+    "Three or four live numbers with one trend"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When every number needs its own trend"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "warm",
+      "hairline",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 378
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "pickup"
+}

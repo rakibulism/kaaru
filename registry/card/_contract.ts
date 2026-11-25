@@ -11,9 +11,9 @@ export type CardProps = {
 }
 
 export const sample = {
-  title: "Fulfillment",
-  subtitle: "Orders shipped within 24 hours",
+  title: "Service level",
+  subtitle: "Calls answered within 20 seconds",
   action: "Details",
-  figure: "92.4%",
-  note: "Target is 90%. Friday's backlog cleared by 11:00.",
+  figure: "87.6%",
+  note: "Target is 80%. The 4 pm dip recovered by 4:40.",
 }

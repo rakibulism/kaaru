@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Borderless off-white card with 24px corners, a light title and subtitle, and a soft gray round arrow button in the corner.",
+  "useWhen": ["Light dashboards on a gray canvas", "Grids of calm, borderless cards"],
+  "avoidWhen": ["White page backgrounds, where the card disappears", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "borderless", "round"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 380, "height": 210 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

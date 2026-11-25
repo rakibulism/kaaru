@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "A soft lavender-white side sheet with 28px corners and a midnight close circle; details sit in white stat tiles with light 30px figures, actions in a white footer. Becomes a swipe-down bottom sheet on phones.",
+  "useWhen": ["Opening the detail behind a number on a light dashboard", "A handful of headline stats plus one or two actions"],
+  "avoidWhen": ["Dark interfaces", "Long forms or tables, which need a full page"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "rounded", "pill", "ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 460, "height": 470 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

@@ -13,12 +13,12 @@ export type HeaderProps = {
 
 export const sample: HeaderProps = {
   title: "Overview",
-  subtitle: "Tuesday, November 25 · 214 orders so far today",
-  breadcrumb: ["Halden", "Overview"],
+  subtitle: "Tuesday, November 25 · 1,914 calls so far today",
+  breadcrumb: ["Halden Voice", "Overview"],
   actions: [
     { id: "export", label: "Export" },
-    { id: "new", label: "New order", primary: true },
+    { id: "number", label: "Buy a number", primary: true },
   ],
-  searchPlaceholder: "Search orders, customers…",
+  searchPlaceholder: "Search numbers, users, calls…",
   user: { name: "Faisal Rahman", avatar: "/avatars/faisal.svg" },
 }

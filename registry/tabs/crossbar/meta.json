@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "A gray pill track with the chosen tab filled ink and white; counts sit beside labels in a lighter gray.",
+  "useWhen": ["Switching a chart or table between two to five views", "Very round, pill-shaped interfaces"],
+  "avoidWhen": ["Many tabs that would scroll", "All-dark surfaces"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "segmented"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 520, "height": 48 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Thick ink, lavender and tint ring on a gray track in a soft gray tile, with a hairline legend that carries the counts and shares.",
+  "useWhen": ["Light dashboards showing a share of a whole in two to four parts", "When the legend should hold the exact numbers"],
+  "avoidWhen": ["Dark interfaces", "Comparing many similar parts, where bars read better"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "soft", "ink", "hairline"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 460, "height": 260 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

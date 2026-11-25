@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Stacked lollipop chart in a white tile: each part is a rounded stem with a dot on top in ink, violet or coral; scrubbing lights a bucket in lime and reads it in a black callout.",
+  "useWhen": ["Calls or messages over time split into two or three outcomes", "Light dashboards that want a chart with more character than plain bars"],
+  "avoidWhen": ["Precise part-to-part comparison, where grouped bars read better", "Dark interfaces", "More than three parts"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "lollipop", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 720, "height": 380 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

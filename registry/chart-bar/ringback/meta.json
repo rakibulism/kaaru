@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "Ranked rows of short ink pill dashes in a white tile, value and share in text; the called-out row fills red-orange.",
+  "useWhen": [
+    "Ranking up to eight categories",
+    "Breakdowns where the share matters"
+  ],
+  "avoidWhen": [
+    "Time series",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "dashes",
+      "ranked"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 420
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

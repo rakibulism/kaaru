@@ -1,0 +1,34 @@
+{
+  "title": "Dialtone",
+  "description": "This-period-against-last-period line chart: smooth hairlines on dashed gridlines, crossing dots and a \u25bc marker with a tinted green or red change pill.",
+  "useWhen": [
+    "Comparing today or this week against a previous period",
+    "Light dashboards where one change number tells the story"
+  ],
+  "avoidWhen": [
+    "More than three series",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "borderless",
+      "hairline",
+      "dashed-grid"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "d3-shape"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 375
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "dialtone"
+}

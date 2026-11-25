@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "White pills on a soft gray canvas: a black mark tile, a black workspace pill in a white tray, a search pill with a shortcut key, round buttons with lime badges.",
+  "useWhen": ["Light dashboards with no sidebar, where the top strip carries the shell", "Products with a pill-shaped, friendly look"],
+  "avoidWhen": ["Dark interfaces", "Apps that need full navigation in the bar itself"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 72 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

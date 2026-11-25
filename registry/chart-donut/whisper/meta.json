@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "A thin segmented ring on a midnight card, its parts split by small gaps in working green, sky and amber, with a light figure in the middle and a count-and-share legend beside it.",
+  "useWhen": ["A live split such as agents by status or calls by outcome", "The one dark chart on an otherwise light dashboard"],
+  "avoidWhen": ["More than six parts", "Light-only pages where a midnight card would jar"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "hairline", "thin-type", "cool"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 240 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

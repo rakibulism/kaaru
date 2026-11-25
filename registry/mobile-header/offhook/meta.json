@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "iOS large title on the warm canvas: a 40px light title and date line under a slim bar with a white action pill and the account photo.",
+  "useWhen": [
+    "Phone home screens of light, warm apps",
+    "When the title should read like a native iOS large title"
+  ],
+  "avoidWhen": [
+    "Dark apps",
+    "Deep screens that need a back button"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "warm",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 150
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

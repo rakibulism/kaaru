@@ -1,0 +1,34 @@
+{
+  "title": "Switchboard",
+  "description": "Dark alert feed: tinted urgency counters on top, then round tinted icons joined by a dashed line, each item with an urgency pill and its figure.",
+  "useWhen": [
+    "Dark ops boards where problems come to the supervisor",
+    "Mixed-urgency feeds of three to eight items"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Neutral lists with no urgency, where the tints add noise"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "timeline",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 577
+  },
+  "fonts": [
+    "Lexend"
+  ],
+  "source": "switchboard"
+}

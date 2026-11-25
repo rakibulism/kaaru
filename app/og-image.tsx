@@ -117,7 +117,7 @@ export async function renderOg() {
               }}
             >
               <span style={{ color: RED }}>$</span>
-              <span>npx kaaru add sidebar/paper</span>
+              <span>npx kaaru add {variants.find((v) => v.category === "sidebar")?.id ?? variants[0]?.id}</span>
             </div>
             <div style={{ display: "flex", flexShrink: 0, whiteSpace: "nowrap", fontSize: 19, color: MUTED }}>
               {variants.length} variants · {categories.length} categories

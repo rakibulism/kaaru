@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "Gray 16px-cornered tiles with a round white icon and a corner arrow; on phones a row of round ink buttons with short labels.",
+  "useWhen": [
+    "Four everyday tasks one tap away",
+    "Light admin dashboards used on phones too"
+  ],
+  "avoidWhen": [
+    "More than eight shortcuts",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 352
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

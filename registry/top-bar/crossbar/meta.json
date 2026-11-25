@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "Charcoal strip of pills: the workspace as a light-gray chosen pill, a frosted search pill, outlined icon circles and a dark account pill with a photo.",
+  "useWhen": ["Dark consoles with very round, pill-shaped controls", "Pairing with a slim icon rail"],
+  "avoidWhen": ["Light interfaces", "Top bars that need a wide, always-open search field on tablets"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "pill", "charcoal"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 92 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

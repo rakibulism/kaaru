@@ -1,0 +1,34 @@
+{
+  "title": "Loopback",
+  "description": "Light sidebar on a pale canvas where the whole nav sits in one gray pill well and the live item is a black pill.",
+  "useWhen": [
+    "Light admin consoles that want a calm, monochrome nav",
+    "Products that use pill controls elsewhere on the page"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very long nav lists, since the single well grows tall"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 248,
+    "height": 640
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

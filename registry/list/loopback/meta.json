@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "Borderless white card with soft hairline rows, each led by a round gray tile; urgent rows get an ink tile and values sit light on the right.",
+  "useWhen": [
+    "Needs-attention feeds of three to eight items",
+    "Light monochrome dashboards"
+  ],
+  "avoidWhen": [
+    "Long scrolling feeds",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 420
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

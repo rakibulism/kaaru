@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Bold name and muted reading over a thin round ink bar on a gray track, with threshold marks cut through in the ground color; past a mark the bar turns violet.",
+  "useWhen": ["Light dashboards showing usage against a limit (capacity, seats, minutes)", "Stacks of several meters in one tile"],
+  "avoidWhen": ["Dark interfaces", "A single hero number that needs a dial"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "soft", "ink", "thin"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 360, "height": 96 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

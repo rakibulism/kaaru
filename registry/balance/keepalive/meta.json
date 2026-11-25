@@ -1,0 +1,33 @@
+{
+  "title": "Keepalive",
+  "description": "A black utility card on a light page: the balance in a raised tile, auto top-up with a lime dot, and spend as a warm capacity bar with an 80% tick.",
+  "useWhen": [
+    "Light dashboards that want one dark, weighty money card",
+    "Prepaid accounts with a monthly spend cap"
+  ],
+  "avoidWhen": [
+    "Pages that already have several dark cards",
+    "Postpaid billing with no balance to show"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "lime-accent",
+      "warm-gradient"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 440
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "keepalive"
+}

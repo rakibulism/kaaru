@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "Gray 24px-round tile with a 12px ink meter, threshold ticks cut through it in the tile color, and the tick percentages under the bar.",
+  "useWhen": ["Spend or minutes against a cap with alert lines", "Inside a white or gradient card as a sub-tile"],
+  "avoidWhen": ["Many meters stacked in a dense list", "All-dark interfaces"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "rounded"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 400, "height": 120 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

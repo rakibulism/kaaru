@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Big light-weight 40px title with a green live dot on the subtitle, pill controls on the right: gray outline pills and one white solid pill.",
+  "useWhen": ["Dark live dashboards where the title should feel calm and large", "Pages with one primary and a few secondary actions"],
+  "avoidWhen": ["Light interfaces", "Dense admin pages where a 40px title wastes space"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["pill", "thin-type", "console"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 120 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

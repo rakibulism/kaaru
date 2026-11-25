@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "Near-black floating capsule; the current tab is a white pill with a tiny red lamp beside its label.",
+  "useWhen": [
+    "Phone screens of a warm, light app that want a strong anchor at the bottom",
+    "Four or five top-level sections"
+  ],
+  "avoidWhen": [
+    "Dark apps where a dark bar disappears",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "capsule",
+      "glass"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 92
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

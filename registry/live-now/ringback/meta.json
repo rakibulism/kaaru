@@ -1,0 +1,33 @@
+{
+  "title": "Ringback",
+  "description": "Black live card with a pulsing lime dot in the title and dark tiles of 40px light figures, tone dots and lime traces.",
+  "useWhen": [
+    "Live or real-time numbers on an otherwise light dashboard",
+    "Wallboard-style strips of three or four numbers"
+  ],
+  "avoidWhen": [
+    "All-dark dashboards, where it loses its contrast",
+    "Static period numbers"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "live",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 960,
+    "height": 238
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

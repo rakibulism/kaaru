@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "White pills on a soft gray tray: a search pill, dropdown pills with a chevron, and the result count in a black chip with a lime dot.",
+  "useWhen": ["Light dashboards that filter a page by location, range or status", "Short filter sets of two to four dropdowns"],
+  "avoidWhen": ["Dark interfaces", "Many filters, where pills wrap into several rows"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 860, "height": 72 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

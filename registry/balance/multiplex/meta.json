@@ -1,0 +1,35 @@
+{
+  "title": "Multiplex",
+  "description": "The acid-yellow block: a 56px thin balance with small raised cents, an ink usage bar on an olive track, a pale-yellow status strip and two even pill actions.",
+  "useWhen": [
+    "Prepaid accounts where the balance is the most important number",
+    "Pages with otherwise white cards on a warm canvas"
+  ],
+  "avoidWhen": [
+    "Pages with another loud card",
+    "Interfaces where yellow means warning"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 460
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

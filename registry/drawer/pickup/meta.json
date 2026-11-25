@@ -1,0 +1,35 @@
+{
+  "title": "Pickup",
+  "description": "The navy focus layer: a deep blue 20px-round panel fading down from a lighter top, a mint-washed lede, translucent rows keyed by mint, amber and orange dots, and a full-width orange action.",
+  "useWhen": [
+    "A detail panel that must stand apart from a warm, light page",
+    "Live or in-progress details, like an active call"
+  ],
+  "avoidWhen": [
+    "All-dark interfaces, where it would not stand out",
+    "Long forms"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "navy",
+      "hairline",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 428,
+    "height": 598
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "pickup"
+}

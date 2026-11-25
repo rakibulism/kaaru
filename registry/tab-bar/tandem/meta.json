@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Floating frosted capsule tab bar with a hairline edge; the current tab's icon sits in a solid ink pill, badges are lime.",
+  "useWhen": ["Light phone apps with four or five tabs", "Apps that float the tab bar over content"],
+  "avoidWhen": ["Dark phone apps", "More than five tabs"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "frosted", "ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
+  "preview": { "width": 390, "height": 84 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

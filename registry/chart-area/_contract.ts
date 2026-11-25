@@ -11,13 +11,13 @@ export type AreaChartProps = {
 }
 
 export const sample: AreaChartProps = {
-  title: "Revenue",
-  subtitle: "Last 12 weeks, in thousands of USD",
+  title: "Minutes used",
+  subtitle: "Last 12 weeks, in thousands",
   labels: ["W37", "W38", "W39", "W40", "W41", "W42", "W43", "W44", "W45", "W46", "W47", "W48"],
   series: [
-    { id: "online", label: "Online", values: [182, 190, 176, 205, 214, 228, 219, 241, 236, 258, 266, 281] },
-    { id: "wholesale", label: "Wholesale", values: [96, 92, 101, 99, 108, 104, 112, 118, 115, 121, 119, 127] },
+    { id: "inbound", label: "Inbound", values: [182, 190, 176, 205, 214, 228, 219, 241, 236, 258, 266, 281] },
+    { id: "outbound", label: "Outbound", values: [96, 92, 101, 99, 108, 104, 112, 118, 115, 121, 119, 127] },
   ],
   unit: "k",
-  total: "$4.21M",
+  total: "3.98M min",
 }

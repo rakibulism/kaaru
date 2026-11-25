@@ -1,0 +1,35 @@
+{
+  "title": "Huntgroup",
+  "description": "Two-tone page header: the page name in ink stacked over the workspace in light gray at the same 52px size, a small meta line, and black and white pill actions bottom-right.",
+  "useWhen": [
+    "Admin overviews where the account or workspace name matters",
+    "Light pages built from pills and a black primary action"
+  ],
+  "avoidWhen": [
+    "Long page titles",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "two-tone",
+      "big-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 202
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "huntgroup"
+}

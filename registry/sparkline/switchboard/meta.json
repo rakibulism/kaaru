@@ -1,0 +1,31 @@
+{
+  "title": "Switchboard",
+  "description": "Hairline green sparkline with a soft fade under it and the latest point lit, next to a thin figure; it turns red when the trend goes the wrong way.",
+  "useWhen": [
+    "Dark dashboards that put a trend beside a number",
+    "Table cells and KPI rows"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Trends that need axes or exact values"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "hairline",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 300,
+    "height": 70
+  },
+  "fonts": [
+    "Lexend"
+  ],
+  "source": "switchboard"
+}

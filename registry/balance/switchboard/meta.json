@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Dark glass balance card: a 38px thin figure, spend on a deep-black instrument track with ticks and a white marker, and the top-up rule as a pressed tile with an on/off chip.",
+  "useWhen": ["Dark consoles that sit spend next to service numbers", "Prepaid accounts with a monthly cap"],
+  "avoidWhen": ["Light interfaces", "Billing pages that need line items"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["glass", "instrument", "console"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 520, "height": 330 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

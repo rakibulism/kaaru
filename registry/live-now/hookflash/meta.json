@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "The loud aurora card: a gold-coral-magenta gradient, a large thin title with a breathing ink dot, and white-glass columns of big thin live numbers with ink traces.",
+  "useWhen": ["The one hero card of a warm, bold dashboard", "Three or four numbers that change by the second"],
+  "avoidWhen": ["Pages that already have a loud gradient card", "Sober or dark interfaces", "More than four live numbers"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "gradient", "thin-type", "bold"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 760, "height": 300 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

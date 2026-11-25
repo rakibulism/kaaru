@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "Light strip on a cool gray canvas: a frosted pill search with a ⌘K hint, round white icon buttons and a right-aligned account with a photo.",
+  "useWhen": ["Light dashboards that pair with a pill-row sidebar", "Pages where search is the main way around"],
+  "avoidWhen": ["Dark interfaces", "Top bars that must carry primary navigation tabs"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "frosted", "geometric"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 84 },
+  "fonts": ["Urbanist", "Geist Mono"],
+  "source": "busylamp"
+}

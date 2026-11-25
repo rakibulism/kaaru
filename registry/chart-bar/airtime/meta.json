@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Lollipop chart on a charcoal card: hairline light stems with ring caps over a dashed grid, the called-out bar's cap filled lime, and a light pill callout as you scrub.",
+  "useWhen": ["Dark dashboards comparing days, weeks or a handful of categories", "When the chart should feel light and airy rather than blocky"],
+  "avoidWhen": ["Light interfaces", "More than about 14 bars, where the stems crowd"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "lollipop", "hairline", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 640, "height": 360 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

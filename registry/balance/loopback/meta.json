@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "The one loud surface: an electric-blue card with a 60px light balance, a lime runway chip and a hatched usage meter with a lime cap.",
+  "useWhen": [
+    "Prepaid accounts where running out stops service",
+    "Pages that are otherwise monochrome and need one focal card"
+  ],
+  "avoidWhen": [
+    "Pages that already have a strong accent color",
+    "Postpaid billing with no balance to watch"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 500
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

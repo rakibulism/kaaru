@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "Quiet near-black card with 28px corners, a medium 18px title over a thin gray lede, and a green text link with an arrow.",
+  "useWhen": ["Dark dashboards that separate surfaces by value, not lines", "Calm, roomy layouts"],
+  "avoidWhen": ["Light interfaces", "Dense grids that need hairline borders"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "rounded", "thin-type", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 420, "height": 220 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

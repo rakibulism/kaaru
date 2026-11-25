@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Large-title phone header on a cool gray canvas: a frosted action pill and round photo up top, a soft context line over a 44px light title.",
+  "useWhen": ["Light phone layouts that open with a big page title", "Pairing with frosted pill controls and a capsule tab bar"],
+  "avoidWhen": ["Dark phone layouts", "Screens that need a back button or a search field in the header"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "glass", "big-type", "ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 150 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

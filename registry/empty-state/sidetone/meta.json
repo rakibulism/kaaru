@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Centered on a charcoal card: a lime-tinted round icon, a bold short title, a gray line of context and small white and ghost pill buttons.",
+  "useWhen": ["An all-clear or no-data state inside a dark dashboard card", "When the next step is one obvious action"],
+  "avoidWhen": ["Light interfaces", "Full-page onboarding, which needs more room"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "rounded", "lime"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 420, "height": 300 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

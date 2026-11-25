@@ -1,0 +1,33 @@
+{
+  "title": "Offhook",
+  "description": "Tall rows on one white tile in a warm tray with soft hairlines; statuses are pills whose dot changes shape by tone.",
+  "useWhen": [
+    "Recent records with a status column on a light, warm page",
+    "Tables people tap on a phone as well as a desk"
+  ],
+  "avoidWhen": [
+    "Dense data grids with many columns",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "tray",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 519
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

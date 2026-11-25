@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Dark LED-meter columns: each bar is a stack of small lit cells in green and teal over faint unlit ones, with the peak labeled and a live hover readout.",
+  "useWhen": ["Dark consoles showing volume split two or three ways", "Hardware or control-room looks where bars should feel like meters"],
+  "avoidWhen": ["Light interfaces", "Precise comparisons, since cells round the value"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["led", "console", "hairline"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 760, "height": 400 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

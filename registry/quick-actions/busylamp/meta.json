@@ -1,0 +1,35 @@
+{
+  "title": "Busylamp",
+  "description": "White card of big round ink buttons with lime icons, bold labels and gray detail lines centered underneath.",
+  "useWhen": [
+    "Light dashboards with four to six common admin shortcuts",
+    "A row of actions across the foot of an overview"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long lists of actions, which read better as a menu"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "round",
+      "lime-accent",
+      "geometric"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 253
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "busylamp"
+}

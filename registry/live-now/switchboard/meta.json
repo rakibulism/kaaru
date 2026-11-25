@@ -1,0 +1,32 @@
+{
+  "title": "Switchboard",
+  "description": "Dark console strip: a pulsing green Live chip, then pressed-glass tiles with a status lamp, a 34px thin figure and a lane of rounded bars whose newest bar breathes.",
+  "useWhen": [
+    "Contact-center or ops boards with three to five live numbers",
+    "Dark live views where motion should say 'this is now'"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Historical numbers that do not change while you watch"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "console",
+      "animated"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 243
+  },
+  "fonts": [
+    "Lexend"
+  ],
+  "source": "switchboard"
+}

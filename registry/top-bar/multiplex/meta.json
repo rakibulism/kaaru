@@ -1,0 +1,35 @@
+{
+  "title": "Multiplex",
+  "description": "Warm canvas strip: a white search pill, a workspace chip with a yellow round icon, round white actions with square yellow badges and a square-cornered photo.",
+  "useWhen": [
+    "Light dashboards on a warm canvas",
+    "Accounts that show the workspace up top"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Apps without a search"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 80
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

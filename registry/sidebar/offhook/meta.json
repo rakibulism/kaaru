@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "Icon-only rail on a warm paper canvas: 48px circles, the current item an ink pill with a red lamp on its shoulder, names in a dark tooltip pill.",
+  "useWhen": [
+    "Warm, light dashboards that want the page to have all the width",
+    "Products with up to eight sections and clear icons"
+  ],
+  "avoidWhen": [
+    "Navs where people need to read labels to find their way",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "warm",
+      "icon-rail"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 96,
+    "height": 620
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Half-circle gauge in a white tile: a ring of dot ticks that fill in ink, a hairline arc, a dashed needle and a lime knob at the value, with a green tick where good starts.",
+  "useWhen": ["One score against a fixed scale, like answer rate or call quality", "Light dashboards with a bright accent color"],
+  "avoidWhen": ["Values with no natural maximum", "Dark interfaces", "Comparing several scores side by side"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "two-tone", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 360, "height": 320 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

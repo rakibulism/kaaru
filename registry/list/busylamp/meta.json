@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "White rounded card of alert rows: a solid rose, amber or green circle (or a hairline ring) with the icon, bold title, gray detail and the value on the right.",
+  "useWhen": ["Light dashboards with a short feed of things that need a look", "Alerts that should read by color at a glance"],
+  "avoidWhen": ["Dark interfaces", "Long feeds of twenty or more items"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "round", "two-tone", "geometric"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 440, "height": 480 },
+  "fonts": ["Urbanist"],
+  "source": "busylamp"
+}

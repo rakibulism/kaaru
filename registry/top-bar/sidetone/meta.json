@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Black strip with a bold wordmark, a centered charcoal search pill, round knob buttons and an outlined account pill with a photo.",
+  "useWhen": ["Dark dashboards paired with an icon rail", "When search should sit front and center"],
+  "avoidWhen": ["Light interfaces", "Apps that need breadcrumbs or tabs in the top strip"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "pill", "round"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 84 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

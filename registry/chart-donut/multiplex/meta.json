@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "An ink-and-yellow ring with a thin center figure, then the parts as dotted rows with square ink-edged swatches, counts and shares.",
+  "useWhen": [
+    "Share of a whole across two to six parts",
+    "Warm, light dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Parts with very similar sizes"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 260
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "Stacked capsule columns in deep blue, burnt orange and ochre on a white card, with toggleable legend chips and an ink tooltip as you scrub.",
+  "useWhen": ["Light dashboards splitting volume by channel or direction", "Daily or weekly buckets, up to about 30 bars"],
+  "avoidWhen": ["Dark interfaces", "More than three parts per bar"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "capsule", "geometric"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 720, "height": 440 },
+  "fonts": ["Urbanist"],
+  "source": "busylamp"
+}

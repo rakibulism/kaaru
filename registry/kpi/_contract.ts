@@ -13,11 +13,11 @@ export type KpiProps = {
 }
 
 export const sample: KpiProps = {
-  label: "Revenue",
-  value: "48,210",
-  unit: "USD",
-  delta: 8.4,
+  label: "Answer rate",
+  value: "94.2",
+  unit: "%",
+  delta: 2.1,
   upIsGood: true,
   comparison: "vs last Tuesday",
-  trend: [31, 34, 33, 38, 36, 41, 39, 44, 43, 48],
+  trend: [88, 89.5, 90.1, 89.4, 91.2, 92, 91.6, 93.1, 93.4, 94.2],
 }

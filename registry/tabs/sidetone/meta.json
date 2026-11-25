@@ -1,0 +1,32 @@
+{
+  "title": "Sidetone",
+  "description": "Segmented pills on a black track; the chosen pill fills solid white with dark text, counts sit beside each label in gray.",
+  "useWhen": [
+    "Switching a dark chart or list between two to five views",
+    "Inside a charcoal card header"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Many tabs that would need to scroll on desktop"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 523,
+    "height": 48
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "sidetone"
+}

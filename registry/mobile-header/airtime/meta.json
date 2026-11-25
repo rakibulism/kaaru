@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Dark phone header over a low pastel wash (butter, pink and periwinkle), a photo on the left, a lime pill action on the right and a large title with a lighter second line.",
+  "useWhen": ["Dark consumer phone apps", "Home screens that should feel warm rather than technical"],
+  "avoidWhen": ["Light phone apps", "Inner screens that need a back button"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "ios", "pastel-wash", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 170 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

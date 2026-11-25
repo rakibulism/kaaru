@@ -1,0 +1,11 @@
+{
+  "title": "Pickup",
+  "description": "A frosted cream glass bar with 20px corners and a lit white hairline edge; tabs are gray icon-over-label, the current one ink, with orange count badges.",
+  "useWhen": ["Warm, light phone apps with four or five tabs", "Glassy layouts over a soft photo or gradient"],
+  "avoidWhen": ["Dark phone apps", "Tab bars that need a strong selected pill"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "warm", "hairline", "orange-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
+  "preview": { "width": 390, "height": 84 },
+  "fonts": ["Outfit"],
+  "source": "pickup"
+}

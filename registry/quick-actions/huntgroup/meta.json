@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Light-gray pill chips, each led by a black circle with a lime icon and a two-line label; on phones it turns into a sideways row of big round buttons.",
+  "useWhen": ["Four to six admin shortcuts on a light dashboard", "Layouts that want the shortcuts to feel like a wallet app on phones"],
+  "avoidWhen": ["Dark interfaces", "More than eight actions"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "round", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 900, "height": 190 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

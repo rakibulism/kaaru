@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Thin dark-console ring of arcs with small gaps between them, a thin total in the middle and a dot legend with shares; hovering a part dims the rest.",
+  "useWhen": ["Dark dashboards splitting one total into two to six outcomes", "Compact cards where the ring sits beside its legend"],
+  "avoidWhen": ["Light interfaces", "Parts that are close in size and need exact comparison"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["ring", "console", "hairline"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 230 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

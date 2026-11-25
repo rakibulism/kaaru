@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "A warm citrus grain-gradient tile with a thin white line drawing of the trend and the figure set in dot-matrix lamps, beside a solid green or rose delta pill.",
+  "useWhen": ["Light dashboards that want a few bold, tactile headline tiles", "Rows of three to six KPIs on a gray canvas"],
+  "avoidWhen": ["Dark interfaces", "Serious finance or ops tools where gradients read as playful", "Values with letters, since the dot numerals draw digits and number punctuation only"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["gradient", "grain", "dot-matrix", "playful"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 320, "height": 220 },
+  "fonts": ["Urbanist"],
+  "source": "busylamp"
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Keepalive",
+  "description": "A quiet gray hairline that ends in a solid black dot (red when the trend goes the wrong way), beside a light figure.",
+  "useWhen": [
+    "Light tiles and table rows that need a hint of trend",
+    "When the number should stay louder than the line"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When readers need values or axes"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "monochrome"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 283,
+    "height": 48
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "keepalive"
+}

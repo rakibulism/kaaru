@@ -1,0 +1,35 @@
+{
+  "title": "Partyline",
+  "description": "Dark side sheet with a hairline edge that becomes a bottom sheet with a grabber on phones; figures sit in rounded field tiles keyed by a short colored stat bar.",
+  "useWhen": [
+    "Dark dashboards where a number opens the records behind it",
+    "Phone layouts that want a native bottom sheet"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Long forms"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 508,
+    "height": 624
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "partyline"
+}

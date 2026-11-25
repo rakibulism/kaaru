@@ -8,8 +8,8 @@ export type SparklineProps = {
 }
 
 export const sample: SparklineProps = {
-  values: [12, 14, 13, 17, 16, 19, 18, 22, 21, 24, 23, 27],
-  label: "Avg. order value",
-  current: "$27.40",
+  values: [61, 64, 63, 67, 66, 69, 68, 72, 71, 74, 73, 77],
+  label: "Avg. call length",
+  current: "3m 14s",
   upIsGood: true,
 }

@@ -1,0 +1,11 @@
+{
+  "title": "Wallboard",
+  "description": "Dot-matrix sparkline: columns of orange dots beside a light-weight current value and a direction arrow.",
+  "useWhen": ["Light dashboards that use dot charts instead of lines", "A rough trend next to a number in a tile or row"],
+  "avoidWhen": ["Dark cards", "Long series of 30+ points, where dots crowd"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "dot-matrix", "orange-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 260, "height": 60 },
+  "source": "wallboard",
+  "fonts": ["Inter Tight"]
+}

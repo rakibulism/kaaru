@@ -1,0 +1,33 @@
+{
+  "title": "Patchbay",
+  "description": "White lollipops on a deep teal tile with a pale-blue corner glow: a filled dot for the first part, a hollow ring for the total, faint overlapping circles behind and a pill readout on hover.",
+  "useWhen": [
+    "Two-part totals over time, such as success against failed",
+    "The one colored chart tile on a light dashboard"
+  ],
+  "avoidWhen": [
+    "Three parts that each need their own reading (the second and third are summed into the ring)",
+    "Strictly monochrome pages"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "tile",
+      "gradient",
+      "hairline",
+      "lollipop"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 570
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "patchbay"
+}

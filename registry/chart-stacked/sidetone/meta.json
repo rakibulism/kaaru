@@ -1,0 +1,33 @@
+{
+  "title": "Sidetone",
+  "description": "Rounded stacked bars on a charcoal card, acid lime at the base and charcoal grays on top, dashed hairline grid and a hover readout.",
+  "useWhen": [
+    "Inbound against outbound, or good against poor, by hour or day on a dark dashboard",
+    "When the first series is the one that matters"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "More than three parts per bar"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "lime",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 402
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "sidetone"
+}

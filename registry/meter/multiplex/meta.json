@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "A thin rounded ink bar on a warm gray track; thresholds cut through it as white notches.",
+  "useWhen": [
+    "Usage against a limit inside white cards",
+    "Quiet meters that should not compete with figures"
+  ],
+  "avoidWhen": [
+    "Dark surfaces",
+    "Meters that need a loud warning state"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 64
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

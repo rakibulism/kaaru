@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Near-black bar in a light geometric sans: a glass search capsule centered, thin outline icon circles with pink badges, and a charcoal account pill with photo and chevron.",
+  "useWhen": ["Dark consumer or self-serve dashboards", "Products without a sidebar, where the top bar carries the account"],
+  "avoidWhen": ["Light interfaces", "Admin consoles that need many actions in the bar"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "pill", "glass", "soft"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 90 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

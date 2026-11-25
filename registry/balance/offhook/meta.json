@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "The one dark card of a warm page: a big light amount, the runway in words, the cap as a row of pill dashes, a hairline fact strip and a full-width red action.",
+  "useWhen": [
+    "Prepaid balances that must stand out on a light dashboard",
+    "When the top-up rule should be visible at a glance"
+  ],
+  "avoidWhen": [
+    "Dark pages, where it loses its contrast",
+    "Postpaid billing with no runway"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "thin-type",
+      "dashes"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 520
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

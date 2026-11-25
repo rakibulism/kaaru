@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "Top strip on the cool canvas: lime-and-ink logo disc with the workspace, a white search pill, round white action buttons and a round photo.",
+  "useWhen": [
+    "Light dashboards paired with an icon rail",
+    "When search should sit at the top"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Bars that must carry tabs or many links"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "round",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 76
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

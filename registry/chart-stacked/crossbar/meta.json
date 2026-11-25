@@ -1,0 +1,33 @@
+{
+  "title": "Crossbar",
+  "description": "Slim capsule bars stacked orange under gray on a white 32px-round panel, dashed hairline grid, and a gray readout tile that fills with the hovered day's values.",
+  "useWhen": [
+    "Two-part volume over days or hours",
+    "Pages where orange is reserved for data"
+  ],
+  "avoidWhen": [
+    "More than three parts per bar",
+    "All-dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "rounded",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 483
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "crossbar"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Airtime",
+  "description": "A charcoal band with a small notch on its top edge holding a quiet table: light-weight type, hairline rows, gray column heads and small colored status dots.",
+  "useWhen": [
+    "Dark dashboards with a recent-activity table at the foot of the page",
+    "Tables that should feel calm rather than dense"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Tables that need sorting or row selection"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "notch",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 442
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "airtime"
+}

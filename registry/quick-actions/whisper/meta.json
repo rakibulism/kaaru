@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "Soft gray 22px-rounded tiles on a white card: the icon in a white circle, label and detail, and a midnight arrow circle that slides and turns sky blue on hover.",
+  "useWhen": ["A full-width row of three or four shortcuts on a light dashboard", "Shortcuts that each need a one-line description"],
+  "avoidWhen": ["Dark interfaces", "More than six actions, where a menu is clearer"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "rounded", "pill", "cool"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 190 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

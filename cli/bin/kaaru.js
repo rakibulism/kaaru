@@ -69,7 +69,7 @@ async function info(id) {
 }
 
 async function add(ids) {
-  if (!ids.length) throw new Error("Name at least one variant, e.g. npx kaaru add sidebar/paper")
+  if (!ids.length) throw new Error("Name at least one variant, e.g. npx kaaru add sidebar/hookflash")
   const deps = new Set()
   for (const id of ids) {
     if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(id)) throw new Error(`"${id}" should look like category/variant`)

@@ -1,0 +1,11 @@
+{
+  "title": "Patchbay",
+  "description": "Clear phone header: round photo on a lemon disc, hairline capsule action, and a 44px thin large title under its date line.",
+  "useWhen": ["Light phone screens on a soft tinted canvas", "Apps whose desktop uses huge thin titles"],
+  "avoidWhen": ["Dark apps", "Screens that need a back button or search in the header"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["pill", "thin-type", "ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 160 },
+  "fonts": ["Urbanist"],
+  "source": "patchbay"
+}

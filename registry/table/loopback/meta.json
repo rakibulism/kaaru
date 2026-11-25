@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "Light figures in a hairline table with muted headers; status cells are gray pills with a mint, lime or red dot, the critical one inverted to ink.",
+  "useWhen": [
+    "Short operational tables of five to ten rows",
+    "Light, number-heavy dashboards"
+  ],
+  "avoidWhen": [
+    "Wide tables with many text columns",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 420
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

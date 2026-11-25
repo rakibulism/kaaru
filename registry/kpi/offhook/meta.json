@@ -1,0 +1,33 @@
+{
+  "title": "Offhook",
+  "description": "A white tile with a big light figure and two bars on one scale, now over the comparison period; the now bar turns red only when the change is worse.",
+  "useWhen": [
+    "A strip of three or four headline numbers on a warm, light page",
+    "When the size of the change should be seen, not read"
+  ],
+  "avoidWhen": [
+    "Metrics where the shape over time matters more than the change",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "thin-type",
+      "bars"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 231
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

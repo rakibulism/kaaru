@@ -1,0 +1,34 @@
+{
+  "title": "Wallboard",
+  "description": "Near-black chart card: a white line with orange peaks above its average, and the second series drawn as a teal-to-indigo barcode band underneath.",
+  "useWhen": [
+    "A primary series plus one supporting series on a light page that needs one dark block",
+    "Volume over time where peaks matter more than exact values"
+  ],
+  "avoidWhen": [
+    "Three series that need equal weight",
+    "Precise comparisons between two lines"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "hairline",
+      "orange-accent",
+      "barcode",
+      "interactive"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 454
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

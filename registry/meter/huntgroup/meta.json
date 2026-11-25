@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Plan-usage tile drawn as a line-art ring instead of a bar: concentric hairlines, the used arc in ink (coral past 80%), a lime knob and the percent in the center.",
+  "useWhen": ["A row of three or four allowances side by side, like minutes, credits and seats", "Light dashboards that already use the Huntgroup gauge"],
+  "avoidWhen": ["Tight horizontal slots, where a bar meter fits better", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "ring", "lime-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 240, "height": 290 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

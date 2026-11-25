@@ -1,0 +1,34 @@
+{
+  "title": "Keepalive changes",
+  "description": "A timeline on a white card: a gray rail with one node per item, filled lime, yellow or coral by tone, the value set right in small bold type.",
+  "useWhen": [
+    "Activity and audit feeds on a light dashboard",
+    "Items that read in time order"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Lists where each item needs an action"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "timeline",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 398
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "keepalive"
+}

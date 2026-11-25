@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "Square hairline bars: the first part hatched with an ink outline, the next a solid ink cap; the picked bar (latest by default) fills acid yellow and the readout stays after tap.",
+  "useWhen": [
+    "Daily volume split into delivered and failed",
+    "Touch-first dashboards, since the pick sticks"
+  ],
+  "avoidWhen": [
+    "More than three parts",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 484
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

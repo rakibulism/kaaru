@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "White alert tiles in a soft tray with round icon wells (red-orange when urgent, lime when done), a black count pill and Show more.",
+  "useWhen": [
+    "Needs-attention feeds of three to eight items",
+    "Light dashboards"
+  ],
+  "avoidWhen": [
+    "Long scrolling feeds",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "tiles",
+      "round",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 440
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

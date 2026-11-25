@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Oversized light-weight title on near-black with the subtitle as a softer second line at the same size, outline pills and a light primary pill.",
+  "useWhen": ["Dark consumer dashboards that open with a greeting or a status sentence", "Pages with one clear primary action"],
+  "avoidWhen": ["Light interfaces", "Pages that need a breadcrumb or search in the header"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "pill", "two-tone", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1200, "height": 140 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

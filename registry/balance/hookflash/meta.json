@@ -1,0 +1,37 @@
+{
+  "title": "Hookflash",
+  "description": "Frosted glass credit card with a heavy uppercase title, the balance big and thin inside a dotted 240\u00b0 dial with a flame knob, a flame auto top-up switch and a burnt-black add-credit pill.",
+  "useWhen": [
+    "Prepaid balance as a hero card on a warm, gradient-backed dashboard",
+    "When spend against a cap matters as much as the balance"
+  ],
+  "avoidWhen": [
+    "Dark or plain white pages",
+    "Tight sidebars, where the dial needs about 300px"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "glass",
+      "thin-type",
+      "playful"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 507
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist",
+    "Doto"
+  ]
+}

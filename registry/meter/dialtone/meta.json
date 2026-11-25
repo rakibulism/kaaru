@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Spend-limit style meter: name and reading on one line, a thin rounded ink track that turns coral past 80%, and a light plain-words note.",
+  "useWhen": ["Daily caps, included minutes or seats against a limit", "Light dashboards that explain the limit in a sentence"],
+  "avoidWhen": ["Values with no natural maximum", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "borderless", "monochrome"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 380, "height": 120 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

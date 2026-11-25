@@ -1,0 +1,33 @@
+{
+  "title": "Wallboard",
+  "description": "Gray capsule rows on a white card with shape-coded state capsules; the top critical item becomes a dark green-into-orange row.",
+  "useWhen": [
+    "Alerts and threshold breaches on a light supervisor dashboard",
+    "Short lists where the most urgent item must stand out"
+  ],
+  "avoidWhen": [
+    "Long feeds of ten or more items",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "capsule",
+      "gradient",
+      "status-shapes"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 543
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

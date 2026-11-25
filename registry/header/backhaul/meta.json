@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "A light 44px title over a slash breadcrumb; the primary action is an ink pill ending in a white round arrow, with a search field and a green status line below.",
+  "useWhen": [
+    "Admin home pages with one clear primary action",
+    "Light, cool dashboards"
+  ],
+  "avoidWhen": [
+    "Pages with several equal actions",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 170
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

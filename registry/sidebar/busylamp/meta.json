@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "Cool gray rail with tall pill rows in a round geometric sans; the active row is a solid ink pill with a lime lamp dot.",
+  "useWhen": ["Light admin dashboards with a soft gray canvas and white cards", "Products that want bold, friendly navigation with few sections"],
+  "avoidWhen": ["Dark interfaces", "Dense consoles with fifteen or more nav items"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "lime-accent", "geometric"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 248, "height": 640 },
+  "fonts": ["Urbanist"],
+  "source": "busylamp"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Multiplex",
+  "description": "Field tiles with round white icons, the first one ink; on phones they turn into a wallet-style row of round buttons with labels.",
+  "useWhen": [
+    "Four to six shortcuts that should work on phone and desktop",
+    "Warm, light dashboards"
+  ],
+  "avoidWhen": [
+    "Shortcuts that need long descriptions on phones",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 258
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

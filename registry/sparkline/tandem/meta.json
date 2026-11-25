@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Muted label over a thin 26px figure, with a small ink trace ending in a lime dot (yellow when the trend is going the wrong way).",
+  "useWhen": ["Light stat rows and summaries under a chart", "Inline trends next to a single number"],
+  "avoidWhen": ["Dark interfaces", "Trends where the axis values matter"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "ink", "lime", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 260, "height": 64 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

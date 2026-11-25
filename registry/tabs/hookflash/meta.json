@@ -1,0 +1,11 @@
+{
+  "title": "Hookflash",
+  "description": "Separate tinted coral chips with gaps between them; the chosen one turns white and semibold, with counts in a lighter weight.",
+  "useWhen": ["Date ranges or view switches on a warm, gradient-backed page", "Up to six options that should read as friendly chips"],
+  "avoidWhen": ["Inside white cards, where the white chosen chip loses its edge", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "warm", "pill", "chips"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 560, "height": 72 },
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
+}

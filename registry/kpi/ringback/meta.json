@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "White 20px-radius tile: muted label, 34px light figure, arrowed change in green or red-brown and a small ink sparkline.",
+  "useWhen": [
+    "Rows of three to six headline numbers on a light canvas",
+    "When the change matters as much as the value"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Single hero metrics that need more room"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "thin-type",
+      "sparkline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 150
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

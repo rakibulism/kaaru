@@ -1,0 +1,11 @@
+{
+  "title": "Wallboard",
+  "description": "Borderless white card with 22px corners and a small orange square before a light-weight title, made for a soft gray page.",
+  "useWhen": ["Light supervisor or wallboard dashboards on a gray frame", "Grids that mix big thin figures with lists"],
+  "avoidWhen": ["White pages, where a borderless white card disappears", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "borderless", "orange-accent", "capsule"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 230 },
+  "source": "wallboard",
+  "fonts": ["Inter Tight"]
+}

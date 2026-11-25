@@ -1,0 +1,34 @@
+{
+  "title": "Airtime",
+  "description": "A lime-to-butter gradient card that stays light on a dark page: the balance in big dot-matrix type, frosted white cells for the cap (a row of dots) and auto top-up, ink and glass pills.",
+  "useWhen": [
+    "Dark consumer dashboards where credit or rewards should be the warm spot on the page",
+    "Prepaid balances with a simple cap and auto top-up"
+  ],
+  "avoidWhen": [
+    "Serious finance tools where a bright gradient reads as playful",
+    "Pages that already have several gradient cards"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "gradient",
+      "dot-matrix",
+      "pastel",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 392
+  },
+  "fonts": [
+    "Outfit",
+    "Doto"
+  ],
+  "source": "airtime"
+}

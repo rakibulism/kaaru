@@ -1,0 +1,11 @@
+{
+  "title": "Ratedeck",
+  "description": "Near-white side sheet with 24px rounded inner corners, a light 22px title, hairline fact rows with shaped status dots, and a teal pill primary button.",
+  "useWhen": ["Light dashboards that open the record behind a row", "Short sets of facts with one action to take"],
+  "avoidWhen": ["Dark interfaces", "Long forms or many sections of content"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "hairline", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 440, "height": 460 },
+  "source": "ratedeck",
+  "fonts": ["Urbanist"]
+}

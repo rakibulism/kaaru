@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Charcoal squircle card on near-black with 28px corners; the title and its subtitle stack at the same light size in white and gray, with an outline pill in the corner.",
+  "useWhen": ["Dark consumer dashboards with soft, rounded cards", "Pages that pair calm charcoal cards with a few pastel gradient ones"],
+  "avoidWhen": ["Light interfaces", "Dense admin grids where 28px corners waste space"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "squircle", "two-tone", "soft"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 230 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

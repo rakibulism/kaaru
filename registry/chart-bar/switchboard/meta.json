@@ -1,0 +1,32 @@
+{
+  "title": "Switchboard",
+  "description": "Dark LED-meter bars of small lit cells; the bar the story is about lights green with its value on top, the rest stay slate.",
+  "useWhen": [
+    "Dark consoles comparing five to twelve categories",
+    "Calling out one bar, such as the busiest day"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Values that need exact reading, since cells round them"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "led",
+      "console",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 374
+  },
+  "fonts": [
+    "Lexend"
+  ],
+  "source": "switchboard"
+}

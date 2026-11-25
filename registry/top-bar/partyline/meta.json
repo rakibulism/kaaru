@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "Near-black strip with the workspace on a small white logo tile, frosted 14px-round search and action buttons, green count badges, and a photo with name and role.",
+  "useWhen": ["Dark, quiet dashboards with soft rounded-square controls", "Pages with a big hero title below the bar"],
+  "avoidWhen": ["Light interfaces", "Bars that need many text nav items"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "frosted", "rounded", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 92 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

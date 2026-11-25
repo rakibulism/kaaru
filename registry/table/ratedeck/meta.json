@@ -1,0 +1,33 @@
+{
+  "title": "Ratedeck",
+  "description": "Airy table on a paper card with hairline rows, right-aligned tabular numbers, and status pills whose round, diamond or square dot carries the tone.",
+  "useWhen": [
+    "Vendor, route or destination tables on a light dashboard",
+    "Status that must read without relying on color"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very dense tables of fifty rows or more"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "pill",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 438
+  },
+  "source": "ratedeck",
+  "fonts": [
+    "Urbanist"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Keepalive",
+  "description": "White pill tray with a solid black active pill; counts sit in small pills that turn lime on the active tab.",
+  "useWhen": [
+    "Light dashboards that switch a range or a status view",
+    "Toolbars that sit on a soft gray canvas"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than six tabs, where the tray starts to scroll"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 566,
+    "height": 64
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "keepalive"
+}

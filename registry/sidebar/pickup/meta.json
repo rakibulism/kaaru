@@ -1,0 +1,34 @@
+{
+  "title": "Pickup",
+  "description": "A 100px rail with no panel on a warm cream canvas: round-square icon tiles over 11px labels, the current one a solid off-white tile with a deep orange icon, and an orange logo tile on top.",
+  "useWhen": [
+    "Warm, light agent or user apps with five to seven sections",
+    "Layouts where glass cards carry the color"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Section names longer than one short word"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rail",
+      "warm",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 100,
+    "height": 802
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "pickup"
+}

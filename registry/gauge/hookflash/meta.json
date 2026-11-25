@@ -1,0 +1,35 @@
+{
+  "title": "Hookflash",
+  "description": "Frosted glass score card: a 240\u00b0 hairline dial inside a dotted ring, a solid ink arc ending in a flame knob with two dot eyes, a big thin number in the middle and the good line ticked.",
+  "useWhen": [
+    "One headline score that should feel friendly and bold",
+    "Warm, gradient-backed dashboards"
+  ],
+  "avoidWhen": [
+    "Rows of many small gauges",
+    "Dark or plain white pages, where the glass has nothing to frost",
+    "Serious, sober products"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "glass",
+      "thin-type",
+      "playful"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 340,
+    "height": 389
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist"
+  ]
+}

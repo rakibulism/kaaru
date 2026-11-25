@@ -1,0 +1,11 @@
+{
+  "title": "Pickup",
+  "description": "Frosted cream glass card of 12px-round tinted rows with hairline edges: a round tone icon (orange for trouble, navy for done), the item and a gray meta line, and the value at the right.",
+  "useWhen": ["Personal to-do lists such as calls to return", "Warm, light dashboards"],
+  "avoidWhen": ["Dark interfaces", "Items that need two lines of description"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "warm", "hairline", "orange-accent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 460, "height": 460 },
+  "fonts": ["Outfit"],
+  "source": "pickup"
+}

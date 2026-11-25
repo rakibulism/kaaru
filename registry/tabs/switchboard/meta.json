@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Dark pill segmented control: a gray track with a pressed moss-gray capsule for the current tab and a green count beside its label.",
+  "useWhen": ["Dark consoles switching between three to six views", "Status filters with counts"],
+  "avoidWhen": ["Light interfaces", "Many tabs, where the pill scrolls"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["pill", "segmented", "console"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 560, "height": 48 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

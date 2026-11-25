@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "A thick half gauge split into round-capped bands with gaps, gray then green above the target, an ink marker ringed in white at the value.",
+  "useWhen": [
+    "A quality score with a clear good range",
+    "Light, cool admin cards"
+  ],
+  "avoidWhen": [
+    "Scores without a target",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 320
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Offhook",
+  "description": "A white pill track with the chosen item as an ink pill and counts in quiet gray; scrolls sideways when it runs out of room.",
+  "useWhen": [
+    "Switching views or ranges on a light, warm page",
+    "Two to six short options"
+  ],
+  "avoidWhen": [
+    "Long labels",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "warm",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 92
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

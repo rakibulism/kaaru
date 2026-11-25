@@ -1,0 +1,34 @@
+{
+  "title": "Dialtone",
+  "description": "A wrapping row of soft gray pill buttons, each led by a small icon, inside a borderless off-white card.",
+  "useWhen": [
+    "Four to six one-tap shortcuts on a light dashboard",
+    "Headers or hero areas that want actions as pills, not tiles"
+  ],
+  "avoidWhen": [
+    "Shortcuts that need a description visible",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "borderless",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 193
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "dialtone"
+}

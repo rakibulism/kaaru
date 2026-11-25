@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "Black pill bars on a white card with the story's bar in coral, a dotted average line and a black value chip that follows the pointer.",
+  "useWhen": ["Light dashboards comparing a handful of days or categories", "When one bar carries the story"],
+  "avoidWhen": ["Dark interfaces", "Long category names, which the axis can't fit"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "monochrome", "coral"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 640, "height": 400 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

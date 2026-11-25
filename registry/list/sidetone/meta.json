@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Stack of charcoal mini cards inside a charcoal card, each with a round coral, amber or lime icon, a title, gray context and a bold value.",
+  "useWhen": ["A needs-attention feed on a dark dashboard", "Three to six items, most urgent first"],
+  "avoidWhen": ["Light interfaces", "Long feeds where the mini cards take too much room"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "tiles", "rounded"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 420, "height": 520 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Charcoal rounded side panel (a bottom sheet with a grabber on phones): a two-tone title, a grouped receipt of label and value lines with status dots, and light and outline pills.",
+  "useWhen": ["Dark dashboards where a row or number opens its receipt-style details", "Detail panels that read like a list of facts"],
+  "avoidWhen": ["Light interfaces", "Long forms, which need a full page"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "pill", "grouped-list", "soft"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 440, "height": 480 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Offhook",
+  "description": "White pills straight on a warm canvas: workspace and a wide search on the left, round icon buttons with a red alert lamp and an account pill on the right.",
+  "useWhen": [
+    "Light dashboards paired with an icon rail",
+    "When search should be the widest thing in the strip"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Bars that need tabs or a page title"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 76
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

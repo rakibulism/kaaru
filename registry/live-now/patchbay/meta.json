@@ -1,0 +1,11 @@
+{
+  "title": "Patchbay",
+  "description": "Deep violet tile with a soft orchid corner glow: one giant thin live number, a row of facts with small status dots, and a white hairline trace.",
+  "useWhen": ["The one colored tile on a light, glassy dashboard", "A live headline number with a few supporting counts"],
+  "avoidWhen": ["Pages that already have several colored tiles", "Strictly monochrome products"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["tile", "gradient", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 340 },
+  "fonts": ["Urbanist"],
+  "source": "patchbay"
+}

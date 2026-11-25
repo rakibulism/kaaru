@@ -1,0 +1,33 @@
+{
+  "title": "Partyline",
+  "description": "A quiet heading over an auto-fit grid of near-black 22px-round tiles, each with a round field icon, a medium label and a thin gray detail.",
+  "useWhen": [
+    "Setup shortcuts at the foot of a dark overview",
+    "Two to six actions laid out side by side"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Actions that need a visible call-to-action arrow"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 241
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "partyline"
+}

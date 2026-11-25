@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "Dark glass side sheet that slides in from the right (a bottom sheet with a grabber on phones); each row is a raised tile with a status lamp and a big thin figure.",
+  "useWhen": ["Dark consoles where a number opens its details", "Showing four to eight readings with their status"],
+  "avoidWhen": ["Light interfaces", "Long forms, which need a full page"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["glass", "sheet", "console"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 440, "height": 560 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

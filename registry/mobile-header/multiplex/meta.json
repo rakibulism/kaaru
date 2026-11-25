@@ -1,0 +1,35 @@
+{
+  "title": "Multiplex",
+  "description": "iOS large-title header on a warm canvas: a black pill action and a square-cornered photo up top, then a bold 34px title and muted date.",
+  "useWhen": [
+    "Phone views of light dashboards",
+    "Apps with one primary action per screen"
+  ],
+  "avoidWhen": [
+    "Dark phone apps",
+    "Screens that need a back button"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 150
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

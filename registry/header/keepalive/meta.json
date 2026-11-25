@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "A light 40px title with a muted subline on the soft gray canvas; white pills for search and actions, and a black primary pill ending in a round white arrow.",
+  "useWhen": ["Light overview pages that open with a greeting-style title", "Pages with one clear primary action"],
+  "avoidWhen": ["Dark interfaces", "Dense tool screens where a 40px title takes too much room"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 140 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

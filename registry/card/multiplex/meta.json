@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "A round 22px white card on a warm canvas with no border or shadow; 18px title, muted subtitle, a field pill for the action.",
+  "useWhen": [
+    "Light dashboards on a warm off-white canvas",
+    "Grids with generous gutters"
+  ],
+  "avoidWhen": [
+    "Pure white pages, where a borderless card disappears",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 200
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

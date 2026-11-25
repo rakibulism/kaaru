@@ -99,6 +99,12 @@ export default async function VariantPage({ params }: Params) {
               <dd {...stylex.props(styles.dd)}>{variant.tags.density}</dd>
               <dt {...stylex.props(styles.dt)}>Style</dt>
               <dd {...stylex.props(styles.dd)}>{variant.tags.style?.join(", ") || "—"}</dd>
+              {variant.fonts?.length ? (
+                <>
+                  <dt {...stylex.props(styles.dt)}>Typeface</dt>
+                  <dd {...stylex.props(styles.dd)}>{variant.fonts.join(", ")}</dd>
+                </>
+              ) : null}
               <dt {...stylex.props(styles.dt)}>Needs</dt>
               <dd {...stylex.props(styles.dd, styles.mono)}>{variant.dependencies.join(" ")}</dd>
             </dl>

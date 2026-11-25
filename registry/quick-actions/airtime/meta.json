@@ -1,0 +1,35 @@
+{
+  "title": "Airtime",
+  "description": "Charcoal band card with a row of round hairline icon wells and small, light labels centered underneath.",
+  "useWhen": [
+    "Dark dashboards with four to six secondary shortcuts",
+    "A side column under offers or activity"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "The page's main call to action, which needs more weight"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "round",
+      "hairline",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 248
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "airtime"
+}

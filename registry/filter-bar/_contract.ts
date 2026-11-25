@@ -13,25 +13,25 @@ export type FilterBarProps = {
 }
 
 export const sample = {
-  searchPlaceholder: "Search orders",
+  searchPlaceholder: "Search calls",
   filters: [
     {
       id: "status",
       label: "Status",
       options: [
         { value: "any", label: "Any status" },
-        { value: "paid", label: "Paid" },
-        { value: "packing", label: "Packing" },
-        { value: "refunded", label: "Refunded" },
+        { value: "answered", label: "Answered" },
+        { value: "missed", label: "Missed" },
+        { value: "voicemail", label: "Voicemail" },
       ],
     },
     {
-      id: "channel",
-      label: "Channel",
+      id: "line",
+      label: "Line",
       options: [
-        { value: "any", label: "All channels" },
-        { value: "web", label: "Web store" },
-        { value: "wholesale", label: "Wholesale" },
+        { value: "any", label: "All lines" },
+        { value: "sales", label: "Sales" },
+        { value: "support", label: "Support" },
       ],
     },
     {
@@ -44,6 +44,6 @@ export const sample = {
       ],
     },
   ] satisfies Filter[],
-  values: { query: "", status: "any", channel: "any", range: "7d" } as FilterValues,
-  resultCount: 1284,
+  values: { query: "", status: "any", line: "any", range: "7d" } as FilterValues,
+  resultCount: 12840,
 }

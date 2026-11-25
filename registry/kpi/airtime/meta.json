@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Charcoal squircle tile with a hairline icon well, a big figure whose currency and decimals go quiet, a soft green or coral delta badge and a tiny bar glyph of the trend.",
+  "useWhen": ["Dark consumer dashboards with four headline numbers", "Money figures where the decimals should step back"],
+  "avoidWhen": ["Light interfaces", "Rows of six or more tiles"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "squircle", "soft", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 300, "height": 210 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

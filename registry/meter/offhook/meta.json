@@ -1,0 +1,32 @@
+{
+  "title": "Offhook",
+  "description": "A row of 24 pill dashes on a white tile, ink filling up and turning red once it passes the first mark, with ink notches for the marks.",
+  "useWhen": [
+    "Plan limits and caps on a warm, light page",
+    "When the count of steps reads better than a smooth bar"
+  ],
+  "avoidWhen": [
+    "Values that need a precise readout of fractions",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "warm",
+      "dashes"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 168
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

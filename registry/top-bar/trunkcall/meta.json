@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Two floating sage pills: the workspace on the left, a rounded search field, round icon buttons and a photo on the right.",
+  "useWhen": ["Light consumer or self-serve apps with no sidebar, where chrome floats over the page", "Pages with a photo or illustrated backdrop"],
+  "avoidWhen": ["Dark interfaces", "Admin consoles that need a full-width hairline strip"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "rounded", "warm", "sage"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 72 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "White side sheet with a hairline and 22px corners (a grabber bottom sheet on phones); facts on soft hairlines with tinted state pills and an ink arrow pill for the primary action.",
+  "useWhen": [
+    "Details and next steps behind an alert or row",
+    "Light admin apps used on phones too"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long multi-section forms"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 520
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

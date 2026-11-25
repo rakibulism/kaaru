@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Rounded sage slab with icon-over-label tabs; the current tab is bold ink, the rest muted olive, no pill.",
+  "useWhen": ["Light consumer phone apps with four or five sections", "Screens with a soft photo or map backdrop"],
+  "avoidWhen": ["Dark interfaces", "Apps that need a strong colored active state"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "warm", "sage"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 62 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

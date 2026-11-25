@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "Each item its own white tile in a warm tray: a round icon that turns solid red when critical, a bold title, the detail line and the figure on the right.",
+  "useWhen": [
+    "Short needs-attention feeds on a light, warm page",
+    "When each item deserves its own card"
+  ],
+  "avoidWhen": [
+    "Long feeds where tiles waste room",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "tray",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 560
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

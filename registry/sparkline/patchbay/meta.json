@@ -1,0 +1,11 @@
+{
+  "title": "Patchbay",
+  "description": "Black 1.5px hairline trend beside a gray label and a thin number; the end dot turns red when the trend goes the wrong way.",
+  "useWhen": ["Inline trends next to headline numbers", "Light, monochrome dashboards"],
+  "avoidWhen": ["Dark interfaces", "When exact values per point matter"],
+  "tags": { "theme": "light", "density": "compact", "style": ["hairline", "monochrome", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 260, "height": 60 },
+  "fonts": ["Urbanist"],
+  "source": "patchbay"
+}

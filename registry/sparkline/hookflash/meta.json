@@ -1,0 +1,32 @@
+{
+  "title": "Hookflash",
+  "description": "A plain burnt-ink trend line with round joins, a thin figure beside it and a flame knob with an ink ring on the latest point.",
+  "useWhen": [
+    "Inside warm light tiles and cards",
+    "Next to a number where only the direction matters"
+  ],
+  "avoidWhen": [
+    "Dark surfaces, where the ink line disappears",
+    "When you need axes or values on hover"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "warm",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 285,
+    "height": 56
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist"
+  ]
+}

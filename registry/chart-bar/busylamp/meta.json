@@ -1,0 +1,33 @@
+{
+  "title": "Busylamp",
+  "description": "Bar list of soft gray rounded tiles, each with a bold name, its value, a thin blue capsule and the share; the called-out row gets an ink outline and an ink bar.",
+  "useWhen": [
+    "Light dashboards comparing three to eight categories with long labels",
+    "Side columns where a vertical bar chart would be too short"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Time series, where order along an axis matters"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "capsule",
+      "bar-list",
+      "geometric"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 748
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "busylamp"
+}

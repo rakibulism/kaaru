@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "Frosted rounded tray of 44px round icon wells with small labels; the current tab is the brand-lime well.",
+  "useWhen": [
+    "Phone apps with four or five sections",
+    "Light phone screens"
+  ],
+  "avoidWhen": [
+    "Dark phone screens",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "round",
+      "frosted",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 84
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

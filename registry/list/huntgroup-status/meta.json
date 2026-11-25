@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup status",
+  "description": "System-health style list in a white tile: rounded light-gray pill rows with a semibold label over a muted value, a tinted dot-and-word state badge and a chevron.",
+  "useWhen": ["Status of a handful of systems, lines or devices", "Light dashboards where each row opens a detail"],
+  "avoidWhen": ["Long feeds", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "pill", "two-tone"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 420, "height": 470 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Wallboard",
+  "description": "White card of hairline rows, each category a row of ten violet dots; the highlighted one fills in orange.",
+  "useWhen": ["Ranked categories such as intents, reasons or weekdays on a light page", "When a rough share reads better than an axis"],
+  "avoidWhen": ["Precise values that need an axis", "More than ten categories"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "dot-matrix", "orange-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 400, "height": 360 },
+  "source": "wallboard",
+  "fonts": ["Inter Tight"]
+}

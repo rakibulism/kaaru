@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "Stems instead of stacks: a thin ink stem per period for the first series, topped by a sky-blue dot sized by the second, over a faint comb, with a frosted card that names the busiest period and follows the pointer.",
+  "useWhen": ["Two series where the second is a small part of the first, like answered and abandoned", "Light dashboards that want a hairline, airy chart"],
+  "avoidWhen": ["Three-part splits, since only the first two series are drawn", "Readers who need to compare part sizes exactly"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "hairline", "thin-type", "cool"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 760, "height": 460 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

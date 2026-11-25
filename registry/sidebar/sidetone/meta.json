@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Narrow black icon rail of round charcoal knobs; the active one turns white and labels pop out as white pills on hover.",
+  "useWhen": ["Dark dashboards that want maximum room for content", "Apps with up to about ten sections people learn by icon"],
+  "avoidWhen": ["Light interfaces", "First-time users who need text labels always visible"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "rail", "round", "lime"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 88, "height": 640 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

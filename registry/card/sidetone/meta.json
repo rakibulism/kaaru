@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Solid charcoal card on near-black, 28px radius, bold title and a faint lime glow rising from the bottom-left corner.",
+  "useWhen": ["Dark admin dashboards with an acid-lime accent", "Grids of roomy, rounded widgets"],
+  "avoidWhen": ["Light interfaces", "Dense layouts where 24px padding is too much"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "rounded", "lime"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 400, "height": 220 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "The barcode chart: one rounded line per bucket in ink with a pink cap on top; picking a bucket thickens it inside a soft halo with a dark tooltip.",
+  "useWhen": [
+    "Usage with failures riding on top",
+    "Many buckets, like 24 hours or 30 days"
+  ],
+  "avoidWhen": [
+    "Three parts of similar size",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 445
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

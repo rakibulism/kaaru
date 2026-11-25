@@ -1,0 +1,11 @@
+{
+  "title": "Patchbay",
+  "description": "Huge, thin, tightly tracked page title under a white pill chip with a pulsing pink dot; one black pill action beside hairline capsules.",
+  "useWhen": ["Overview pages that open with one confident title", "Light, editorial dashboards on a tinted canvas"],
+  "avoidWhen": ["Dense admin screens where vertical space is tight", "Dark interfaces"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["pill", "thin-type", "editorial"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1100, "height": 140 },
+  "fonts": ["Urbanist"],
+  "source": "patchbay"
+}

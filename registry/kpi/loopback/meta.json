@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "Frosted gray KPI tile: label and change on top, a big light centered figure with a raised unit, then a hairline barcode trend whose latest bar is mint.",
+  "useWhen": [
+    "Light dashboards over a soft photo or tinted backdrop",
+    "Rows of three to six KPIs where the trend shape matters"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Tiles without a trend, which leave a lot of empty frost"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 250
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

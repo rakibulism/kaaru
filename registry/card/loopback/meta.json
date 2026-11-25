@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "A borderless white card with near-square 4px corners on a pale canvas; light 15px title, muted subtitle, a gray pill for the action.",
+  "useWhen": [
+    "Light monochrome dashboards with a gray canvas",
+    "Grids of many small cards"
+  ],
+  "avoidWhen": [
+    "White pages, where a borderless white card disappears",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 190
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

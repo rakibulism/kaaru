@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Sage glass tile with a big thin 34px figure, a small teal trace beside it, and an arrowed olive or rust change.",
+  "useWhen": ["Light consumer dashboards with a stacked rail or row of four numbers", "Warm, soft layouts with large radii"],
+  "avoidWhen": ["Dark interfaces", "Dense admin rows of six or more KPIs"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "thin-type", "sage"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 320, "height": 130 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

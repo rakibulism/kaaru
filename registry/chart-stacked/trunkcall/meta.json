@@ -1,0 +1,33 @@
+{
+  "title": "Trunkcall",
+  "description": "Thin rounded pill bars in teal and burnt orange stacked on sage glass, dashed gridlines, and an olive readout tile that fills on hover.",
+  "useWhen": [
+    "Light, warm dashboards splitting volume into two or three parts",
+    "Daily or hourly series with up to about 30 buckets"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Comparisons where exact segment sizes matter more than the overall shape"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "pill-bars",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 467
+  },
+  "source": "trunkcall",
+  "fonts": [
+    "Manrope"
+  ]
+}

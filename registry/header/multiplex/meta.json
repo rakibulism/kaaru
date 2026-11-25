@@ -1,0 +1,35 @@
+{
+  "title": "Multiplex",
+  "description": "A huge light 64px title over a dot-separated meta line; white pill actions with one black primary.",
+  "useWhen": [
+    "Home and overview pages on a warm canvas",
+    "Pages where the title should feel editorial"
+  ],
+  "avoidWhen": [
+    "Dense tool pages",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 150
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

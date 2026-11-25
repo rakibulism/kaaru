@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "A tall blue-violet hero card with a 48px bold title, a short greeting line and white pill buttons, one solid and one outlined.",
+  "useWhen": ["The top of a dark overview page that should feel welcoming", "Pages with one or two main actions"],
+  "avoidWhen": ["Dense tool pages where the header must stay short", "Light interfaces"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "hero", "gradient", "rounded"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1100, "height": 220 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

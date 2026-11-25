@@ -1,0 +1,33 @@
+{
+  "title": "Ringback",
+  "description": "Big 48px light title with a muted context line; quiet actions sit in one white pill bar and the primary is a lime pill.",
+  "useWhen": [
+    "Overview pages that open with a greeting-size title",
+    "Light dashboards with one main action"
+  ],
+  "avoidWhen": [
+    "Dense tool pages",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "pill",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 120
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

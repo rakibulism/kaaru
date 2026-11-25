@@ -1,13 +1,13 @@
 import type { IconSvgElement } from "@hugeicons/react"
 import {
   Analytics01Icon,
+  CallIcon,
   DashboardSquare01Icon,
-  DeliveryTruck01Icon,
+  HelpCircleIcon,
   Invoice01Icon,
   Settings01Icon,
-  ShoppingBag01Icon,
+  SmartPhone01Icon,
   UserGroupIcon,
-  HelpCircleIcon,
 } from "@hugeicons/core-free-icons"
 
 /** Every sidebar variant takes these props, so variants swap freely. */
@@ -24,13 +24,13 @@ export type SidebarProps = {
 }
 
 export const sample: SidebarProps = {
-  brand: { name: "Halden" },
+  brand: { name: "Halden Voice" },
   items: [
     { id: "overview", label: "Overview", icon: DashboardSquare01Icon },
-    { id: "orders", label: "Orders", icon: ShoppingBag01Icon, badge: 12 },
-    { id: "shipments", label: "Shipments", icon: DeliveryTruck01Icon },
-    { id: "customers", label: "Customers", icon: UserGroupIcon },
-    { id: "invoices", label: "Invoices", icon: Invoice01Icon, badge: 3 },
+    { id: "calls", label: "Calls", icon: CallIcon, badge: 12 },
+    { id: "numbers", label: "Numbers", icon: SmartPhone01Icon },
+    { id: "users", label: "Users", icon: UserGroupIcon },
+    { id: "billing", label: "Billing", icon: Invoice01Icon, badge: 1 },
     { id: "reports", label: "Reports", icon: Analytics01Icon },
   ],
   secondary: [
@@ -38,5 +38,5 @@ export const sample: SidebarProps = {
     { id: "help", label: "Help", icon: HelpCircleIcon },
   ],
   activeId: "overview",
-  user: { name: "Faisal Rahman", role: "Operations lead", avatar: "/avatars/faisal.svg" },
+  user: { name: "Faisal Rahman", role: "Admin", avatar: "/avatars/faisal.svg" },
 }

@@ -1,0 +1,33 @@
+{
+  "title": "Partyline",
+  "description": "Dark card whose rows are fully rounded field pills under a faint header, with green and yellow status chips; on phones it becomes stacked rows with the key number on the right.",
+  "useWhen": [
+    "Team or call tables in a dark dashboard",
+    "Five to ten rows that should read as separate lines"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Very dense data that needs tight rows"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "rounded",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 480
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "partyline"
+}

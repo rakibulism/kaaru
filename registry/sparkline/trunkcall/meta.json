@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Medium label over a big thin figure in deep olive, with a slim teal trace that turns burnt orange when the trend is bad.",
+  "useWhen": ["Inline trends on light, warm surfaces", "Next to a figure in a KPI rail or tile"],
+  "avoidWhen": ["Dark interfaces", "When the reader needs axes or exact points"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "thin-type", "warm"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 260, "height": 60 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

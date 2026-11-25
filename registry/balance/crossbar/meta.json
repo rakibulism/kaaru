@@ -1,0 +1,11 @@
+{
+  "title": "Crossbar",
+  "description": "The page hero: a tall panel graded from electric blue through cyan to pale yellow, a 64px light amount in white, then frosted white tiles for the top-up rule and the spend meter.",
+  "useWhen": ["One loud hero card on an otherwise quiet dashboard", "Prepaid wallets where runway is the headline"],
+  "avoidWhen": ["Pages that already have a colorful hero", "Muted or monochrome brands"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "gradient", "rounded"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 440 },
+  "fonts": ["Outfit"],
+  "source": "crossbar"
+}

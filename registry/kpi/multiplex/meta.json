@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "Round white KPI tile: muted label with a hairline spark ending on a yellow dot, a big thin figure, and a square tag that is yellow when better and ink when worse.",
+  "useWhen": [
+    "Rows of four or five KPIs on a warm canvas",
+    "Dashboards that read change at a glance"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Metrics where yellow would read as a warning"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 300,
+    "height": 180
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

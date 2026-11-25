@@ -1,0 +1,33 @@
+{
+  "title": "Huntgroup",
+  "description": "A near-black band with 40px corners: sortable column headers, hairline rows, a lime or coral flag dot on each row and tinted status pills.",
+  "useWhen": [
+    "One live table that should anchor a light page as a dark band",
+    "Queues or lines where over-target rows must stand out"
+  ],
+  "avoidWhen": [
+    "Several tables on one page",
+    "Long paginated data grids"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "band",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 480
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "huntgroup"
+}

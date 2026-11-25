@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "White 28px-corner tile with a hairline edge, a two-tone title (first word ink, rest light gray), a muted lede and a solid black round arrow button.",
+  "useWhen": ["Light admin dashboards on a cool gray canvas", "Grids that mix plain white tiles with a few bright accent tiles"],
+  "avoidWhen": ["Dark interfaces", "Titles of one word, where the two-tone effect is lost"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "two-tone", "round"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 400, "height": 230 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

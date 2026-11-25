@@ -16,9 +16,9 @@ export type DialogProps = {
 }
 
 export const sample: Omit<DialogProps, "open" | "onOpenChange"> = {
-  title: "Refund order #10479?",
-  description: "Daniel Okafor gets $22.00 back to the card he paid with. It takes 3 to 5 business days and can't be undone.",
-  confirmLabel: "Refund $22.00",
-  cancelLabel: "Keep order",
+  title: "Release +1 415 555 0142?",
+  description: "Calls to this number stop ringing right away. Numbers you release can be taken by someone else and may not come back.",
+  confirmLabel: "Release number",
+  cancelLabel: "Keep number",
   tone: "critical",
 }

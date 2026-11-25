@@ -1,0 +1,33 @@
+{
+  "title": "Pickup",
+  "description": "Frosted cream glass card with 5px stone-gray capsule bars standing on a fine vertical hairline comb; the called-out bar turns bright orange.",
+  "useWhen": [
+    "Calls or volume by hour or weekday on a warm, light page",
+    "Charts that should feel delicate and instrument-like"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Comparing many categories with long labels"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "warm",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 680,
+    "height": 410
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "pickup"
+}

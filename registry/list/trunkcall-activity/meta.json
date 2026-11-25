@@ -1,0 +1,35 @@
+{
+  "title": "Trunkcall activity",
+  "description": "Ledger-style rows on sage glass: a round cream icon, a title over a muted detail line and a right-aligned amount, tinting on hover.",
+  "useWhen": [
+    "Activity feeds, payments or call history where each row has an amount",
+    "Light, warm consumer dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Alerts that need more weight than a quiet row"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "ledger",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 447
+  },
+  "source": "trunkcall",
+  "fonts": [
+    "Manrope"
+  ]
+}

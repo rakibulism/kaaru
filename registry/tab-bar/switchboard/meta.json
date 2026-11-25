@@ -1,0 +1,11 @@
+{
+  "title": "Switchboard",
+  "description": "A compact frosted dark pill that hugs its tabs; the current tab lights its icon in a small green capsule.",
+  "useWhen": ["Dark phone apps with four or five sections", "Live tools where the bar should float small over content"],
+  "avoidWhen": ["Light interfaces", "More than five tabs"],
+  "tags": { "theme": "dark", "density": "compact", "style": ["pill", "frosted", "console"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 80 },
+  "fonts": ["Lexend"],
+  "source": "switchboard"
+}

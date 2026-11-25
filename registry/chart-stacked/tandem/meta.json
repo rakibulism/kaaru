@@ -1,0 +1,33 @@
+{
+  "title": "Tandem",
+  "description": "Thin ink-and-tint stacked bars on a hairline grid with the axis on the right, a lime dot on the latest bar and a floating card on hover.",
+  "useWhen": [
+    "Light dashboards with many periods (hours, days) of answered against failed",
+    "When the latest bucket matters most"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Three or four wide bars where a thin dense look wastes room"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "ink",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 623
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}

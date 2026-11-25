@@ -1,0 +1,11 @@
+{
+  "title": "Trunkcall",
+  "description": "Cream side sheet that floats 12px in from the edge with a 24px radius, a light 22px title, hairline fact rows and ink and ghost pill buttons.",
+  "useWhen": ["Receipts, contact details or settings behind a row on light, warm dashboards", "Consumer apps that want a soft, rounded sheet"],
+  "avoidWhen": ["Dark interfaces", "Long forms that need the full height edge to edge"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "floating", "warm"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 440, "height": 480 },
+  "source": "trunkcall",
+  "fonts": ["Manrope"]
+}

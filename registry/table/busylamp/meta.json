@@ -1,0 +1,11 @@
+{
+  "title": "Busylamp",
+  "description": "White rounded card table with mono uppercase column heads, a bold first column and pill status tags; critical rows sit on a soft rose wash.",
+  "useWhen": ["Light dashboards with a live queue or call table", "Tables where a few rows in trouble should stand out"],
+  "avoidWhen": ["Dark interfaces", "Very wide tables with ten or more columns"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "mono-labels", "geometric"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 720, "height": 420 },
+  "fonts": ["Urbanist", "Geist Mono"],
+  "source": "busylamp"
+}

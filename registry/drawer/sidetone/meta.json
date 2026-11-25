@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Near-black side panel with a hairline edge, charcoal metric tiles with bold tone-colored values and white pill actions; a rounded bottom sheet on phones.",
+  "useWhen": ["Opening the evidence behind a row or a number on a dark dashboard", "Four to six headline figures plus one fix"],
+  "avoidWhen": ["Light interfaces", "Long forms, which need a full page"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "hairline", "tiles", "sheet"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 460, "height": 440 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

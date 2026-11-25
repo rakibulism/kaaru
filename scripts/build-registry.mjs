@@ -34,6 +34,8 @@ for (const cat of categoryList) {
     .filter((d) => d.isDirectory() && existsSync(join(dir, d.name, "meta.json")) && existsSync(join(dir, d.name, "component.tsx")))
     .map((d) => d.name)
     .sort()
+  // A category shows up once it has at least one variant.
+  if (!ids.length) continue
 
   for (const slug of ids) {
     const meta = JSON.parse(read(cat.id, slug, "meta.json"))
@@ -132,6 +134,7 @@ const llms = [
         v.description,
         "",
         `- Tags: ${v.tags.theme}, ${v.tags.density}, ${(v.tags.style ?? []).join(", ")}`,
+        ...(v.fonts?.length ? [`- Typeface: ${v.fonts.join(", ")} (load it in your app; the component inherits the font)`] : []),
         `- Use when: ${(v.useWhen ?? []).join("; ")}`,
         `- Avoid when: ${(v.avoidWhen ?? []).join("; ")}`,
         `- Add: \`npx kaaru add ${v.id}\``,
@@ -163,6 +166,7 @@ export type Variant = {
   dependencies: string[]
   preview: { width: number; height: number }
   source: string
+  fonts?: string[]
 }
 
 export type Category = {

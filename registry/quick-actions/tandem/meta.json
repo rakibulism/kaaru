@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "A heading over a row of soft gray tile buttons, each with a rounded icon square, a 16px label and a muted detail line.",
+  "useWhen": ["Light dashboards that end with the jobs people start most", "Four or five actions that each need a line of context"],
+  "avoidWhen": ["Dark interfaces", "Many small shortcuts that should be icons only"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "soft", "tile"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
+  "preview": { "width": 960, "height": 170 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

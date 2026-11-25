@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "A white card of field tiles: muted label, a thin 30px figure, a square state tag (yellow, hatched, ink or gray) and a hairline trace ending on a yellow dot.",
+  "useWhen": [
+    "Three to six numbers that change in real time",
+    "Warm, light dashboards"
+  ],
+  "avoidWhen": [
+    "More than six numbers",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 378
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

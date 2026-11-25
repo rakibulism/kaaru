@@ -1,0 +1,11 @@
+{
+  "title": "Sidetone",
+  "description": "Solid acid-lime hero tile with dark ink, a bold 34px figure, short dark trend ticks and a dark-tinted change chip.",
+  "useWhen": ["The one headline metric that leads a dark dashboard", "Pairing with charcoal tiles for the rest of the row"],
+  "avoidWhen": ["Every tile in a row, where the lime loses its pull", "Light interfaces"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "lime", "bold", "rounded"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 260, "height": 190 },
+  "fonts": ["Urbanist"],
+  "source": "sidetone"
+}

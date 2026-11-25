@@ -1,0 +1,32 @@
+{
+  "title": "Offhook",
+  "description": "A thick ink, red and warm gray ring on a white tile in a warm tray, total in the middle and a hairline legend with values and shares; hover lifts a slice.",
+  "useWhen": [
+    "Share of a whole with two to six parts on a light, warm page",
+    "When the numbers should sit beside the ring in text"
+  ],
+  "avoidWhen": [
+    "More than six parts",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "tray"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 291
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

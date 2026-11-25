@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "Hairline barcode bars stacked in ink and grays; hover turns the bottom part mint with an ink edge and fills a gray readout tile above.",
+  "useWhen": [
+    "Daily or hourly volume split into two or three parts",
+    "Light monochrome dashboards with lots of buckets"
+  ],
+  "avoidWhen": [
+    "Few buckets where thin bars look sparse",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 470
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

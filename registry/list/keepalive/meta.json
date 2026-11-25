@@ -1,0 +1,35 @@
+{
+  "title": "Keepalive",
+  "description": "A morning-sky gradient card: the first item becomes a big bold lead with a giant figure, the rest sit as tinted-icon rows on a frosted white column.",
+  "useWhen": [
+    "The one 'needs attention' card at the top of a light dashboard",
+    "Feeds where the first item matters far more than the rest"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long, equally weighted lists"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "gradient",
+      "frosted",
+      "hero",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 960,
+    "height": 423
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "keepalive"
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "Tall 52px rows on dotted rules with tabular figures; statuses are small square tags in yellow, ink, outlined or gray.",
+  "useWhen": [
+    "Short tables of countries, channels or numbers",
+    "Warm, light dashboards"
+  ],
+  "avoidWhen": [
+    "Dense tables with many columns",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 453
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

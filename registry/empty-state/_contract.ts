@@ -1,5 +1,5 @@
 import type { IconSvgElement } from "@hugeicons/react"
-import { DeliveryTruck01Icon } from "@hugeicons/core-free-icons"
+import { CallIcon } from "@hugeicons/core-free-icons"
 
 /** Every empty-state variant takes these props. */
 export type EmptyStateProps = {
@@ -13,9 +13,9 @@ export type EmptyStateProps = {
 }
 
 export const sample: EmptyStateProps = {
-  icon: DeliveryTruck01Icon,
-  title: "No shipments today yet",
-  description: "Orders you mark as packed show up here with their carrier and tracking number.",
-  action: "Pack an order",
-  secondaryAction: "Connect a carrier",
+  icon: CallIcon,
+  title: "No calls on this line yet",
+  description: "Calls show up here as soon as the number rings. Share it, or route an existing line to it.",
+  action: "Share number",
+  secondaryAction: "Set up routing",
 }

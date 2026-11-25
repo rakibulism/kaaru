@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Near-white side sheet with a large thin title, a two-column list of figures in lime, yellow and violet pills, and round pill buttons in the footer.",
+  "useWhen": ["Light dashboards that open the detail behind a number", "Details where each figure is graded good, watch or poor"],
+  "avoidWhen": ["Dark interfaces", "Long forms or many sections of content"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "hairline", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 460, "height": 440 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

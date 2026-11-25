@@ -1,0 +1,32 @@
+{
+  "title": "Crossbar",
+  "description": "White 32px-round panel with a gray pill-shaped header row, sortable columns, hairline row rules and small status pills: black for good, orange for trouble.",
+  "useWhen": [
+    "Five to fifteen rows people want to re-sort",
+    "Very round, friendly dashboards"
+  ],
+  "avoidWhen": [
+    "Very dense data grids",
+    "All-dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 447
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "crossbar"
+}

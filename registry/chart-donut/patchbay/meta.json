@@ -1,0 +1,32 @@
+{
+  "title": "Patchbay",
+  "description": "Shares drawn as overlapping hairline spheres with faint meridians and pink dots where they meet, beside a big thin total and a legend of thin numbers, on frosted glass.",
+  "useWhen": [
+    "Two to four parts where an illustrative, quiet chart fits better than a ring",
+    "Monochrome glassy dashboards"
+  ],
+  "avoidWhen": [
+    "When readers must compare close shares by eye (read the legend instead)",
+    "Five or six segments, where the row of spheres gets long"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "illustrative"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 455
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "patchbay"
+}

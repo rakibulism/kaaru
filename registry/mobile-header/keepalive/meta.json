@@ -1,0 +1,11 @@
+{
+  "title": "Keepalive",
+  "description": "A large bold title over a dusty-blue sky gradient, with a black mark tile on the left and a round black action plus the photo on the right.",
+  "useWhen": ["Light phone apps that want a friendly, open first screen", "Home screens where the title should feel like a greeting"],
+  "avoidWhen": ["Dark interfaces", "Deep screens that need a back button"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["gradient", "pill", "large-title"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 160 },
+  "fonts": ["Urbanist"],
+  "source": "keepalive"
+}

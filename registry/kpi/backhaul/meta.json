@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "Hairline white stat: tiny uppercase label, a light 38px figure with a muted unit, a barcode spark whose latest bar is blue, and a tinted green or pink change pill.",
+  "useWhen": [
+    "Rows of three or four headline numbers",
+    "Light, cool admin dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "KPIs without a trend"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 300,
+    "height": 200
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

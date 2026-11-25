@@ -1,0 +1,35 @@
+{
+  "title": "Partyline attention",
+  "description": "One dark panel split by hairlines into stat cells: each leads with a big thin value and a yellow tick when it needs action, then a quiet line; cells can be dismissed, and on phones it becomes a grouped list.",
+  "useWhen": [
+    "A strip of three to five things an owner should act on, at the top of a dark overview",
+    "When the number in each alert is the headline"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Items without a meaningful value"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "hairline",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 253
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "partyline"
+}

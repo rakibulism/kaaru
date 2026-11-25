@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "Pale-gray canvas sidebar: soft 12px-cornered rows, the live one an ink block, pink count pills, a hairline above the admin with a photo and a more button.",
+  "useWhen": [
+    "Light admin apps with grouped nav",
+    "Products with cool gray canvases and white hairline cards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very playful brands"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 256,
+    "height": 640
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

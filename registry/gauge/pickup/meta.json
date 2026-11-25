@@ -1,0 +1,11 @@
+{
+  "title": "Pickup",
+  "description": "A ticked half gauge of 49 hairline ticks on frosted cream glass: lit ticks orange up to the score, the rest faint stone, the good-above line a longer ink tick, and the score set light beneath.",
+  "useWhen": ["A single score out of a known maximum, such as quality or a playbook score", "Warm, instrument-like dashboards"],
+  "avoidWhen": ["Dark interfaces", "Values without a natural maximum"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "hairline", "warm", "orange-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 380, "height": 300 },
+  "fonts": ["Outfit"],
+  "source": "pickup"
+}

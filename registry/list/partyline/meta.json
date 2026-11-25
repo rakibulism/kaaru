@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "Dark card of 22px-round field rows: a round icon, a one-line title and thin meta, and the value as a chip, solid yellow for critical, green for done.",
+  "useWhen": ["Callbacks, waiting items or alerts in a dark dashboard", "Five to eight short items"],
+  "avoidWhen": ["Light interfaces", "Items with long descriptions, since meta stays on one line"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "rounded", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 440, "height": 500 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

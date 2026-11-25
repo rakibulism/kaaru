@@ -1,0 +1,11 @@
+{
+  "title": "Ratedeck",
+  "description": "Deep teal pane with a coral pulse badge holding near-white rounded tiles, each a 32px live figure with hairline trend ticks.",
+  "useWhen": ["The live row at the top of a dashboard hero", "Three or four switch or queue numbers that change by the minute"],
+  "avoidWhen": ["Plain light pages without a colored band", "More than four live numbers"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["glass", "teal", "rounded", "ticks"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 190 },
+  "source": "ratedeck",
+  "fonts": ["Urbanist"]
+}

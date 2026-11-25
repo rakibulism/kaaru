@@ -1,0 +1,34 @@
+{
+  "title": "Offhook",
+  "description": "A call waveform: mirrored capsules rise above and hang below a pill timeline lane with the dates in it; hover turns the date into an ink chip and shows a floating card with the split.",
+  "useWhen": [
+    "Two-part volumes over time, like answered and missed or inbound and outbound",
+    "Hero charts on light, warm dashboards"
+  ],
+  "avoidWhen": [
+    "Three parts that need equal weight",
+    "Small cards under 300px tall",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "capsule",
+      "tray"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 446
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

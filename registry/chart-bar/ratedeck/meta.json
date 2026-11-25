@@ -1,0 +1,33 @@
+{
+  "title": "Ratedeck",
+  "description": "Bars as rows of twenty small dots on a paper card, filled in ink with the highlighted row in coral; hover dims the other rows.",
+  "useWhen": [
+    "Shares and loads in a light card, five to ten categories",
+    "When a dot matrix suits a calm, editorial look"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Values that need fine precision between close bars"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "dots",
+      "hairline",
+      "coral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 398
+  },
+  "source": "ratedeck",
+  "fonts": [
+    "Urbanist"
+  ]
+}

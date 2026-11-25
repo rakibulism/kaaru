@@ -31,15 +31,18 @@ Every component in Kaaru lives here as `registry/<category>/<variant>/`.
 
 ```json
 {
-  "title": "Paper",
+  "title": "Hookflash",
   "description": "One line on the look and feel.",
   "useWhen": ["…"],
   "avoidWhen": ["…"],
   "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline"] },
   "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
   "preview": { "width": 1200, "height": 760 },
-  "source": "placeholder"
+  "source": "hookflash",
+  "fonts": ["Urbanist"]
 }
 ```
 
-`source` is `placeholder` until a real component from a shipped project replaces it.
+`source` names the repo the component was ported from. `fonts` names the typeface the look was designed with; components inherit the app's font, so load it in the app to match the original.
+
+Variants are named after their source project (`sidebar/hookflash`). A second variant from the same project gets a suffix that says what it is (`list/trunkcall-activity`).

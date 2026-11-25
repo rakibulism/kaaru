@@ -1,0 +1,32 @@
+{
+  "title": "Patchbay",
+  "description": "Dashed hairline three-quarter arc, solid up to the score with a black dot at the tip and a pink tick where good starts, big thin number inside, on frosted glass.",
+  "useWhen": [
+    "One score or utilization share on a light, glassy dashboard",
+    "Monochrome designs where color is reserved for meaning"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Several gauges side by side, where meters read faster"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "dotted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 335
+  },
+  "fonts": [
+    "Urbanist"
+  ],
+  "source": "patchbay"
+}

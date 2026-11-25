@@ -1,0 +1,11 @@
+{
+  "title": "Wallboard",
+  "description": "iOS large-title header on a light gray frame: a black round mark, a white capsule action and a round photo.",
+  "useWhen": ["Phone views of light, capsule-styled dashboards", "Pairs with the Wallboard tab bar"],
+  "avoidWhen": ["Dark phone apps", "Screens that need a back button or search in the bar"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "capsule", "large-title", "native-ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 150 },
+  "source": "wallboard",
+  "fonts": ["Inter Tight"]
+}

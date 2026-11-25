@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Icon-only rail of translucent round buttons sitting straight on a cool gray canvas; the active one turns solid white.",
+  "useWhen": ["Light dashboards where the page content should take nearly all the width", "Products with six or fewer top-level sections that read well as icons"],
+  "avoidWhen": ["Navigation that needs visible text labels", "Dark interfaces", "Long or nested menus"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "glass", "round", "icon-only"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 76, "height": 620 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

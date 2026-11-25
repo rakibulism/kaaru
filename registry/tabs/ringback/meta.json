@@ -1,0 +1,32 @@
+{
+  "title": "Ringback",
+  "description": "Gray pill track; the chosen tab is an ink pill with white text, counts in muted gray.",
+  "useWhen": [
+    "Switching a chart or list between two to five views",
+    "Light dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many tabs that need to scroll a lot"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 48
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

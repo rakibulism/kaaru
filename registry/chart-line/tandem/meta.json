@@ -1,0 +1,33 @@
+{
+  "title": "Tandem",
+  "description": "Solid ink line over a dashed comparison on a hairline grid, axis on the right, a lime now-dot and a floating card above the hovered point.",
+  "useWhen": [
+    "Light dashboards comparing today with a past period",
+    "Charts where the latest value is the story"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than three series"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "ink",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 745
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}

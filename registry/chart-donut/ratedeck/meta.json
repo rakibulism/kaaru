@@ -1,0 +1,11 @@
+{
+  "title": "Ratedeck",
+  "description": "Thick ring on a pale track in green, coral, blue and orange with the total in the middle and a hairline legend of percents and counts; hover picks a segment.",
+  "useWhen": ["Share of a whole in a light card, two to six parts", "When one good and one bad outcome lead the split"],
+  "avoidWhen": ["Dark interfaces", "Many small segments that need exact comparison"],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "rounded", "multicolor"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 480, "height": 280 },
+  "source": "ratedeck",
+  "fonts": ["Urbanist"]
+}

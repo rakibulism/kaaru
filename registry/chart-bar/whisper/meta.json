@@ -1,0 +1,33 @@
+{
+  "title": "Whisper",
+  "description": "Bars drawn as thin ink stems with round heads over a faint comb; the highlighted category turns sky blue and a frosted card reads it, following the pointer or the arrow keys.",
+  "useWhen": [
+    "Comparing a handful of categories on a light, airy dashboard",
+    "When one category is the story"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many categories with long labels"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "hairline",
+      "thin-type",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 390
+  },
+  "fonts": [
+    "Figtree"
+  ],
+  "source": "whisper"
+}

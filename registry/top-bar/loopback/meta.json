@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "Pale strip of white pill controls: an account pill with a mint status dot, a search pill, round icon buttons with a red unread dot and a round photo.",
+  "useWhen": [
+    "Light consoles where the account switcher matters",
+    "Pages whose cards sit borderless on a gray canvas"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Top bars that need many text actions"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 84
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

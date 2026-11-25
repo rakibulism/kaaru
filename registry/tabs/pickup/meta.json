@@ -1,0 +1,11 @@
+{
+  "title": "Pickup",
+  "description": "Separate translucent white 12px-round pills on a warm sand strip; the chosen one turns solid off-white with ink text.",
+  "useWhen": ["Date ranges or series switches on a warm, light page", "Glassy layouts with soft controls"],
+  "avoidWhen": ["Dark interfaces", "When the selected state must be loud"],
+  "tags": { "theme": "light", "density": "compact", "style": ["translucent", "warm", "segmented"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 560, "height": 52 },
+  "fonts": ["Outfit"],
+  "source": "pickup"
+}

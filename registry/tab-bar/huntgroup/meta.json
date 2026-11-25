@@ -1,0 +1,11 @@
+{
+  "title": "Huntgroup",
+  "description": "Near-black floating capsule tab bar with gray icons; the live tab sits on a solid lime blob.",
+  "useWhen": ["Light phone layouts that want one strong dark anchor at the bottom", "Brands with a bright accent to spend on the active tab"],
+  "avoidWhen": ["Calm, low-contrast phone layouts", "More than five tabs"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "pill", "lime-accent", "ios"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 90 },
+  "fonts": ["Urbanist"],
+  "source": "huntgroup"
+}

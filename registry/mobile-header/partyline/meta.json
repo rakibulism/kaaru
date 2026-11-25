@@ -1,0 +1,11 @@
+{
+  "title": "Partyline",
+  "description": "Near-black iOS header: a clear bar with a green pill action and a round photo, then a 44px large title over a thin 20px subtitle.",
+  "useWhen": ["Dark phone screens that open with a big page name", "One primary action kept in thumb reach"],
+  "avoidWhen": ["Light phone apps", "Screens that need a search field in the bar"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "thin-type", "ios", "green-accent"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 390, "height": 150 },
+  "fonts": ["Urbanist"],
+  "source": "partyline"
+}

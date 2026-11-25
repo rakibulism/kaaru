@@ -20,6 +20,7 @@ export function agentBrief(v: Variant, c: Category) {
     v.description,
     "",
     `Tags: ${v.tags.theme}, ${v.tags.density}${v.tags.style?.length ? ", " + v.tags.style.join(", ") : ""}`,
+    ...(v.fonts?.length ? [`Typeface: ${v.fonts.join(", ")} (load it in the app; the component inherits the font)`] : []),
     `Use when: ${v.useWhen.join("; ")}`,
     `Avoid when: ${v.avoidWhen.join("; ")}`,
     "",

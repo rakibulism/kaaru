@@ -1,0 +1,33 @@
+{
+  "title": "Backhaul",
+  "description": "A tiny barcode of thin rounded gray bars that fills its container, the latest bar solid blue (pink when the trend is worse).",
+  "useWhen": [
+    "Inline trends beside numbers in stat columns",
+    "Light, cool dashboards"
+  ],
+  "avoidWhen": [
+    "Smooth continuous data where a line reads better",
+    "Dark surfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 280,
+    "height": 70
+  },
+  "fonts": [
+    "Geist"
+  ],
+  "source": "backhaul"
+}

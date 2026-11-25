@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "A midnight card for whatever is live: breathing green dot, a white Live pill, and dark tiles with light 38px figures over tiny stems whose latest one lights in its tone.",
+  "useWhen": ["The one dark block on a light dashboard that ticks every few seconds", "Three to six live counts side by side"],
+  "avoidWhen": ["Pages that are dark all over, where it would not stand out", "Historical numbers that do not change live"],
+  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "thin-type", "rounded", "cool"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 720, "height": 230 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

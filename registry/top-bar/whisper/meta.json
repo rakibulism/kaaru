@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "Frosted white pills straight on a mist canvas: workspace switcher, a search pill with its icon in a white well, 44px circle actions and an account pill with photo.",
+  "useWhen": ["Light dashboards where the top strip should melt into the page", "Pairing with an icon rail on the left"],
+  "avoidWhen": ["Dark interfaces", "Bars that need many text links or tabs"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "frosted", "cool"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 76 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

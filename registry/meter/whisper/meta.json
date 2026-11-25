@@ -1,0 +1,33 @@
+{
+  "title": "Whisper",
+  "description": "A ruler of fine ticks lit in ink up to the value, a midnight post with a pill label at each threshold, and a green dot that turns sky blue once it passes one.",
+  "useWhen": [
+    "Usage against a limit or a target, where the threshold matters",
+    "Light dashboards that favor instrument-like detail"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many meters stacked in a tight list, where a plain bar is lighter"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "instrument",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 187
+  },
+  "fonts": [
+    "Figtree"
+  ],
+  "source": "whisper"
+}

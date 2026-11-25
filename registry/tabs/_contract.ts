@@ -10,13 +10,13 @@ export type TabsProps = {
 }
 
 export const sample = {
-  label: "Order status",
+  label: "Call status",
   items: [
-    { id: "all", label: "All", count: 214 },
-    { id: "open", label: "Open", count: 38 },
-    { id: "packing", label: "Packing", count: 21 },
-    { id: "shipped", label: "Shipped", count: 149 },
-    { id: "refunded", label: "Refunded", count: 6 },
+    { id: "all", label: "All", count: 1914 },
+    { id: "live", label: "Live", count: 142 },
+    { id: "queue", label: "In queue", count: 9 },
+    { id: "missed", label: "Missed", count: 118 },
+    { id: "voicemail", label: "Voicemail", count: 64 },
   ] satisfies TabItem[],
-  value: "open",
+  value: "live",
 }

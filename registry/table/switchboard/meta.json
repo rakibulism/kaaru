@@ -1,0 +1,32 @@
+{
+  "title": "Switchboard",
+  "description": "Dark glass table with hairline row rules, light 15px numbers and tinted status pills (green, amber, red, teal) that always carry words.",
+  "useWhen": [
+    "Dark consoles listing agents, calls or queues",
+    "Rows of five to ten columns with one status"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Spreadsheet-sized tables that need sorting and paging"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 432
+  },
+  "fonts": [
+    "Lexend"
+  ],
+  "source": "switchboard"
+}

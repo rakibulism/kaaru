@@ -1,0 +1,11 @@
+{
+  "title": "Tandem",
+  "description": "Big 52px thin display title with a muted meta line, and round pill buttons (ink for primary, outline for the rest) aligned to its baseline.",
+  "useWhen": ["Light overview pages that open with a confident, editorial title", "Headers with two or three page-wide actions"],
+  "avoidWhen": ["Dark interfaces", "Dense tool screens where vertical space is tight"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "thin-type", "editorial"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 1200, "height": 140 },
+  "source": "tandem",
+  "fonts": ["Urbanist"]
+}

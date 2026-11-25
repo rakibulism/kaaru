@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "A frosted white side sheet with 22px corners: a light 22px title, soft hairline rows with status dots, a ghost and a black pill at the foot.",
+  "useWhen": [
+    "Details behind a number on light dashboards",
+    "Pages with a soft photo or tinted backdrop the frost can show"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms that need sections"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 560
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

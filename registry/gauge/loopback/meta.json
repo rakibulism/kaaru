@@ -1,0 +1,33 @@
+{
+  "title": "Loopback",
+  "description": "A thin half dial: gray track, a short ink run up to the value and a mint dot at its end, the score set big and light in the bowl.",
+  "useWhen": [
+    "One health or quality score per card",
+    "Light monochrome dashboards"
+  ],
+  "avoidWhen": [
+    "Comparing several scores side by side",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 307
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "loopback"
+}

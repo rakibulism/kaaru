@@ -1,0 +1,11 @@
+{
+  "title": "Airtime",
+  "description": "Share of a whole drawn as one segmented bar of grainy pastel gradients (lime, peach, periwinkle, pink, mint) on charcoal, with dotted-leader rows to each value and share.",
+  "useWhen": ["Dark dashboards splitting a total across two to six people, places or outcomes", "When a ring would feel too technical"],
+  "avoidWhen": ["Light interfaces", "When a true ring shape is required next to other donuts"],
+  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "gradient", "pastel", "segmented-bar"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 400 },
+  "fonts": ["Outfit"],
+  "source": "airtime"
+}

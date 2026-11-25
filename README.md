@@ -13,22 +13,25 @@ Every part (sidebar, table, line chart…) comes in many looks that share one se
 3. Add it:
 
 ```bash
-npx kaaru add sidebar/paper kpi/paper chart-line/paper
+npx kaaru add sidebar/hookflash kpi/hookflash chart-stacked/hookflash
 ```
 
 That copies each component and its category's props into `components/kaaru/<category>/` and prints the dependencies to install. Variants are React + StyleX, with icons from Hugeicons and charts drawn in SVG.
 
 ## What's in the library
 
-15 categories, 2 variants each so far (Paper: light and compact; Night: dark and roomy). They're placeholders that prove the system; real components from shipped projects replace them category by category.
+363 variants across 24 categories, ported from 22 finished dashboard projects (Airtime, Backhaul, Busylamp, Crossbar, Dialtone, Hookflash, Huntgroup, Keepalive, Loopback, Multiplex, Offhook, Partyline, Patchbay, Pickup, Ratedeck, Ringback, Sidetone, Switchboard, Tandem, Trunkcall, Wallboard, Whisper). Each variant is named after the project it came from, keeps that project's look, and takes its category's shared props. Every variant records its source repo and its typeface in `meta.json`.
 
-| Group | Categories |
+| Group | Categories (variants) |
 |---|---|
-| Layout | Sidebars, Page headers, Cards |
-| Navigation | Tabs, Filter bars |
-| Data | KPI tiles, Tables, Lists |
-| Charts | Line, Area, Bar, Donut, Sparklines |
-| Feedback | Dialogs, Empty states |
+| Layout | Sidebars (13), Top bars (21), Page headers (22), Cards (22), Drawers (21) |
+| Mobile | Mobile headers (16), Tab bars (19) |
+| Navigation | Tabs (14), Filter bars (1), Quick actions (18) |
+| Data | KPI tiles (22), Live strips (13), Balances (13), Tables (20), Lists (28) |
+| Charts | Line charts (3), Bar charts (16), Stacked charts (18), Donut charts (15), Heatmaps (3), Gauges (11), Meters (20), Sparklines (13) |
+| Feedback | Empty states (1) |
+
+Categories with no variants yet (area charts, dialogs) stay hidden until one is added.
 
 ## Repo layout
 
@@ -91,7 +94,7 @@ The catalog runs on http://localhost:3272.
 Test the CLI against the local registry without publishing:
 
 ```bash
-node cli/bin/kaaru.js add sidebar/paper --registry ./public
+node cli/bin/kaaru.js add sidebar/hookflash --registry ./public
 ```
 
 ---

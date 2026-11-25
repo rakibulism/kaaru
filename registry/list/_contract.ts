@@ -17,13 +17,13 @@ export type ListProps = {
 
 export const sample: ListProps = {
   title: "Needs attention",
-  subtitle: "5 items, oldest first",
+  subtitle: "5 items, most urgent first",
   items: [
-    { id: "1", title: "Invoice #2291 is 9 days overdue", meta: "Lantern Books · due Nov 16", value: "$318.75", tone: "critical" },
-    { id: "2", title: "Low stock: Ethiopia Guji 1kg", meta: "14 bags left · 3 days of sales", value: "14", tone: "warning" },
-    { id: "3", title: "Shipment HX-88 delayed at hub", meta: "Carrier update 08:12", tone: "warning" },
-    { id: "4", title: "Refund request from Daniel Okafor", meta: "Order #10479 · opened 10:09", value: "$22.00", tone: "neutral" },
-    { id: "5", title: "Payout to bank completed", meta: "Settled 07:30", value: "$9,840.00", tone: "positive" },
+    { id: "1", title: "Sales queue is missing 1 in 5 calls", meta: "Since 4:10 pm · overflow goes to voicemail", value: "21%", tone: "critical" },
+    { id: "2", title: "Balance covers about 3 days", meta: "Auto top-up is off", value: "$184.20", tone: "warning" },
+    { id: "3", title: "2 desk phones offline at Dhaka office", meta: "Last seen 08:12", tone: "warning" },
+    { id: "4", title: "Port-in for 12 numbers needs a signature", meta: "Order PO-2291 · opened yesterday", value: "12", tone: "neutral" },
+    { id: "5", title: "November invoice paid", meta: "Settled 07:30", value: "$4,218.40", tone: "positive" },
   ],
   action: "View all",
 }

@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Airy top strip on a cool gray canvas: a pulse mark with the workspace name, a frosted search pill and round glass tool buttons.",
+  "useWhen": ["Light dashboards with no side panel, where the top strip carries the brand", "Calm, rounded interfaces built from pills and circles"],
+  "avoidWhen": ["Dark interfaces", "Dense admin tools that need a product menu in the bar"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "glass", "round", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1200, "height": 80 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

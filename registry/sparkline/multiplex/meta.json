@@ -1,0 +1,33 @@
+{
+  "title": "Multiplex",
+  "description": "A hairline ink trend on a dotted baseline ending on a yellow dot, with the figure set thin beside it.",
+  "useWhen": [
+    "Inline trends next to a number in light cards",
+    "Warm, editorial dashboards"
+  ],
+  "avoidWhen": [
+    "Dark surfaces",
+    "Trends that need axes or values"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "warm",
+      "pill",
+      "acid-yellow"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 280,
+    "height": 64
+  },
+  "fonts": [
+    "Outfit"
+  ],
+  "source": "multiplex"
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Whisper",
+  "description": "A single 1.5px ink line with no fill or axes, beside a muted label and the current value with a small green or blue arrow.",
+  "useWhen": ["Inline trends inside KPI tiles or table rows on light pages", "When the number matters and the line is only a hint"],
+  "avoidWhen": ["Dark interfaces", "Trends people must read exact values from"],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "minimal"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 280, "height": 44 },
+  "fonts": ["Figtree"],
+  "source": "whisper"
+}

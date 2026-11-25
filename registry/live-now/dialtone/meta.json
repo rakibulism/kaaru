@@ -1,0 +1,11 @@
+{
+  "title": "Dialtone",
+  "description": "Gray panel of tall mesh-gradient tiles that scroll sideways, each with a white hairline drawing or trace and a big thin number; tone picks the gradient.",
+  "useWhen": ["A showpiece strip of three to seven live counts on a light overview", "Playful, warm dashboards that still read as calm"],
+  "avoidWhen": ["Strict, dense monitoring screens", "Dark interfaces", "When tone must be read from a status word, not a color"],
+  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "line-art", "thin-type"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons", "d3-shape"],
+  "preview": { "width": 1040, "height": 350 },
+  "fonts": ["Urbanist"],
+  "source": "dialtone"
+}

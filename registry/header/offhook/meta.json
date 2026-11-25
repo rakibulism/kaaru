@@ -1,0 +1,35 @@
+{
+  "title": "Offhook",
+  "description": "A 60px light title on the canvas with the account line under it; the primary action is the one red pill, the rest white pills.",
+  "useWhen": [
+    "Overview pages where the title should feel calm and large",
+    "Light, warm dashboards with one clear primary action"
+  ],
+  "avoidWhen": [
+    "Dense tool pages that need the vertical room",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "warm",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 170
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}
