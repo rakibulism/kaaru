@@ -62,6 +62,9 @@ The tile grids live in `components/logo-grids.json`. `pnpm brand` redraws every 
 | `public/brand/kaaru-icon-512.png` | 512px PNG of the app icon |
 | `public/brand/kaaru-mark-ink.svg` | Mark alone, for light backgrounds |
 | `public/brand/kaaru-mark-light.svg` | Mark alone, for dark backgrounds |
+| `public/brand/kaaru-og.png` | Copy of the social card, for decks and posts |
+
+The social card itself is drawn by `app/og-image.tsx` (served as `/opengraph-image` and `/twitter-image`) in Geist, with the big mosaic K lit up in a fading field of tiles. Its counts come from the registry, so it stays current as variants are added.
 
 ## Adding a variant
 
