@@ -1,0 +1,18 @@
+{
+  "title": "Compass",
+  "description": "A hub-centered world map that keeps distance and bearing true: straight hairline spokes to every stop, dots sized by volume in red, ink or gold, dashed distance rings, and a compass bezel you drag to turn, with zoom and pinch.",
+  "useWhen": [
+    "Showing a network from one hub: carrier routes, cargo lanes, data centers",
+    "When distance from the hub matters as much as the destinations themselves"
+  ],
+  "avoidWhen": [
+    "Networks with no single hub",
+    "Small cards under about 360px wide, where the stops crowd together",
+    "Dark interfaces"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "map", "interactive"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons", "d3-geo", "topojson-client", "world-atlas"],
+  "preview": { "width": 680, "height": 800 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

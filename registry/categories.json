@@ -1,28 +1,164 @@
 [
-  { "id": "sidebar", "title": "Sidebars", "group": "Layout", "description": "Primary navigation down the left edge." },
-  { "id": "top-bar", "title": "Top bars", "group": "Layout", "description": "The strip above the page: workspace, search, alerts and the signed-in person." },
-  { "id": "header", "title": "Page headers", "group": "Layout", "description": "Title, context and actions at the top of a page." },
-  { "id": "card", "title": "Cards", "group": "Layout", "description": "A titled frame for any block of content on a dashboard grid." },
-  { "id": "drawer", "title": "Drawers", "group": "Layout", "description": "A side panel or bottom sheet that opens with the details behind a number." },
-  { "id": "mobile-header", "title": "Mobile headers", "group": "Mobile", "description": "The large-title header at the top of a phone screen." },
-  { "id": "tab-bar", "title": "Tab bars", "group": "Mobile", "description": "The bottom tab bar of a phone app." },
-  { "id": "tabs", "title": "Tabs", "group": "Navigation", "description": "Switch between views of the same data without leaving the page." },
-  { "id": "filter-bar", "title": "Filter bars", "group": "Navigation", "description": "Search plus a few filters above a table or list." },
-  { "id": "quick-actions", "title": "Quick actions", "group": "Navigation", "description": "A card of the shortcuts people use most." },
-  { "id": "kpi", "title": "KPI tiles", "group": "Data", "description": "One headline number with its change and a hint of history." },
-  { "id": "live-now", "title": "Live strips", "group": "Data", "description": "A few numbers that are changing right now." },
-  { "id": "balance", "title": "Balances", "group": "Data", "description": "Prepaid credit or wallet, what it lasts, and the top-up rules." },
-  { "id": "table", "title": "Tables", "group": "Data", "description": "Rows of records with text, numbers and status." },
-  { "id": "list", "title": "Lists", "group": "Data", "description": "A short, scannable feed of items that need a look." },
-  { "id": "chart-line", "title": "Line charts", "group": "Charts", "description": "Change over time for one to three series." },
-  { "id": "chart-area", "title": "Area charts", "group": "Charts", "description": "Volume over time, one or two series." },
-  { "id": "chart-bar", "title": "Bar charts", "group": "Charts", "description": "Compare a handful of categories, with one bar called out." },
-  { "id": "chart-stacked", "title": "Stacked charts", "group": "Charts", "description": "Bars split into two or three parts over time." },
-  { "id": "chart-donut", "title": "Donut charts", "group": "Charts", "description": "Share of a whole across two to six parts." },
-  { "id": "heatmap", "title": "Heatmaps", "group": "Charts", "description": "Values by day and hour, to show when things are busy." },
-  { "id": "gauge", "title": "Gauges", "group": "Charts", "description": "One score on a dial." },
-  { "id": "meter", "title": "Meters", "group": "Charts", "description": "One value against a limit, as a bar." },
-  { "id": "sparkline", "title": "Sparklines", "group": "Charts", "description": "A trend the size of a word, next to its number." },
-  { "id": "dialog", "title": "Dialogs", "group": "Feedback", "description": "Confirm a decision before it happens." },
-  { "id": "empty-state", "title": "Empty states", "group": "Feedback", "description": "What to show, and what to do next, when there is nothing yet." }
+  {
+    "id": "sidebar",
+    "title": "Sidebars",
+    "group": "Layout",
+    "description": "Primary navigation down the left edge."
+  },
+  {
+    "id": "top-bar",
+    "title": "Top bars",
+    "group": "Layout",
+    "description": "The strip above the page: workspace, search, alerts and the signed-in person."
+  },
+  {
+    "id": "header",
+    "title": "Page headers",
+    "group": "Layout",
+    "description": "Title, context and actions at the top of a page."
+  },
+  {
+    "id": "card",
+    "title": "Cards",
+    "group": "Layout",
+    "description": "A titled frame for any block of content on a dashboard grid."
+  },
+  {
+    "id": "drawer",
+    "title": "Drawers",
+    "group": "Layout",
+    "description": "A side panel or bottom sheet that opens with the details behind a number."
+  },
+  {
+    "id": "mobile-header",
+    "title": "Mobile headers",
+    "group": "Mobile",
+    "description": "The large-title header at the top of a phone screen."
+  },
+  {
+    "id": "tab-bar",
+    "title": "Tab bars",
+    "group": "Mobile",
+    "description": "The bottom tab bar of a phone app."
+  },
+  {
+    "id": "tabs",
+    "title": "Tabs",
+    "group": "Navigation",
+    "description": "Switch between views of the same data without leaving the page."
+  },
+  {
+    "id": "filter-bar",
+    "title": "Filter bars",
+    "group": "Navigation",
+    "description": "Search plus a few filters above a table or list."
+  },
+  {
+    "id": "quick-actions",
+    "title": "Quick actions",
+    "group": "Navigation",
+    "description": "A card of the shortcuts people use most."
+  },
+  {
+    "id": "kpi",
+    "title": "KPI tiles",
+    "group": "Data",
+    "description": "One headline number with its change and a hint of history."
+  },
+  {
+    "id": "live-now",
+    "title": "Live strips",
+    "group": "Data",
+    "description": "A few numbers that are changing right now."
+  },
+  {
+    "id": "balance",
+    "title": "Balances",
+    "group": "Data",
+    "description": "Prepaid credit or wallet, what it lasts, and the top-up rules."
+  },
+  {
+    "id": "table",
+    "title": "Tables",
+    "group": "Data",
+    "description": "Rows of records with text, numbers and status."
+  },
+  {
+    "id": "list",
+    "title": "Lists",
+    "group": "Data",
+    "description": "A short, scannable feed of items that need a look."
+  },
+  {
+    "id": "chart-line",
+    "title": "Line charts",
+    "group": "Charts",
+    "description": "Change over time for one to three series."
+  },
+  {
+    "id": "chart-area",
+    "title": "Area charts",
+    "group": "Charts",
+    "description": "Volume over time, one or two series."
+  },
+  {
+    "id": "chart-bar",
+    "title": "Bar charts",
+    "group": "Charts",
+    "description": "Compare a handful of categories, with one bar called out."
+  },
+  {
+    "id": "chart-stacked",
+    "title": "Stacked charts",
+    "group": "Charts",
+    "description": "Bars split into two or three parts over time."
+  },
+  {
+    "id": "chart-donut",
+    "title": "Donut charts",
+    "group": "Charts",
+    "description": "Share of a whole across two to six parts."
+  },
+  {
+    "id": "route-map",
+    "title": "Route maps",
+    "group": "Charts",
+    "description": "A hub and every route out of it, on a map that keeps distance and bearing true."
+  },
+  {
+    "id": "heatmap",
+    "title": "Heatmaps",
+    "group": "Charts",
+    "description": "Values by day and hour, to show when things are busy."
+  },
+  {
+    "id": "gauge",
+    "title": "Gauges",
+    "group": "Charts",
+    "description": "One score on a dial."
+  },
+  {
+    "id": "meter",
+    "title": "Meters",
+    "group": "Charts",
+    "description": "One value against a limit, as a bar."
+  },
+  {
+    "id": "sparkline",
+    "title": "Sparklines",
+    "group": "Charts",
+    "description": "A trend the size of a word, next to its number."
+  },
+  {
+    "id": "dialog",
+    "title": "Dialogs",
+    "group": "Feedback",
+    "description": "Confirm a decision before it happens."
+  },
+  {
+    "id": "empty-state",
+    "title": "Empty states",
+    "group": "Feedback",
+    "description": "What to show, and what to do next, when there is nothing yet."
+  }
 ]

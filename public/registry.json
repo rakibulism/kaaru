@@ -11461,6 +11461,56 @@
       ]
     },
     {
+      "id": "route-map",
+      "title": "Route maps",
+      "group": "Charts",
+      "description": "A hub and every route out of it, on a map that keeps distance and bearing true.",
+      "props": "export type RouteMapTone = \"high\" | \"normal\" | \"low\"\n\nexport type RouteMapStop = {\n  /** Short code shown on the map, e.g. \"LON\". */\n  code: string\n  name: string\n  lat: number\n  lon: number\n  /** Sets the dot size, e.g. daily minutes or weekly tonnes. */\n  weight: number\n  tone?: RouteMapTone\n  /** Marks a route that is new, with a ring around the dot. */\n  isNew?: boolean\n}\n\nexport type RouteMapProps = {\n  title: string\n  subtitle: string\n  hub: { code: string; name: string; lat: number; lon: number }\n  stops: RouteMapStop[]\n  /** Distance rings around the hub, in km. */\n  ringsKm?: number[]\n  /** How far from the hub the map reaches, in km. */\n  reachKm?: number\n  legend: { high: string; normal: string; low: string; isNew?: string; size?: string; hint?: string }\n  selected?: string\n  onSelect?: (code: string) => void\n}",
+      "variants": [
+        {
+          "id": "route-map/compass",
+          "title": "Compass",
+          "description": "A hub-centered world map that keeps distance and bearing true: straight hairline spokes to every stop, dots sized by volume in red, ink or gold, dashed distance rings, and a compass bezel you drag to turn, with zoom and pinch.",
+          "useWhen": [
+            "Showing a network from one hub: carrier routes, cargo lanes, data centers",
+            "When distance from the hub matters as much as the destinations themselves"
+          ],
+          "avoidWhen": [
+            "Networks with no single hub",
+            "Small cards under about 360px wide, where the stops crowd together",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "map",
+              "interactive"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons",
+            "d3-geo",
+            "topojson-client",
+            "world-atlas"
+          ],
+          "preview": {
+            "width": 680,
+            "height": 800
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add route-map/compass"
+        }
+      ]
+    },
+    {
       "id": "heatmap",
       "title": "Heatmaps",
       "group": "Charts",

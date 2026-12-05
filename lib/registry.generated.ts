@@ -316,6 +316,7 @@ import Ex_chart_donut_tandem from "@/registry/chart-donut/tandem/example"
 import Ex_chart_donut_trunkcall from "@/registry/chart-donut/trunkcall/example"
 import Ex_chart_donut_wallboard from "@/registry/chart-donut/wallboard/example"
 import Ex_chart_donut_whisper from "@/registry/chart-donut/whisper/example"
+import Ex_route_map_compass from "@/registry/route-map/compass/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
 import Ex_heatmap_ringback from "@/registry/heatmap/ringback/example"
 import Ex_heatmap_switchboard from "@/registry/heatmap/switchboard/example"
@@ -876,6 +877,16 @@ export const categories: Category[] = [
       "chart-donut/trunkcall",
       "chart-donut/wallboard",
       "chart-donut/whisper"
+    ]
+  },
+  {
+    "id": "route-map",
+    "title": "Route maps",
+    "group": "Charts",
+    "description": "A hub and every route out of it, on a map that keeps distance and bearing true.",
+    "props": "export type RouteMapTone = \"high\" | \"normal\" | \"low\"\n\nexport type RouteMapStop = {\n  /** Short code shown on the map, e.g. \"LON\". */\n  code: string\n  name: string\n  lat: number\n  lon: number\n  /** Sets the dot size, e.g. daily minutes or weekly tonnes. */\n  weight: number\n  tone?: RouteMapTone\n  /** Marks a route that is new, with a ring around the dot. */\n  isNew?: boolean\n}\n\nexport type RouteMapProps = {\n  title: string\n  subtitle: string\n  hub: { code: string; name: string; lat: number; lon: number }\n  stops: RouteMapStop[]\n  /** Distance rings around the hub, in km. */\n  ringsKm?: number[]\n  /** How far from the hub the map reaches, in km. */\n  reachKm?: number\n  legend: { high: string; normal: string; low: string; isNew?: string; size?: string; hint?: string }\n  selected?: string\n  onSelect?: (code: string) => void\n}",
+    "variants": [
+      "route-map/compass"
     ]
   },
   {
@@ -12573,6 +12584,48 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "route-map/compass",
+    "category": "route-map",
+    "slug": "compass",
+    "title": "Compass",
+    "description": "A hub-centered world map that keeps distance and bearing true: straight hairline spokes to every stop, dots sized by volume in red, ink or gold, dashed distance rings, and a compass bezel you drag to turn, with zoom and pinch.",
+    "useWhen": [
+      "Showing a network from one hub: carrier routes, cargo lanes, data centers",
+      "When distance from the hub matters as much as the destinations themselves"
+    ],
+    "avoidWhen": [
+      "Networks with no single hub",
+      "Small cards under about 360px wide, where the stops crowd together",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "map",
+        "interactive"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons",
+      "d3-geo",
+      "topojson-client",
+      "world-atlas"
+    ],
+    "preview": {
+      "width": 680,
+      "height": 800
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "heatmap/partyline",
     "category": "heatmap",
     "slug": "partyline",
@@ -14600,6 +14653,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-donut/trunkcall": Ex_chart_donut_trunkcall,
   "chart-donut/wallboard": Ex_chart_donut_wallboard,
   "chart-donut/whisper": Ex_chart_donut_whisper,
+  "route-map/compass": Ex_route_map_compass,
   "heatmap/partyline": Ex_heatmap_partyline,
   "heatmap/ringback": Ex_heatmap_ringback,
   "heatmap/switchboard": Ex_heatmap_switchboard,

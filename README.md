@@ -22,7 +22,7 @@ That copies each component and its category's props into `components/kaaru/<cate
 
 ## What's in the library
 
-363 variants across 24 categories, ported from 22 finished dashboard projects (Airtime, Backhaul, Busylamp, Crossbar, Dialtone, Hookflash, Huntgroup, Keepalive, Loopback, Multiplex, Offhook, Partyline, Patchbay, Pickup, Ratedeck, Ringback, Sidetone, Switchboard, Tandem, Trunkcall, Wallboard, Whisper). Each variant is named after the project it came from, keeps that project's look, and takes its category's shared props. Every variant records its source repo and its typeface in `meta.json`.
+364 variants across 25 categories, ported from 22 finished dashboard projects and one client project (Airtime, Backhaul, Busylamp, Crossbar, Dialtone, Hookflash, Huntgroup, Keepalive, Loopback, Multiplex, Offhook, Partyline, Patchbay, Pickup, Ratedeck, Ringback, Sidetone, Switchboard, Tandem, Trunkcall, Wallboard, Whisper). Each variant is named after the project it came from (client work is named by its look instead, like `route-map/compass`), keeps that project's look, and takes its category's shared props. Every variant records its source repo and its typeface in `meta.json`.
 
 | Group | Categories (variants) |
 |---|---|
@@ -30,7 +30,7 @@ That copies each component and its category's props into `components/kaaru/<cate
 | Mobile | Mobile headers (16), Tab bars (19) |
 | Navigation | Tabs (14), Filter bars (1), Quick actions (18) |
 | Data | KPI tiles (22), Live strips (13), Balances (13), Tables (20), Lists (28) |
-| Charts | Line charts (3), Bar charts (16), Stacked charts (18), Donut charts (15), Heatmaps (3), Gauges (11), Meters (20), Sparklines (13) |
+| Charts | Route maps (1), Line charts (3), Bar charts (16), Stacked charts (18), Donut charts (15), Heatmaps (3), Gauges (11), Meters (20), Sparklines (13) |
 | Feedback | Empty states (1) |
 
 Categories with no variants yet (area charts, dialogs) stay hidden until one is added.

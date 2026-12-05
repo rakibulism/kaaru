@@ -3538,6 +3538,51 @@ A thin segmented ring on a midnight card, its parts split by small gaps in worki
 - Avoid when: More than six parts; Light-only pages where a midnight card would jar
 - Add: `npx kaaru add chart-donut/whisper`
 
+## Route maps (`route-map`)
+
+A hub and every route out of it, on a map that keeps distance and bearing true.
+
+```ts
+export type RouteMapTone = "high" | "normal" | "low"
+
+export type RouteMapStop = {
+  /** Short code shown on the map, e.g. "LON". */
+  code: string
+  name: string
+  lat: number
+  lon: number
+  /** Sets the dot size, e.g. daily minutes or weekly tonnes. */
+  weight: number
+  tone?: RouteMapTone
+  /** Marks a route that is new, with a ring around the dot. */
+  isNew?: boolean
+}
+
+export type RouteMapProps = {
+  title: string
+  subtitle: string
+  hub: { code: string; name: string; lat: number; lon: number }
+  stops: RouteMapStop[]
+  /** Distance rings around the hub, in km. */
+  ringsKm?: number[]
+  /** How far from the hub the map reaches, in km. */
+  reachKm?: number
+  legend: { high: string; normal: string; low: string; isNew?: string; size?: string; hint?: string }
+  selected?: string
+  onSelect?: (code: string) => void
+}
+```
+
+### route-map/compass — Compass
+
+A hub-centered world map that keeps distance and bearing true: straight hairline spokes to every stop, dots sized by volume in red, ink or gold, dashed distance rings, and a compass bezel you drag to turn, with zoom and pinch.
+
+- Tags: light, comfortable, flat, hairline, map, interactive
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Showing a network from one hub: carrier routes, cargo lanes, data centers; When distance from the hub matters as much as the destinations themselves
+- Avoid when: Networks with no single hub; Small cards under about 360px wide, where the stops crowd together; Dark interfaces
+- Add: `npx kaaru add route-map/compass`
+
 ## Heatmaps (`heatmap`)
 
 Values by day and hour, to show when things are busy.
