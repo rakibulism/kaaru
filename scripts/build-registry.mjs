@@ -12,6 +12,11 @@ const reg = join(root, "registry")
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const categoryList = JSON.parse(readFileSync(join(reg, "categories.json"), "utf8"))
 
+// Every file served for `npx kaaru add` keeps its attribution in the user's project.
+const LICENSE = "Apache-2.0"
+const SITE = "https://kaaru-components-lib.vercel.app"
+const header = (id) => `// ${id} from Kaaru (${SITE}). Apache-2.0, Copyright 2026 Rakibul Islam.\n`
+
 const read = (...p) => readFileSync(join(reg, ...p), "utf8")
 const isDir = (p) => existsSync(p) && readdirSync(p, { withFileTypes: true }) && true
 
@@ -64,10 +69,14 @@ for (const v of variants) {
       {
         id: v.id,
         title: v.title,
+        license: LICENSE,
         dependencies: v.dependencies ?? [],
         files: [
-          { path: `${v.category}/_contract.ts`, content: cat.contract },
-          { path: `${v.category}/${v.slug}.tsx`, content: v.component.replaceAll('from "../_contract"', 'from "./_contract"') },
+          { path: `${v.category}/_contract.ts`, content: header(`${v.category} props`) + cat.contract },
+          {
+            path: `${v.category}/${v.slug}.tsx`,
+            content: header(v.id) + v.component.replaceAll('from "../_contract"', 'from "./_contract"'),
+          },
         ],
       },
       null,
@@ -81,6 +90,8 @@ const manifestVariant = ({ component, hasExample, category, slug, ...v }) => ({ 
 const manifest = {
   name: "kaaru",
   version: pkg.version,
+  license: LICENSE,
+  homepage: SITE,
   description: "Components for AI agents: many styled variants per component, one set of props per category.",
   add: "npx kaaru add <category>/<variant>",
   categories: categories.map((c) => ({
@@ -109,6 +120,8 @@ const llms = [
   "5. Keep to one look per project: pick variants whose tags agree.",
   "",
   "Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.",
+  "",
+  "License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.",
   "",
   "## Rules every variant follows",
   "",

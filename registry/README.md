@@ -46,3 +46,7 @@ Every component in Kaaru lives here as `registry/<category>/<variant>/`.
 `source` names the repo the component was ported from. `fonts` names the typeface the look was designed with; components inherit the app's font, so load it in the app to match the original.
 
 Variants are named after their source project (`sidebar/hookflash`). A second variant from the same project gets a suffix that says what it is (`list/trunkcall-activity`).
+
+## License
+
+Every component here is Apache-2.0 (see the repo's `LICENSE` and `NOTICE`). The registry build adds a one-line license header to each file served for `npx kaaru add`, so copied components keep their attribution. Don't add the header to source files yourself.

@@ -99,6 +99,10 @@ Test the CLI against the local registry without publishing:
 node cli/bin/kaaru.js add sidebar/hookflash --registry ./public
 ```
 
+## License
+
+Apache-2.0, for the catalog, the CLI and every component in `registry/`. See `LICENSE` and `NOTICE`. Each file `npx kaaru add` copies carries a one-line license header.
+
 ---
 
 Made by [Rakibul Islam](https://rakibulism.space).

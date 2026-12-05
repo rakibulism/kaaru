@@ -12,6 +12,8 @@
 
 Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.
 
+License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
+
 ## Rules every variant follows
 
 - Flat surfaces: no shadows or glows. Floating pieces use a 1px line.
