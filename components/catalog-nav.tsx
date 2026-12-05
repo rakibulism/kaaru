@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 
 import { KaaruLogo } from "./logo"
+import { Search } from "./search"
 import { ThemeToggle } from "./theme-toggle"
 
 type NavCategory = { id: string; title: string; group: string; count: number }
@@ -31,7 +32,12 @@ export function CatalogNav({ categories, total }: { categories: NavCategory[]; t
         <Link href="/" aria-label="Kaaru home" {...stylex.props(styles.wordmark)}>
           <KaaruLogo size={21} />
         </Link>
-        <ThemeToggle />
+        <div {...stylex.props(styles.searchSlot)}>
+          <Search />
+        </div>
+        <div {...stylex.props(styles.themeSlot)}>
+          <ThemeToggle />
+        </div>
       </div>
 
       <nav aria-label="Components" {...stylex.props(styles.nav)}>
@@ -77,13 +83,19 @@ const styles = stylex.create({
     borderBottomColor: "var(--k-line)",
   },
   top: {
-    display: "flex",
+    display: "grid",
+    gridTemplateColumns: { default: "minmax(0, 1fr) auto", [NARROW]: "minmax(0, 1fr) auto auto" },
+    gridTemplateAreas: { default: '"logo theme" "search search"', [NARROW]: '"logo search theme"' },
     alignItems: "center",
-    justifyContent: "space-between",
+    columnGap: 6,
+    rowGap: 16,
     paddingInline: { default: 8, [NARROW]: 16 },
     paddingBlock: { default: 0, [NARROW]: 10 },
   },
+  searchSlot: { gridArea: "search", minWidth: 0 },
+  themeSlot: { gridArea: "theme", display: "flex" },
   wordmark: {
+    gridArea: "logo",
     color: "var(--k-text)",
     textDecoration: "none",
     display: "inline-flex",

@@ -19,6 +19,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-05
 
+- Search in the catalog: press ⌘K (Ctrl K) or `/`, or use the field in the sidebar. It searches every category and variant by name, project, look (light, dark, compact…), typeface and description, with arrow keys and Enter to open. When no result matches every word, it shows the closest ones.
 - New category: route maps, with **Compass**, a hub-centered map with a compass rim you drag to turn.
 - Every component is Apache-2.0. Copied files carry a one-line license header, and the license is in `registry.json`, every `r/*.json` and `llms.txt`.
 - The catalog is live at https://kaaru-components-lib.vercel.app.

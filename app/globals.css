@@ -83,3 +83,8 @@ body {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* The search field sits inside its own framed dialog; the caret shows focus there. */
+input[role="combobox"]:focus-visible {
+  outline: none;
+}
