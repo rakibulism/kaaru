@@ -6,7 +6,7 @@ Components for AI agents.
 
 Every part (sidebar, table, line chart…) comes in many looks that share one set of props. An agent reads the manifest, picks the look that fits the brief, and adds it with one command. Because every variant in a category takes the same props, swapping one look for another never touches the data.
 
-Live catalog: **https://kaaru-components-lib.vercel.app** · CLI on npm: [`kaaru`](https://www.npmjs.com/package/kaaru)
+Live catalog: **https://kaaru-components-lib.vercel.app** · CLI on npm: [`kaaru`](https://www.npmjs.com/package/kaaru) · GitHub Packages: [`@rakibulism/kaaru`](https://github.com/users/rakibulism/packages/npm/package/kaaru)
 
 ## How an agent uses it
 
@@ -92,6 +92,8 @@ The catalog runs on http://localhost:3272.
 | `pnpm registry` | Rebuilds the manifest, `llms.txt` and the per-variant files |
 | `pnpm build` | Production build of the catalog |
 | `pnpm typecheck` | Typechecks the catalog and every variant |
+| `cd cli && npm publish` | Publishes the CLI to npm as `kaaru` (npm asks for two-factor in the browser) |
+| `./scripts/publish-github.sh` | Publishes the same CLI to GitHub Packages as `@rakibulism/kaaru`, using your `gh` login |
 
 Test the CLI against the local registry without publishing:
 
