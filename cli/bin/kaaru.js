@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"
 import { dirname, isAbsolute, join, relative, resolve } from "node:path"
 
-const DEFAULT_REGISTRY = "https://kaaru.vercel.app"
+const DEFAULT_REGISTRY = "https://kaaru-components-lib.vercel.app"
 
 const argv = process.argv.slice(2)
 const flags = {}

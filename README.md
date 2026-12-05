@@ -6,9 +6,11 @@ Components for AI agents.
 
 Every part (sidebar, table, line chart…) comes in many looks that share one set of props. An agent reads the manifest, picks the look that fits the brief, and adds it with one command. Because every variant in a category takes the same props, swapping one look for another never touches the data.
 
+Live catalog: **https://kaaru-components-lib.vercel.app**
+
 ## How an agent uses it
 
-1. Read `/llms.txt` (one page) or `/registry.json` (machine-readable) on the catalog site.
+1. Read [`/llms.txt`](https://kaaru-components-lib.vercel.app/llms.txt) (one page) or [`/registry.json`](https://kaaru-components-lib.vercel.app/registry.json) (machine-readable) on the catalog site.
 2. Pick a variant by its tags (light or dark, density, style) and its "use when" notes.
 3. Add it:
 
