@@ -12,6 +12,8 @@
 
 Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.
 
+Library version 2026.12.05: 364 variants in 25 categories. The version is the build date; check it to see if the catalog changed.
+
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
 ## Rules every variant follows

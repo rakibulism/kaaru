@@ -47,6 +47,20 @@ Every component in Kaaru lives here as `registry/<category>/<variant>/`.
 
 Variants are named after their source project (`sidebar/hookflash`). A second variant from the same project gets a suffix that says what it is (`list/trunkcall-activity`).
 
+## Porting components from a project
+
+Most variants come from finished projects. Follow these steps for each new source.
+
+1. **Clone it** into `~/Downloads/dev/cloned4kaaru/<repo>` (a shallow clone is enough). Never edit the source project.
+2. **List what fits.** Go through `src/components/**` and match each component to a category in `categories.json`. Typical matches: Nav or Rail to `sidebar`, TopBar to `top-bar`, PageHeader to `header`, TabBar to `tab-bar`, MobileHeader to `mobile-header`, Drawers or Sheets to `drawer`, Kpis to `kpi` (one tile), Attention to `list`, StackedBars to `chart-stacked`, Gauge to `gauge`, Meter to `meter`. Skip what fits nowhere and note it.
+3. **No category yet?** Add one only when the component is a real, reusable pattern: write `<category>/_contract.ts` with telecom sample data, then add the category to `categories.json` in the right group. Keep new props optional, so existing variants never break.
+4. **Name it.** Use the project's name (`sidebar/hookflash`). A second variant from the same project gets a suffix that says what it is (`list/trunkcall-activity`). **Client work** (a real company's product) is named by its look instead (`route-map/compass`), with no client name, logo or data anywhere: not in the code, `meta.json`, the sample or comments. Set `meta.source` to `client project`.
+5. **Port it faithfully.** Keep the layout, sizes, weights, colors, radii, chart drawing and interactions. Swap the data plumbing (stores, context, i18n keys) for the contract's props. Write every color and size as a literal, using the theme the project shows by default. Inline small helpers. Server-only code (projections, data loading) moves into the component.
+6. **Apply the house rules on the way in.** Replace shadows and glows with a 1px line, initials with photos, any icon set with Hugeicons. Use US English.
+7. **Write `example.tsx` and `meta.json`.** Record the project's typeface in `meta.fonts`, and list every package the component imports in `dependencies`.
+8. **Check it.** Run `pnpm registry` and `npx tsc --noEmit`. Open `/<category>/<variant>` in the catalog at every width from 375 to 1440, and measure the rendered size into `meta.preview`. Then run the house-rules scan and `pnpm build`.
+9. **Log and push.** Add a line under today's date in the Library section of `CHANGELOG.md`, commit and push. The catalog redeploys and `npx kaaru add` serves the new variant within about 90 seconds. No CLI release is needed.
+
 ## License
 
 Every component here is Apache-2.0 (see the repo's `LICENSE` and `NOTICE`). The registry build adds a one-line license header to each file served for `npx kaaru add`, so copied components keep their attribution. Don't add the header to source files yourself.

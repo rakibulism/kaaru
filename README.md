@@ -71,11 +71,20 @@ The tile grids live in `components/logo-grids.json`. `pnpm brand` redraws every 
 
 The social card itself is drawn by `app/og-image.tsx` (served as `/opengraph-image` and `/twitter-image`) in Geist, with the big mosaic K lit up in a fading field of tiles. Its counts come from the registry, so it stays current as variants are added.
 
+## Releases
+
+The library and the CLI ship separately. `CHANGELOG.md` has a section for each.
+
+- **Components** go live when `main` deploys. No release, no new package. The library's version is the build date, shown in `registry.json` and `llms.txt`.
+- **The CLI** is released with `pnpm release:cli patch|minor|major`, after you add notes under *CLI > Unreleased* in `CHANGELOG.md`. Use it instead of the two publish commands below, so npm, GitHub Packages, the git tag and the GitHub Release stay on the same version.
+
 ## Adding a variant
 
 1. Create `registry/<category>/<name>/` with `component.tsx`, `example.tsx` and `meta.json`.
 2. Run `pnpm registry` (or restart `pnpm dev`) to rebuild the manifest.
 3. Check it in the catalog at every width.
+
+Porting from another project? Follow the checklist in `registry/README.md`.
 
 ## Develop
 
@@ -94,6 +103,7 @@ The catalog runs on http://localhost:3272.
 | `pnpm typecheck` | Typechecks the catalog and every variant |
 | `cd cli && npm publish` | Publishes the CLI to npm as `kaaru` (npm asks for two-factor in the browser) |
 | `./scripts/publish-github.sh` | Publishes the same CLI to GitHub Packages as `@rakibulism/kaaru`, using your `gh` login |
+| `pnpm release:cli patch` | Releases the CLI everywhere: bumps the version, publishes to npm and GitHub Packages, tags `cli-v<version>` and creates the GitHub Release (also `minor`, `major`) |
 
 Test the CLI against the local registry without publishing:
 

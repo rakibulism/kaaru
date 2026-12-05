@@ -9,12 +9,14 @@ import { fileURLToPath } from "node:url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
 const reg = join(root, "registry")
-const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 const categoryList = JSON.parse(readFileSync(join(reg, "categories.json"), "utf8"))
 
 // Every file served for `npx kaaru add` keeps its attribution in the user's project.
 const LICENSE = "Apache-2.0"
 const SITE = "https://kaaru-components-lib.vercel.app"
+// The library is versioned by the day it was built (YYYY.MM.DD, UTC). Components ship on every
+// deploy, so the date says when the catalog last changed. The CLI has its own semver.
+const LIBRARY_VERSION = new Date().toISOString().slice(0, 10).replaceAll("-", ".")
 const header = (id) => `// ${id} from Kaaru (${SITE}). Apache-2.0, Copyright 2026 Rakibul Islam.\n`
 
 const read = (...p) => readFileSync(join(reg, ...p), "utf8")
@@ -89,7 +91,9 @@ for (const v of variants) {
 const manifestVariant = ({ component, hasExample, category, slug, ...v }) => ({ ...v, add: `npx kaaru add ${v.id}` })
 const manifest = {
   name: "kaaru",
-  version: pkg.version,
+  version: LIBRARY_VERSION,
+  variantCount: variants.length,
+  categoryCount: categories.length,
   license: LICENSE,
   homepage: SITE,
   description: "Components for AI agents: many styled variants per component, one set of props per category.",
@@ -120,6 +124,8 @@ const llms = [
   "5. Keep to one look per project: pick variants whose tags agree.",
   "",
   "Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.",
+  "",
+  `Library version ${LIBRARY_VERSION}: ${variants.length} variants in ${categories.length} categories. The version is the build date; check it to see if the catalog changed.`,
   "",
   "License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.",
   "",
@@ -209,4 +215,4 @@ ${withExample.map((v) => `  ${JSON.stringify(v.id)}: ${ident(v.id)},`).join("\n"
 `
 writeFileSync(join(root, "lib", "registry.generated.ts"), ts)
 
-console.log(`registry: ${categories.length} categories, ${variants.length} variants`)
+console.log(`registry ${LIBRARY_VERSION}: ${categories.length} categories, ${variants.length} variants`)

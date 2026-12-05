@@ -1,6 +1,8 @@
 {
   "name": "kaaru",
-  "version": "0.0.1",
+  "version": "2026.12.05",
+  "variantCount": 364,
+  "categoryCount": 25,
   "license": "Apache-2.0",
   "homepage": "https://kaaru-components-lib.vercel.app",
   "description": "Components for AI agents: many styled variants per component, one set of props per category.",
