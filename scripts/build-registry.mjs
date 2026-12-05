@@ -118,7 +118,7 @@ const llms = [
   "## How to use",
   "",
   "1. Pick a category below and read its props.",
-  "2. Pick the variant whose tags and \"use when\" fit the project (light or dark, density, style).",
+  "2. Pick the variant whose tags and \"use when\" fit the project (light or dark, density, style). `npx kaaru search <words> --json` finds candidates by name, project or look.",
   "3. Run `npx kaaru add <category>/<variant>`. It copies the component and its contract into `components/kaaru/<category>/`.",
   "4. Install the listed dependencies. Variants are React + StyleX; icons come from Hugeicons.",
   "5. Keep to one look per project: pick variants whose tags agree.",

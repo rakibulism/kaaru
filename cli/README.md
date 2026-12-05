@@ -17,12 +17,18 @@ npx kaaru list gauge
 ```
 
 ```bash
+npx kaaru search dark gauge
+```
+
+```bash
 npx kaaru info balance/multiplex
 ```
 
 ```bash
 npx kaaru add sidebar/hookflash kpi/hookflash
 ```
+
+`search` finds variants by name, project, look (light, dark, compact…), typeface or use. Add `--json` for a machine-readable list with each result's `add` command, and `--limit <n>` to show more than 20.
 
 `add` copies each component and its category's shared props into `components/kaaru/<category>/`, then prints the dependencies to install. Run it again with `--force` to overwrite files you already have.
 
@@ -31,6 +37,8 @@ npx kaaru add sidebar/hookflash kpi/hookflash
 | `--dir <folder>` | Copy into another folder instead of `components/kaaru` |
 | `--registry <url or folder>` | Use another registry, such as a local build (also `KAARU_REGISTRY`) |
 | `--force` | Overwrite existing files |
+| `--limit <n>` | How many search results to show (default 20) |
+| `--json` | Print search results as JSON |
 
 ## What the components need
 
