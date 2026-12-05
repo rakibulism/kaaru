@@ -1,12 +1,35 @@
 {
   "name": "kaaru",
   "version": "0.1.0",
-  "description": "Add Kaaru components to your project: npx kaaru add <category>/<variant>.",
+  "description": "Add Kaaru components to your project. A component library for AI agents: many looks per part, one set of props.",
   "author": "Rakibul Islam (https://rakibulism.space)",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
-  "bin": { "kaaru": "./bin/kaaru.js" },
-  "files": ["bin"],
-  "engines": { "node": ">=18" },
-  "keywords": ["components", "registry", "ai-agents", "stylex", "react"]
+  "bin": {
+    "kaaru": "./bin/kaaru.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "components",
+    "component-library",
+    "registry",
+    "ai-agents",
+    "llm",
+    "stylex",
+    "react",
+    "dashboard",
+    "cli"
+  ],
+  "homepage": "https://kaaru-components-lib.vercel.app",
+  "publishConfig": {
+    "access": "public"
+  }
 }

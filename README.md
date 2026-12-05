@@ -6,7 +6,7 @@ Components for AI agents.
 
 Every part (sidebar, table, line chart…) comes in many looks that share one set of props. An agent reads the manifest, picks the look that fits the brief, and adds it with one command. Because every variant in a category takes the same props, swapping one look for another never touches the data.
 
-Live catalog: **https://kaaru-components-lib.vercel.app**
+Live catalog: **https://kaaru-components-lib.vercel.app** · CLI on npm: [`kaaru`](https://www.npmjs.com/package/kaaru)
 
 ## How an agent uses it
 
@@ -46,7 +46,7 @@ registry/
     example.tsx              renders it with sample data (catalog only)
     meta.json                description, use when, tags, dependencies, preview size
 scripts/build-registry.mjs   writes registry.json, llms.txt, r/*.json and the catalog index
-cli/                         the `kaaru` npm package (list, info, add)
+cli/                         the `kaaru` npm package (list, info, add), Apache-2.0
 app/                         the catalog site
 ```
 
