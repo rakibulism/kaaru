@@ -9,6 +9,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### Unreleased
 
+### 0.2.0 · 2026-12-05
+
 - New `kaaru search <words…>`: finds categories and variants by name, project, look (light, dark, compact…), typeface and use, with the same ranking as the catalog's search. When nothing matches every word, it shows the closest results.
 - `--limit <n>` (default 20) and `--json` for agents: `npx kaaru search dark gauge --json` returns ids, looks, descriptions and the `add` command for each result.
 
