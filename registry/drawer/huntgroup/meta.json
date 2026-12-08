@@ -1,11 +1,35 @@
 {
   "title": "Huntgroup",
   "description": "Floating white side sheet with 28px corners (a bottom sheet with a grabber on phones): uppercase kicker, light 28px title, gray fact tiles with tinted state badges and a black pill footer.",
-  "useWhen": ["Opening the detail behind a tile or row on a light dashboard", "Pairing with Huntgroup cards and tables"],
-  "avoidWhen": ["Dark interfaces", "Long forms that need a full page"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "pill", "sheet"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 512, "height": 640 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Opening the detail behind a tile or row on a light dashboard",
+    "Pairing with Huntgroup cards and tables"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms that need a full page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "pill",
+      "sheet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 512,
+    "height": 640
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "huntgroup"
 }

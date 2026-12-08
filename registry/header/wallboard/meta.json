@@ -1,11 +1,34 @@
 {
   "title": "Wallboard",
   "description": "Big light-weight page title over a muted context line, with capsule search and capsule buttons on the right (the primary one in near-black).",
-  "useWhen": ["Light dashboards on a gray frame", "Overview pages where the title should feel large and calm"],
-  "avoidWhen": ["Dark interfaces", "Dense tool pages that need a compact header"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "capsule", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1100, "height": 130 },
+  "useWhen": [
+    "Light dashboards on a gray frame",
+    "Overview pages where the title should feel large and calm"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense tool pages that need a compact header"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "capsule",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 130
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

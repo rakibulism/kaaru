@@ -1,11 +1,35 @@
 {
   "title": "Ratedeck",
   "description": "Deep teal hero strip with frosted glass pills: a search field, round icon actions with a coral unread dot, and the person in a glass pill.",
-  "useWhen": ["Dashboards that open on a colored hero band", "Products with a calm, glassy, cool look"],
-  "avoidWhen": ["Plain light admin screens without a hero", "Bars that need a full row of nav tabs"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["glass", "pill", "teal", "rounded"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1200, "height": 80 },
+  "useWhen": [
+    "Dashboards that open on a colored hero band",
+    "Products with a calm, glassy, cool look"
+  ],
+  "avoidWhen": [
+    "Plain light admin screens without a hero",
+    "Bars that need a full row of nav tabs"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "teal",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 80
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

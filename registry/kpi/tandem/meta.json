@@ -1,11 +1,33 @@
 {
   "title": "Tandem",
   "description": "Translucent slate tile on a dark ground: big thin figure with a lime (better) or yellow (worse) change pill and a white trace ending in a lime dot.",
-  "useWhen": ["Dark hero areas that hold a grid of three to six headline numbers", "Dashboards that grade change as better or worse, not just up or down"],
-  "avoidWhen": ["Light pages without a dark hero block", "A single KPI that should stand alone"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "pill", "thin-type", "lime"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 320, "height": 150 },
+  "useWhen": [
+    "Dark hero areas that hold a grid of three to six headline numbers",
+    "Dashboards that grade change as better or worse, not just up or down"
+  ],
+  "avoidWhen": [
+    "Light pages without a dark hero block",
+    "A single KPI that should stand alone"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 150
+  },
   "source": "tandem",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

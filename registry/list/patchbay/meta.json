@@ -1,11 +1,32 @@
 {
   "title": "Patchbay",
   "description": "Dotted vertical stepper on frosted glass: hollow, lemon or black nodes on a dotted spine, a hot-pink node and black chip for critical items.",
-  "useWhen": ["A short, ordered queue of things that need a look", "Light glassy dashboards with a pill language"],
-  "avoidWhen": ["Long feeds of more than eight items", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "dotted", "pill"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 460, "height": 613 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "A short, ordered queue of things that need a look",
+    "Light glassy dashboards with a pill language"
+  ],
+  "avoidWhen": [
+    "Long feeds of more than eight items",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "dotted",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 613
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "patchbay"
 }

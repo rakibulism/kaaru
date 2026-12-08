@@ -1,11 +1,35 @@
 {
   "title": "Whisper",
   "description": "iOS large-title header on mist: a white pill action and a 44pt photo up top, then a 40px light title under a quiet date line.",
-  "useWhen": ["Phone layouts of light, calm dashboards", "Screens whose title should feel editorial"],
-  "avoidWhen": ["Dark interfaces", "Screens that need a back button or a segmented control in the bar"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "thin-type", "pill", "ios"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 150 },
-  "fonts": ["Figtree"],
+  "useWhen": [
+    "Phone layouts of light, calm dashboards",
+    "Screens whose title should feel editorial"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Screens that need a back button or a segmented control in the bar"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "pill",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 150
+  },
+  "fonts": [
+    "Figtree"
+  ],
   "source": "whisper"
 }

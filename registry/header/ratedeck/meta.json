@@ -1,11 +1,33 @@
 {
   "title": "Ratedeck",
   "description": "A 60px light-weight title on a deep teal hero, pale context line below, and frosted glass pill actions with a white primary pill.",
-  "useWhen": ["Overview pages that open on a colored hero band", "Pages where the title should feel like a landing moment"],
-  "avoidWhen": ["Dense admin pages that need the space", "Light pages without a hero"],
-  "tags": { "theme": "dark", "density": "roomy", "style": ["glass", "pill", "teal", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 1200, "height": 200 },
+  "useWhen": [
+    "Overview pages that open on a colored hero band",
+    "Pages where the title should feel like a landing moment"
+  ],
+  "avoidWhen": [
+    "Dense admin pages that need the space",
+    "Light pages without a hero"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "glass",
+      "pill",
+      "teal",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 200
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

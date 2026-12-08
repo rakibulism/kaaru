@@ -1,11 +1,33 @@
 {
   "title": "Tandem",
   "description": "A list of labeled counts in a soft gray tile, each over a thin round ink bar on a gray track; the highlighted bar turns violet.",
-  "useWhen": ["Light dashboards ranking causes, reasons or categories", "Long labels that need room next to their numbers"],
-  "avoidWhen": ["Dark interfaces", "Time series, where columns read better"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "soft", "ink", "bar-list"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 380 },
+  "useWhen": [
+    "Light dashboards ranking causes, reasons or categories",
+    "Long labels that need room next to their numbers"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Time series, where columns read better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "soft",
+      "ink",
+      "bar-list"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 380
+  },
   "source": "tandem",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

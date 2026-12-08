@@ -1,11 +1,33 @@
 {
   "title": "Crossbar",
   "description": "White 24px-round tile with a black change pill that turns orange and says \"worse\" when the move is bad, and a big light-weight figure at the foot.",
-  "useWhen": ["Rows of three to six headline numbers on a dark page", "When a bad change must read without relying on color alone"],
-  "avoidWhen": ["When the trend shape matters, since it draws no history", "Hairline admin grids"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "thin-type", "rounded"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 320, "height": 170 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Rows of three to six headline numbers on a dark page",
+    "When a bad change must read without relying on color alone"
+  ],
+  "avoidWhen": [
+    "When the trend shape matters, since it draws no history",
+    "Hairline admin grids"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 170
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "crossbar"
 }

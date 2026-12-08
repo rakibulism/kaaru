@@ -1,11 +1,34 @@
 {
   "title": "Patchbay",
   "description": "Frosted glass side sheet with 22px corners, inset 12px from the edge: thin 24px title, round hairline close, soft gray fact tiles with status dots, black pill primary.",
-  "useWhen": ["Details behind a number on a light, glassy dashboard", "When the page behind should stay faintly visible"],
-  "avoidWhen": ["Dark interfaces", "Long forms, which need a full page"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "pill", "hairline"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 488, "height": 520 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Details behind a number on a light, glassy dashboard",
+    "When the page behind should stay faintly visible"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms, which need a full page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 488,
+    "height": 520
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "patchbay"
 }

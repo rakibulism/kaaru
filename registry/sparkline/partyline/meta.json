@@ -1,11 +1,32 @@
 {
   "title": "Partyline",
   "description": "A dark list row with the label, a thin green trace that stretches to fill, the latest value and an arrowed change in green or yellow.",
-  "useWhen": ["Stacks of trend rows such as topics or tags", "Dark dashboards with a green accent"],
-  "avoidWhen": ["Light interfaces", "A single sparkline inside a big KPI tile"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "hairline", "green-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 44 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Stacks of trend rows such as topics or tags",
+    "Dark dashboards with a green accent"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "A single sparkline inside a big KPI tile"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 44
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "partyline"
 }

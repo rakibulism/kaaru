@@ -1,11 +1,35 @@
 {
   "title": "Airtime",
   "description": "Dark frosted capsule tab bar with a hairline edge; the active tab's icon sits in a lime pill, badges are small pink counters.",
-  "useWhen": ["Dark consumer phone apps with four or five tabs", "Pairs with the Airtime mobile header"],
-  "avoidWhen": ["Light phone apps", "More than five tabs"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "glass", "ios", "lime-accent"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 72 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Dark consumer phone apps with four or five tabs",
+    "Pairs with the Airtime mobile header"
+  ],
+  "avoidWhen": [
+    "Light phone apps",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "glass",
+      "ios",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 72
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "airtime"
 }

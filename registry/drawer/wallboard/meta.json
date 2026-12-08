@@ -1,11 +1,35 @@
 {
   "title": "Wallboard",
   "description": "White side sheet with 26px corners and a hairline edge, gray stat tiles with shape-coded dots, and capsule actions; a grabber bottom sheet on phones.",
-  "useWhen": ["Details behind a queue, alert or person on a light dashboard", "Two to six headline stats with one next step"],
-  "avoidWhen": ["Long forms", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "capsule", "sheet"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 460, "height": 480 },
+  "useWhen": [
+    "Details behind a queue, alert or person on a light dashboard",
+    "Two to six headline stats with one next step"
+  ],
+  "avoidWhen": [
+    "Long forms",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "capsule",
+      "sheet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 480
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

@@ -1,11 +1,33 @@
 {
   "title": "Partyline",
   "description": "Round-topped stacked columns on a near-black card, green then purple then grays, split by thin card-colored seams, with a frosted hairline tip on hover and a drag-to-scrub reading on touch.",
-  "useWhen": ["Call outcomes or volume split by type over days", "Dark dashboards that reserve green for good outcomes"],
-  "avoidWhen": ["Light interfaces", "More than about forty buckets"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "rounded", "thin-type", "green-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 760, "height": 400 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Call outcomes or volume split by type over days",
+    "Dark dashboards that reserve green for good outcomes"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "More than about forty buckets"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 400
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "partyline"
 }

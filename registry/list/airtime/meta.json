@@ -1,11 +1,35 @@
 {
   "title": "Airtime",
   "description": "A peach, pink and periwinkle gradient card that reads like a receipt: items run down a thin rail, each marked done, failed, live (pulsing lime) or waiting, with its value in a left column.",
-  "useWhen": ["Dark consumer dashboards that need one warm card for what is happening now", "Short feeds of four to six steps or events"],
-  "avoidWhen": ["Serious admin tools where a pastel gradient reads as playful", "Long feeds, where the rail gets tall"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["gradient", "pastel", "timeline", "soft"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 460, "height": 514 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Dark consumer dashboards that need one warm card for what is happening now",
+    "Short feeds of four to six steps or events"
+  ],
+  "avoidWhen": [
+    "Serious admin tools where a pastel gradient reads as playful",
+    "Long feeds, where the rail gets tall"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "gradient",
+      "pastel",
+      "timeline",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 514
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "airtime"
 }

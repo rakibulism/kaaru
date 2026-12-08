@@ -1,11 +1,35 @@
 {
   "title": "Huntgroup score",
   "description": "Lemon-to-mint gradient score card: an uppercase kicker, one huge 88px light number and a 20-by-3 dot matrix whose ink dots are the share reached.",
-  "useWhen": ["A showpiece score such as resolution rate or answer rate", "Light dashboards that can take one bright tile"],
-  "avoidWhen": ["Rows of several scores", "Dark interfaces", "Precise readings, since the matrix rounds to 60 steps"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "gradient", "dot-matrix", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 360, "height": 360 },
-  "fonts": ["Urbanist", "Doto"],
+  "useWhen": [
+    "A showpiece score such as resolution rate or answer rate",
+    "Light dashboards that can take one bright tile"
+  ],
+  "avoidWhen": [
+    "Rows of several scores",
+    "Dark interfaces",
+    "Precise readings, since the matrix rounds to 60 steps"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "gradient",
+      "dot-matrix",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 360
+  },
+  "fonts": [
+    "Urbanist",
+    "Doto"
+  ],
   "source": "huntgroup"
 }

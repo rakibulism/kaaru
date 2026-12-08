@@ -1,11 +1,33 @@
 {
   "title": "Whisper",
   "description": "Borderless white card with big 26px corners on a mist canvas: light 18px title, muted subtitle, and a soft gray pill action in the corner.",
-  "useWhen": ["Light, airy dashboards with generous rounding", "Grids of mixed widgets that should read as calm and quiet"],
-  "avoidWhen": ["Dark interfaces", "Dense admin screens where hairline frames work better"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "rounded", "pill", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 380, "height": 210 },
-  "fonts": ["Figtree"],
+  "useWhen": [
+    "Light, airy dashboards with generous rounding",
+    "Grids of mixed widgets that should read as calm and quiet"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense admin screens where hairline frames work better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "rounded",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 210
+  },
+  "fonts": [
+    "Figtree"
+  ],
   "source": "whisper"
 }

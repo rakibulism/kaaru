@@ -1,11 +1,33 @@
 {
   "title": "Trunkcall",
   "description": "Sage glass tile with a slim 6px ink bar, cream threshold notches, and the reading in big thin type under it.",
-  "useWhen": ["Plan days, included minutes or spend caps on light, warm dashboards", "When the reading matters more than the bar"],
-  "avoidWhen": ["Dark interfaces", "Many meters stacked in a dense list"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "thin-type", "sage"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 360, "height": 130 },
+  "useWhen": [
+    "Plan days, included minutes or spend caps on light, warm dashboards",
+    "When the reading matters more than the bar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many meters stacked in a dense list"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type",
+      "sage"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 130
+  },
   "source": "trunkcall",
-  "fonts": ["Manrope"]
+  "fonts": [
+    "Manrope"
+  ]
 }

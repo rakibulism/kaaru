@@ -1,11 +1,32 @@
 {
   "title": "Hookflash",
   "description": "Plain white card with big 28px corners and no edge, a 19px title over a muted subtitle, and the corner action as a small tinted pill; made for a warm blush canvas.",
-  "useWhen": ["The everyday card on a warm, light dashboard", "Sitting between louder gradient or dark cards"],
-  "avoidWhen": ["Plain white pages, where the card has no edge", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "pill"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 400, "height": 240 },
+  "useWhen": [
+    "The everyday card on a warm, light dashboard",
+    "Sitting between louder gradient or dark cards"
+  ],
+  "avoidWhen": [
+    "Plain white pages, where the card has no edge",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 240
+  },
   "source": "hookflash",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

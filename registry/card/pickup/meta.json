@@ -1,11 +1,32 @@
 {
   "title": "Pickup",
   "description": "Frosted cream glass with 20px corners, a lit white hairline edge and a soft top-left sheen; regular-weight title, gray lede, translucent action.",
-  "useWhen": ["Warm, light dashboards over a soft photo or gradient", "Personal, calm home screens"],
-  "avoidWhen": ["Dark interfaces", "Flat pages with no backdrop to show through the glass"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "warm", "hairline"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 220 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Warm, light dashboards over a soft photo or gradient",
+    "Personal, calm home screens"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Flat pages with no backdrop to show through the glass"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "warm",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 220
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "pickup"
 }

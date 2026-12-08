@@ -1,11 +1,33 @@
 {
   "title": "Trunkcall",
   "description": "Segmented pill track in a faint olive wash; the selected tab sits on a cream pill in bold ink.",
-  "useWhen": ["Date ranges, metrics or status filters on light, soft dashboards", "Short sets of two to six options"],
-  "avoidWhen": ["Dark interfaces", "Many tabs with long labels, where an underline style scales better"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "segmented", "warm"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 560, "height": 48 },
+  "useWhen": [
+    "Date ranges, metrics or status filters on light, soft dashboards",
+    "Short sets of two to six options"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many tabs with long labels, where an underline style scales better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "segmented",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 48
+  },
   "source": "trunkcall",
-  "fonts": ["Manrope"]
+  "fonts": [
+    "Manrope"
+  ]
 }

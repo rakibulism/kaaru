@@ -1,11 +1,34 @@
 {
   "title": "Wallboard",
   "description": "White split-cell KPI with a big light figure, an orange delta capsule and an orange dot-matrix trend underneath.",
-  "useWhen": ["Light wallboard or supervisor dashboards with a row of four to six interval numbers", "When the trend only needs a hint, not an axis"],
-  "avoidWhen": ["Dark interfaces", "When the exact trend values matter"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "borderless", "orange-accent", "dot-matrix", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 240, "height": 170 },
+  "useWhen": [
+    "Light wallboard or supervisor dashboards with a row of four to six interval numbers",
+    "When the trend only needs a hint, not an axis"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When the exact trend values matter"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "borderless",
+      "orange-accent",
+      "dot-matrix",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 170
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

@@ -1,11 +1,33 @@
 {
   "title": "Sidetone",
   "description": "Half dial on a charcoal card: a hatched outer ring, an acid-lime arc with a white marker, an amber goal tick and a bold figure underneath.",
-  "useWhen": ["One score against a goal on a dark dashboard", "Opt-in shares, quality scores, service levels"],
-  "avoidWhen": ["Light interfaces", "Comparing several scores side by side"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "hatched", "lime", "dial"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 320, "height": 300 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "One score against a goal on a dark dashboard",
+    "Opt-in shares, quality scores, service levels"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Comparing several scores side by side"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hatched",
+      "lime",
+      "dial"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 300
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "sidetone"
 }

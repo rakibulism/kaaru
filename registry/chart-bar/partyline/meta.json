@@ -1,11 +1,32 @@
 {
   "title": "Partyline",
   "description": "Dark card of three-column rows, label then a thin 8px bar in a field track then the count; the called-out bar stays green while the rest drop to gray.",
-  "useWhen": ["Distributions or rankings across five to eight bands", "Dark dashboards with a green accent"],
-  "avoidWhen": ["Light interfaces", "Labels longer than about twelve characters"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "rounded", "green-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 380 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Distributions or rankings across five to eight bands",
+    "Dark dashboards with a green accent"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Labels longer than about twelve characters"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "rounded",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 380
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "partyline"
 }

@@ -1,11 +1,33 @@
 {
   "title": "Ratedeck",
   "description": "Rounded tile on a soft blurred wash of sky and peach, a regular-weight 32px figure, the change in ink with an arrow, and hairline trend ticks ending in coral.",
-  "useWhen": ["Rows of four or five business numbers on a light dashboard", "Calm, glassy products where color comes from the background"],
-  "avoidWhen": ["Dark interfaces", "When the delta must be colored green or red to read at a glance"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["soft", "rounded", "ticks", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 280, "height": 170 },
+  "useWhen": [
+    "Rows of four or five business numbers on a light dashboard",
+    "Calm, glassy products where color comes from the background"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When the delta must be colored green or red to read at a glance"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "soft",
+      "rounded",
+      "ticks",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 280,
+    "height": 170
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

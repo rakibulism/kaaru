@@ -1,11 +1,35 @@
 {
   "title": "Dialtone",
   "description": "Floating frosted capsule tab bar on a cool gray canvas; the active tab sits in a solid white pill with ink icon and label.",
-  "useWhen": ["Light phone layouts built from pills and circles", "Apps with four or five top-level tabs"],
-  "avoidWhen": ["Dark phone layouts", "More than five tabs"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "glass", "pill", "ios"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 92 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light phone layouts built from pills and circles",
+    "Apps with four or five top-level tabs"
+  ],
+  "avoidWhen": [
+    "Dark phone layouts",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "glass",
+      "pill",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 92
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "dialtone"
 }

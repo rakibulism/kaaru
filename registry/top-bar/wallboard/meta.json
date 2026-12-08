@@ -1,11 +1,35 @@
 {
   "title": "Wallboard",
   "description": "Light gray frame strip with a black capsule workspace switcher, a quiet capsule search and round white icon buttons.",
-  "useWhen": ["Light dashboards that use a top bar instead of a sidebar", "Capsule-heavy interfaces on a gray frame"],
-  "avoidWhen": ["Dark interfaces", "Products that need many nav items in the bar"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "capsule", "round-buttons", "orange-accent"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1200, "height": 80 },
+  "useWhen": [
+    "Light dashboards that use a top bar instead of a sidebar",
+    "Capsule-heavy interfaces on a gray frame"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Products that need many nav items in the bar"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "capsule",
+      "round-buttons",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 80
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

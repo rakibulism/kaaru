@@ -43,7 +43,7 @@ Every component in Kaaru lives here as `registry/<category>/<variant>/`.
 }
 ```
 
-`source` names the repo the component was ported from. `fonts` names the typeface the look was designed with; components inherit the app's font, so load it in the app to match the original.
+`source` names the project the component was ported from. `fonts` names the typeface the look was designed with; components inherit the app's font, so load it in the app to match the original.
 
 Variants are named after their source project (`sidebar/hookflash`). A second variant from the same project gets a suffix that says what it is (`list/trunkcall-activity`).
 

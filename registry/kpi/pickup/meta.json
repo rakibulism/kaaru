@@ -1,11 +1,35 @@
 {
   "title": "Pickup",
   "description": "A 20px-round tile on a soft blurred sunset wash of orange and amber under a white frost, with an ink label, a 40px light figure and the change in a small glass chip.",
-  "useWhen": ["Warm, personal dashboards with a row of four to six numbers", "When the KPI row should carry the page's color"],
-  "avoidWhen": ["Dark or strictly neutral interfaces", "When the trend shape matters, since it draws no history"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["gradient", "warm", "thin-type", "orange-accent"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 240, "height": 150 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Warm, personal dashboards with a row of four to six numbers",
+    "When the KPI row should carry the page's color"
+  ],
+  "avoidWhen": [
+    "Dark or strictly neutral interfaces",
+    "When the trend shape matters, since it draws no history"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "gradient",
+      "warm",
+      "thin-type",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 150
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "pickup"
 }

@@ -1,11 +1,35 @@
 {
   "title": "Tandem",
   "description": "Gray tile of rows with rounded icon squares (violet for urgent), a small meta line over each title, and values in lime, yellow or violet pills.",
-  "useWhen": ["Light dashboards with a short feed of alerts or things to act on", "Items whose urgency should read at a glance"],
-  "avoidWhen": ["Dark interfaces", "Long feeds where every row needs its own button"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "soft", "hairline"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 460, "height": 521 },
+  "useWhen": [
+    "Light dashboards with a short feed of alerts or things to act on",
+    "Items whose urgency should read at a glance"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long feeds where every row needs its own button"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "soft",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 521
+  },
   "source": "tandem",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

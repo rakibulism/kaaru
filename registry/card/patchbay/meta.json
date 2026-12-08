@@ -1,11 +1,32 @@
 {
   "title": "Patchbay",
   "description": "Frosted white glass panel with 22px corners and a two-tone stacked title (first word ink, the rest gray), hairline capsule action.",
-  "useWhen": ["Light dashboards on a soft tinted or gradient canvas", "Editorial layouts with big thin numbers"],
-  "avoidWhen": ["Dark interfaces", "Flat white pages where the glass edge disappears"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["glass", "pill", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 240 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light dashboards on a soft tinted or gradient canvas",
+    "Editorial layouts with big thin numbers"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Flat white pages where the glass edge disappears"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "glass",
+      "pill",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 240
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "patchbay"
 }

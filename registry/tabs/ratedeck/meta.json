@@ -1,11 +1,32 @@
 {
   "title": "Ratedeck",
   "description": "Pill segmented control on a pale gray-teal track; the chosen tab is a near-white pill in ink with a teal count.",
-  "useWhen": ["Switching views inside a light card or above a table", "Three to six short options"],
-  "avoidWhen": ["Dark surfaces", "Many tabs or long labels"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 480, "height": 60 },
+  "useWhen": [
+    "Switching views inside a light card or above a table",
+    "Three to six short options"
+  ],
+  "avoidWhen": [
+    "Dark surfaces",
+    "Many tabs or long labels"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 60
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

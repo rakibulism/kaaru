@@ -1,11 +1,34 @@
 {
   "title": "Patchbay",
   "description": "Barless top strip on a warm lilac-gray canvas: tight wordmark, round hairline icon buttons with a hot-pink alert dot, and a round photo on lemon.",
-  "useWhen": ["Light dashboards where the header should float on the page with no bar", "Products with a soft, editorial pill language"],
-  "avoidWhen": ["Dark interfaces", "Apps that need a visible search field in the header"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "hairline"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1200, "height": 80 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light dashboards where the header should float on the page with no bar",
+    "Products with a soft, editorial pill language"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Apps that need a visible search field in the header"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 80
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "patchbay"
 }

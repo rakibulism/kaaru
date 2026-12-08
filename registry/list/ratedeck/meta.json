@@ -1,11 +1,35 @@
 {
   "title": "Ratedeck",
   "description": "Paper card of alert rows, each led by a 40px round icon badge that turns solid coral when urgent, with a medium title and a muted detail line.",
-  "useWhen": ["A needs-attention column beside a chart", "Alerts where one or two urgent items must stand out"],
-  "avoidWhen": ["Dark interfaces", "Long feeds where 40px badges take too much room"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "hairline", "coral"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 440, "height": 594 },
+  "useWhen": [
+    "A needs-attention column beside a chart",
+    "Alerts where one or two urgent items must stand out"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long feeds where 40px badges take too much room"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "hairline",
+      "coral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 440,
+    "height": 594
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

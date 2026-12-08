@@ -1,11 +1,34 @@
 {
   "title": "Sidetone",
   "description": "Charcoal card of rounded pill shortcuts, each with a round knob icon, a bold label and a gray hint.",
-  "useWhen": ["Dark admin dashboards with four to eight common jobs", "A full-width strip at the bottom of an overview"],
-  "avoidWhen": ["Light interfaces", "Actions that need long explanations"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "pill", "round"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 900, "height": 200 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Dark admin dashboards with four to eight common jobs",
+    "A full-width strip at the bottom of an overview"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Actions that need long explanations"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "round"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 200
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "sidetone"
 }

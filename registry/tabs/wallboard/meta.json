@@ -1,11 +1,32 @@
 {
   "title": "Wallboard",
   "description": "Capsule track on a light gray field; the chosen tab is a solid near-black capsule with white text.",
-  "useWhen": ["Light dashboards built from capsule controls", "Range or status switches above a card"],
-  "avoidWhen": ["Dark cards, where the black capsule loses contrast", "More than six tabs"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "capsule", "segmented"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 560, "height": 60 },
+  "useWhen": [
+    "Light dashboards built from capsule controls",
+    "Range or status switches above a card"
+  ],
+  "avoidWhen": [
+    "Dark cards, where the black capsule loses contrast",
+    "More than six tabs"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "capsule",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 60
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

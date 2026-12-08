@@ -1,11 +1,33 @@
 {
   "title": "Keepalive",
   "description": "White tile with a huge light figure, a lime or rose delta pill, and the trend as a row of thin pill columns with the latest in black.",
-  "useWhen": ["Light dashboards with a strip of three or four headline numbers", "When the period's shape matters more than exact points"],
-  "avoidWhen": ["Dark interfaces", "Very narrow tiles, where the 54px figure crowds the label"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "thin-type", "lime-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 320, "height": 210 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light dashboards with a strip of three or four headline numbers",
+    "When the period's shape matters more than exact points"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very narrow tiles, where the 54px figure crowds the label"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 320,
+    "height": 210
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "keepalive"
 }

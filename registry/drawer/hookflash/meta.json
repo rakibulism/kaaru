@@ -1,11 +1,35 @@
 {
   "title": "Hookflash",
   "description": "Frosted blush sheet floating 12px off the edge with 28px corners (an iOS bottom sheet with grabber on phones); rows on one white tile with small status pills and a burnt-black primary pill.",
-  "useWhen": ["Details behind a number on a warm, gradient-backed dashboard", "Short forms or fact lists that open from a card"],
-  "avoidWhen": ["Dark interfaces", "Long multi-step flows that need a full page"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "glass", "pill"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 520, "height": 600 },
+  "useWhen": [
+    "Details behind a number on a warm, gradient-backed dashboard",
+    "Short forms or fact lists that open from a card"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long multi-step flows that need a full page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "glass",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 600
+  },
   "source": "hookflash",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

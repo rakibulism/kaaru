@@ -1,11 +1,38 @@
 {
   "title": "Hookflash",
   "description": "Warm blush sidebar under a coral and gold aura: the first four items are big rounded tiles (the active one burnt black), the rest frosted glass pill rows, with a dark capsule of round buttons at the foot.",
-  "useWhen": ["Bold, warm admin dashboards that should feel like a consumer app", "Products with four main sections plus a few secondary ones"],
-  "avoidWhen": ["Dark interfaces", "Dense tools with ten or more nav items", "Calm, editorial products"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "gradient", "glass", "tiles", "pill"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 256, "height": 660 },
+  "useWhen": [
+    "Bold, warm admin dashboards that should feel like a consumer app",
+    "Products with four main sections plus a few secondary ones"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense tools with ten or more nav items",
+    "Calm, editorial products"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "gradient",
+      "glass",
+      "tiles",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 256,
+    "height": 660
+  },
   "source": "hookflash",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

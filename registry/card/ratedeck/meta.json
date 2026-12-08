@@ -1,11 +1,33 @@
 {
   "title": "Ratedeck",
   "description": "Near-white paper card with a 22px radius, a medium 16px title over a muted subtitle, and an outlined pill action.",
-  "useWhen": ["Light dashboards on a cool gray-teal canvas", "Grids of mixed widgets that should read as soft paper sheets"],
-  "avoidWhen": ["Dark interfaces", "Dense admin screens where a 22px radius wastes room"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "pill", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 220 },
+  "useWhen": [
+    "Light dashboards on a cool gray-teal canvas",
+    "Grids of mixed widgets that should read as soft paper sheets"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense admin screens where a 22px radius wastes room"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 220
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

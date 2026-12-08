@@ -1,11 +1,34 @@
 {
   "title": "Busylamp",
   "description": "Big bold two-tone title (first word ink, the rest gray) under a mono uppercase kicker, with pill buttons on the right.",
-  "useWhen": ["Light dashboards on a gray canvas", "Overview pages that open with a confident, friendly title"],
-  "avoidWhen": ["Dark interfaces", "Dense tool pages where the title should stay small"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "two-tone", "geometric"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 1100, "height": 150 },
-  "fonts": ["Urbanist", "Geist Mono"],
+  "useWhen": [
+    "Light dashboards on a gray canvas",
+    "Overview pages that open with a confident, friendly title"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense tool pages where the title should stay small"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "two-tone",
+      "geometric"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 150
+  },
+  "fonts": [
+    "Urbanist",
+    "Geist Mono"
+  ],
   "source": "busylamp"
 }

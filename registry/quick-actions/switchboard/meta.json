@@ -1,11 +1,34 @@
 {
   "title": "Switchboard",
   "description": "Dark glass card of pill shortcuts, each with a round deep-black icon well ringed by a dashed outline; on phones they become a swipe row of round tiles.",
-  "useWhen": ["Dark consoles with four to eight common tasks", "Shift tools where actions should look like hardware buttons"],
-  "avoidWhen": ["Light interfaces", "One or two actions, which belong in the page header"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["pill", "glass", "console"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 900, "height": 190 },
-  "fonts": ["Lexend"],
+  "useWhen": [
+    "Dark consoles with four to eight common tasks",
+    "Shift tools where actions should look like hardware buttons"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "One or two actions, which belong in the page header"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "pill",
+      "glass",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 190
+  },
+  "fonts": [
+    "Lexend"
+  ],
   "source": "switchboard"
 }

@@ -1,11 +1,34 @@
 {
   "title": "Sidetone",
   "description": "Black iOS nav bar with a charcoal pill action and a round photo, over a 34px bold large title and a gray date line.",
-  "useWhen": ["Dark phone screens that open on an overview", "Pairing with the Sidetone tab bar"],
-  "avoidWhen": ["Light interfaces", "Screens that need a back button or search in the bar"],
-  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "ios", "large-title"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 140 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Dark phone screens that open on an overview",
+    "Pairing with the Sidetone tab bar"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Screens that need a back button or search in the bar"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "ios",
+      "large-title"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 140
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "sidetone"
 }

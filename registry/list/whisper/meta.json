@@ -1,11 +1,35 @@
 {
   "title": "Whisper",
   "description": "A quiet feed on a white card: hairlines between items, a small glyph circle and meta line over each title, and only urgent items earn sky-blue color. Each row can be dismissed.",
-  "useWhen": ["A needs-attention feed on a light dashboard", "Mixed alerts where only one or two are urgent"],
-  "avoidWhen": ["Dark interfaces", "Long logs that need sorting or paging"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "hairline", "pill", "cool"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 420, "height": 673 },
-  "fonts": ["Figtree"],
+  "useWhen": [
+    "A needs-attention feed on a light dashboard",
+    "Mixed alerts where only one or two are urgent"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long logs that need sorting or paging"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "hairline",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 673
+  },
+  "fonts": [
+    "Figtree"
+  ],
   "source": "whisper"
 }

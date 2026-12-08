@@ -1,11 +1,32 @@
 {
   "title": "Hookflash",
   "description": "A slim 6px pill track with a solid burnt-ink fill and 2px notch marks, the reading in bold above and the caption muted below.",
-  "useWhen": ["Usage against a limit inside warm light cards", "Several meters stacked in one card"],
-  "avoidWhen": ["Dark surfaces", "When the meter is the hero of the card and should be big"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "warm", "pill"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 340, "height": 80 },
+  "useWhen": [
+    "Usage against a limit inside warm light cards",
+    "Several meters stacked in one card"
+  ],
+  "avoidWhen": [
+    "Dark surfaces",
+    "When the meter is the hero of the card and should be big"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "warm",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 340,
+    "height": 80
+  },
   "source": "hookflash",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

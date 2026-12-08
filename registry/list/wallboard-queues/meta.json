@@ -1,11 +1,35 @@
 {
   "title": "Wallboard queues",
   "description": "Stacked gray tickets, darker down the stack and notched where they meet, inside a near-black card with a soft green corner tint.",
-  "useWhen": ["A handful of queues, lines or teams side by side with one figure each", "A light dashboard that wants one dark, tactile block"],
-  "avoidWhen": ["Long text in the meta line (it truncates)", "More than six items"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "tickets", "corner-gradient", "status-shapes"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 520, "height": 480 },
+  "useWhen": [
+    "A handful of queues, lines or teams side by side with one figure each",
+    "A light dashboard that wants one dark, tactile block"
+  ],
+  "avoidWhen": [
+    "Long text in the meta line (it truncates)",
+    "More than six items"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "tickets",
+      "corner-gradient",
+      "status-shapes"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 480
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

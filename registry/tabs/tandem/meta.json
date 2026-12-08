@@ -1,11 +1,33 @@
 {
   "title": "Tandem",
   "description": "Segmented capsule with a hairline outline; the selected choice is a solid ink pill with white text.",
-  "useWhen": ["Light dashboards that switch a period, a metric or a side", "Pages that already use round pill buttons"],
-  "avoidWhen": ["Dark interfaces", "More than six choices, or long labels"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "hairline", "segmented"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 520, "height": 56 },
+  "useWhen": [
+    "Light dashboards that switch a period, a metric or a side",
+    "Pages that already use round pill buttons"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than six choices, or long labels"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "hairline",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 56
+  },
   "source": "tandem",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

@@ -1,11 +1,33 @@
 {
   "title": "Partyline",
   "description": "A raised near-black 22px-round tile with the label and reading, a thin 6px green meter that turns yellow past 80%, hairline tick marks and a thin gray note.",
-  "useWhen": ["Credits, seats or minutes against an allowance in a dark card", "Small meters tucked under other stats"],
-  "avoidWhen": ["Light interfaces", "When the meter must be read from across the room"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "rounded", "thin-type", "green-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 380, "height": 110 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Credits, seats or minutes against an allowance in a dark card",
+    "Small meters tucked under other stats"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "When the meter must be read from across the room"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 110
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "partyline"
 }

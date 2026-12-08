@@ -1,11 +1,32 @@
 {
   "title": "Keepalive",
   "description": "Share of a whole as a 100-dot field on a black card: filled lime, hollow lime and hollow coral dots under a giant light figure. Hover a legend item to light its dots.",
-  "useWhen": ["Light dashboards that want one dark stat card", "Quality or outcome splits where 'one dot is one percent' reads instantly"],
-  "avoidWhen": ["Parts under 1%, which round to no dots", "Pages that already lean on several dark cards"],
-  "tags": { "theme": "dark", "density": "roomy", "style": ["flat", "dot-matrix", "lime-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 360 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light dashboards that want one dark stat card",
+    "Quality or outcome splits where 'one dot is one percent' reads instantly"
+  ],
+  "avoidWhen": [
+    "Parts under 1%, which round to no dots",
+    "Pages that already lean on several dark cards"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "dot-matrix",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 360
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "keepalive"
 }

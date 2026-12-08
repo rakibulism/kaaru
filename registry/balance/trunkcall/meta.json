@@ -1,11 +1,35 @@
 {
   "title": "Trunkcall",
   "description": "Soft lime wallet card with a huge thin balance and raised currency sign, an ink spend bar, a clock runway line and an auto top-up tile.",
-  "useWhen": ["Consumer prepaid wallets where the balance is the hero of the page", "Light, warm dashboards that can carry one bright card"],
-  "avoidWhen": ["Dark interfaces", "Pages that already have a loud accent card"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "thin-type", "lime"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 400, "height": 440 },
+  "useWhen": [
+    "Consumer prepaid wallets where the balance is the hero of the page",
+    "Light, warm dashboards that can carry one bright card"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Pages that already have a loud accent card"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "thin-type",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 440
+  },
   "source": "trunkcall",
-  "fonts": ["Manrope"]
+  "fonts": [
+    "Manrope"
+  ]
 }

@@ -1,11 +1,33 @@
 {
   "title": "Ratedeck",
   "description": "A ruler of 48 hairline ticks filled in ink up to the value, with taller coral ticks at thresholds.",
-  "useWhen": ["Margin against target, load against capacity, credit used", "Light cards where a solid bar would feel heavy"],
-  "avoidWhen": ["Dark interfaces", "Very narrow slots under 160px"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "ticks", "ink", "coral"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 360, "height": 100 },
+  "useWhen": [
+    "Margin against target, load against capacity, credit used",
+    "Light cards where a solid bar would feel heavy"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Very narrow slots under 160px"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "ticks",
+      "ink",
+      "coral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 100
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

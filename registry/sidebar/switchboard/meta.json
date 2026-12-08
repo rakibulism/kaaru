@@ -1,11 +1,34 @@
 {
   "title": "Switchboard",
   "description": "Dark 80px icon rail of round buttons on a near-black ground; the current page is a raised gray pill, labels show on hover.",
-  "useWhen": ["Dense dark consoles where the content needs every pixel", "Apps with up to about ten sections people learn by icon"],
-  "avoidWhen": ["Light interfaces", "Products where new users need to read nav labels"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["rail", "icon-only", "console"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 80, "height": 620 },
-  "fonts": ["Lexend"],
+  "useWhen": [
+    "Dense dark consoles where the content needs every pixel",
+    "Apps with up to about ten sections people learn by icon"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Products where new users need to read nav labels"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "rail",
+      "icon-only",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 80,
+    "height": 620
+  },
+  "fonts": [
+    "Lexend"
+  ],
   "source": "switchboard"
 }

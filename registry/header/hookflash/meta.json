@@ -1,11 +1,35 @@
 {
   "title": "Hookflash",
   "description": "Hero-sized thin title (up to 84px) with the workspace as a white pill and flame chevron, tinted coral chips for secondary actions and a burnt-black primary pill with its icon in a round white chip.",
-  "useWhen": ["Overview pages that open with a big, confident title", "Warm, gradient-backed dashboards"],
-  "avoidWhen": ["Dense tool pages where the title should stay small", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "warm", "thin-type", "pill"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 900, "height": 260 },
+  "useWhen": [
+    "Overview pages that open with a big, confident title",
+    "Warm, gradient-backed dashboards"
+  ],
+  "avoidWhen": [
+    "Dense tool pages where the title should stay small",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "thin-type",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 260
+  },
   "source": "hookflash",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

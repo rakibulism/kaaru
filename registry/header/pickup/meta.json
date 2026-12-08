@@ -1,11 +1,33 @@
 {
   "title": "Pickup",
   "description": "A warm cream header with a small gray date line, a 56px light title and translucent white 12px-round controls beside one deep navy action.",
-  "useWhen": ["Personal home pages that open with a greeting", "Warm, light dashboards with one strong action"],
-  "avoidWhen": ["Dark interfaces", "Dense admin pages where the title should be small"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "thin-type", "warm", "translucent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 1100, "height": 230 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Personal home pages that open with a greeting",
+    "Warm, light dashboards with one strong action"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense admin pages where the title should be small"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "warm",
+      "translucent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 230
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "pickup"
 }

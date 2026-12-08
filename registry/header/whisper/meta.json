@@ -1,11 +1,33 @@
 {
   "title": "Whisper",
   "description": "A huge, light 76px title under a quiet breadcrumb, with the subtitle in a frosted pill beside a breathing green dot and one sky-blue primary pill.",
-  "useWhen": ["Overview pages that should open with a calm, editorial title", "Live dashboards where the subtitle reads as a status"],
-  "avoidWhen": ["Dense tools where vertical space is scarce", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "thin-type", "pill", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 1200, "height": 140 },
-  "fonts": ["Figtree"],
+  "useWhen": [
+    "Overview pages that should open with a calm, editorial title",
+    "Live dashboards where the subtitle reads as a status"
+  ],
+  "avoidWhen": [
+    "Dense tools where vertical space is scarce",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1200,
+    "height": 140
+  },
+  "fonts": [
+    "Figtree"
+  ],
   "source": "whisper"
 }

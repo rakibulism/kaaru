@@ -1,11 +1,33 @@
 {
   "title": "Dialtone",
   "description": "Horizontal bar list in an off-white card: 6px rounded tracks, soft gray fills, and the called-out bar in near-black ink.",
-  "useWhen": ["Ranking a handful of categories, like spend by product or calls by day", "Light dashboards that prefer reading values over reading axes"],
-  "avoidWhen": ["More than about ten categories", "Values over time, where a column or line chart reads better", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "borderless", "monochrome"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 380, "height": 300 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Ranking a handful of categories, like spend by product or calls by day",
+    "Light dashboards that prefer reading values over reading axes"
+  ],
+  "avoidWhen": [
+    "More than about ten categories",
+    "Values over time, where a column or line chart reads better",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "borderless",
+      "monochrome"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 300
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "dialtone"
 }

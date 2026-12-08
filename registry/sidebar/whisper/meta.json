@@ -1,11 +1,35 @@
 {
   "title": "Whisper",
   "description": "A 76px icon rail on a mist canvas, no panel: the current item is a midnight circle with a sky-blue dot on its shoulder, and every name shows in a midnight pill tooltip on hover or focus.",
-  "useWhen": ["Dashboards that want the most room for content", "Products with five to eight sections whose icons are easy to tell apart"],
-  "avoidWhen": ["Navigation people need to read at a glance", "Long or nested menus"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "rail", "pill", "cool"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 76, "height": 620 },
-  "fonts": ["Figtree"],
+  "useWhen": [
+    "Dashboards that want the most room for content",
+    "Products with five to eight sections whose icons are easy to tell apart"
+  ],
+  "avoidWhen": [
+    "Navigation people need to read at a glance",
+    "Long or nested menus"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "rail",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 76,
+    "height": 620
+  },
+  "fonts": [
+    "Figtree"
+  ],
   "source": "whisper"
 }

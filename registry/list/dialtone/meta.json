@@ -1,11 +1,35 @@
 {
   "title": "Dialtone",
   "description": "Needs-attention list in an off-white card: a small status chip column (solid red for urgent, soft gray for the rest) beside a title and a light two-line detail.",
-  "useWhen": ["Short feeds of alerts or to-dos that each need a decision", "Light dashboards with hairline-divided rows"],
-  "avoidWhen": ["Long scrolling feeds", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "borderless", "hairline", "chip"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 400, "height": 559 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Short feeds of alerts or to-dos that each need a decision",
+    "Light dashboards with hairline-divided rows"
+  ],
+  "avoidWhen": [
+    "Long scrolling feeds",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "borderless",
+      "hairline",
+      "chip"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 559
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "dialtone"
 }

@@ -1,11 +1,36 @@
 {
   "title": "Busylamp",
   "description": "Off-white rounded side panel (a bottom sheet with a grabber on phones): mono kicker, two-tone title, a grid of soft gray stat tiles with status lamps, and pill buttons in the footer.",
-  "useWhen": ["Light dashboards where a number opens its details", "Detail panels with four to six headline stats"],
-  "avoidWhen": ["Dark interfaces", "Long forms, which need a full page"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "two-tone", "lamps"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 480, "height": 500 },
-  "fonts": ["Urbanist", "Geist Mono"],
+  "useWhen": [
+    "Light dashboards where a number opens its details",
+    "Detail panels with four to six headline stats"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long forms, which need a full page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "two-tone",
+      "lamps"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 500
+  },
+  "fonts": [
+    "Urbanist",
+    "Geist Mono"
+  ],
   "source": "busylamp"
 }

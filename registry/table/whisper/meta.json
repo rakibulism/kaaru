@@ -1,11 +1,33 @@
 {
   "title": "Whisper",
   "description": "Every row is a soft gray pill floating on a white card, split by 6px of air instead of lines; status reads as a tinted pill with its dot.",
-  "useWhen": ["Short tables of five to ten rows on a light dashboard", "Rows people scan one at a time, like queues or lines"],
-  "avoidWhen": ["Dark interfaces", "Large data grids with many columns or sorting"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "rounded", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 760, "height": 470 },
-  "fonts": ["Figtree"],
+  "useWhen": [
+    "Short tables of five to ten rows on a light dashboard",
+    "Rows people scan one at a time, like queues or lines"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Large data grids with many columns or sorting"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "rounded",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 470
+  },
+  "fonts": [
+    "Figtree"
+  ],
   "source": "whisper"
 }

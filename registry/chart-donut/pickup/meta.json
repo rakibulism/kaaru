@@ -1,11 +1,33 @@
 {
   "title": "Pickup",
   "description": "A thin 9px half-arc split into orange, amber, stone and sand parts with hairline gaps, on frosted cream glass, the total set large and light inside it and a two-column legend below.",
-  "useWhen": ["How a day or a total splits into two to six parts", "Warm, light dashboards where a full ring feels heavy"],
-  "avoidWhen": ["Dark interfaces", "Parts too small to see on a thin arc"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "hairline", "warm", "orange-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 400, "height": 380 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "How a day or a total splits into two to six parts",
+    "Warm, light dashboards where a full ring feels heavy"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Parts too small to see on a thin arc"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "hairline",
+      "warm",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 380
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "pickup"
 }

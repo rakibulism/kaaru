@@ -1,11 +1,33 @@
 {
   "title": "Wallboard",
   "description": "Roomy 60px hairline rows on a borderless white card, a medium-weight first column and status as a teal, amber, orange or violet dot.",
-  "useWhen": ["Team or call lists on a light wallboard", "Five to ten rows that should stay easy to scan from a distance"],
-  "avoidWhen": ["Dense data tables with many columns", "Dark interfaces"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "hairline", "borderless", "status-dots"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 760, "height": 500 },
+  "useWhen": [
+    "Team or call lists on a light wallboard",
+    "Five to ten rows that should stay easy to scan from a distance"
+  ],
+  "avoidWhen": [
+    "Dense data tables with many columns",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "hairline",
+      "borderless",
+      "status-dots"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 500
+  },
   "source": "wallboard",
-  "fonts": ["Inter Tight"]
+  "fonts": [
+    "Inter Tight"
+  ]
 }

@@ -1,11 +1,32 @@
 {
   "title": "Patchbay",
   "description": "Boxless KPI: white pill chip label, a giant thin number with a small raised unit, gray caption, arrow delta and a black hairline sparkline.",
-  "useWhen": ["A row of four to six headline numbers on a tinted canvas", "Editorial dashboards that avoid boxes"],
-  "avoidWhen": ["Dark interfaces", "Plain white pages where the white chip disappears"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 220, "height": 150 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "A row of four to six headline numbers on a tinted canvas",
+    "Editorial dashboards that avoid boxes"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Plain white pages where the white chip disappears"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 220,
+    "height": 150
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "patchbay"
 }

@@ -1,11 +1,34 @@
 {
   "title": "Sidetone",
   "description": "Floating frosted charcoal capsule with five tabs; the active icon sits in an acid-lime pill above its label.",
-  "useWhen": ["Dark phone apps with four or five top-level sections", "Pairing with the Sidetone rail on desktop"],
-  "avoidWhen": ["Light interfaces", "More than five tabs"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["frosted", "capsule", "lime"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 72 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Dark phone apps with four or five top-level sections",
+    "Pairing with the Sidetone rail on desktop"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "frosted",
+      "capsule",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 72
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "sidetone"
 }

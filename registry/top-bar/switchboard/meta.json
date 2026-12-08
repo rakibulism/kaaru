@@ -1,11 +1,34 @@
 {
   "title": "Switchboard",
   "description": "Pills and round buttons straight on a near-black canvas: a workspace pill with a green live dot, an outlined search pill and gray icon circles.",
-  "useWhen": ["Dark live-monitoring consoles", "Top strips that should stay quiet next to busy data"],
-  "avoidWhen": ["Light interfaces", "Bars that need many text links"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["pill", "round", "console"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1100, "height": 72 },
-  "fonts": ["Lexend"],
+  "useWhen": [
+    "Dark live-monitoring consoles",
+    "Top strips that should stay quiet next to busy data"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Bars that need many text links"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "pill",
+      "round",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 72
+  },
+  "fonts": [
+    "Lexend"
+  ],
   "source": "switchboard"
 }

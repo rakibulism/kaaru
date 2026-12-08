@@ -1,11 +1,32 @@
 {
   "title": "Crossbar",
   "description": "White panel with 32px corners, a 18px medium title over a gray lede, and a gray pill action. No borders, no shadows.",
-  "useWhen": ["Dashboards on a dark charcoal page where cards are bright islands", "Friendly, very round layouts"],
-  "avoidWhen": ["Dense, hairline-bordered admin grids", "All-dark interfaces"],
-  "tags": { "theme": "light", "density": "roomy", "style": ["flat", "pill", "rounded"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 220 },
-  "fonts": ["Outfit"],
+  "useWhen": [
+    "Dashboards on a dark charcoal page where cards are bright islands",
+    "Friendly, very round layouts"
+  ],
+  "avoidWhen": [
+    "Dense, hairline-bordered admin grids",
+    "All-dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 220
+  },
+  "fonts": [
+    "Outfit"
+  ],
   "source": "crossbar"
 }

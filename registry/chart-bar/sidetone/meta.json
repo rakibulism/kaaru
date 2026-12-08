@@ -1,11 +1,33 @@
 {
   "title": "Sidetone",
   "description": "Horizontal bar list on a charcoal card: a pill track hatched in olive gray, an acid-lime fill for the called-out row and plain figures on the right.",
-  "useWhen": ["Comparing sites, queues or weekdays on a dark dashboard", "Five to ten categories with long labels"],
-  "avoidWhen": ["Light interfaces", "Time series, where vertical bars read better"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "hatched", "lime", "pill"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 330 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Comparing sites, queues or weekdays on a dark dashboard",
+    "Five to ten categories with long labels"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Time series, where vertical bars read better"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hatched",
+      "lime",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 330
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "sidetone"
 }

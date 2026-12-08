@@ -1,11 +1,35 @@
 {
   "title": "Tandem",
   "description": "iOS-style phone header on a pale lavender canvas: two-pill mark, gray capsule action, round photo and a large thin 40px title.",
-  "useWhen": ["Light phone apps with pill-shaped controls", "Phone screens that open with a large title"],
-  "avoidWhen": ["Dark phone apps", "Screens that need a back button and centered compact title"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "ios", "thin-type"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 150 },
+  "useWhen": [
+    "Light phone apps with pill-shaped controls",
+    "Phone screens that open with a large title"
+  ],
+  "avoidWhen": [
+    "Dark phone apps",
+    "Screens that need a back button and centered compact title"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "ios",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 150
+  },
   "source": "tandem",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

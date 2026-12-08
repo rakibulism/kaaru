@@ -1,11 +1,33 @@
 {
   "title": "Trunkcall",
   "description": "Soft sage glass card with a 24px radius, a medium 15px title over a muted lede, and a quiet pill action.",
-  "useWhen": ["Warm, light consumer dashboards with a calm, outdoorsy feel", "Grids of rounded cards with generous radius"],
-  "avoidWhen": ["Dark interfaces", "Dense admin consoles that need hairline-boxed cards"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "warm", "sage"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 220 },
+  "useWhen": [
+    "Warm, light consumer dashboards with a calm, outdoorsy feel",
+    "Grids of rounded cards with generous radius"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Dense admin consoles that need hairline-boxed cards"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "warm",
+      "sage"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 220
+  },
   "source": "trunkcall",
-  "fonts": ["Manrope"]
+  "fonts": [
+    "Manrope"
+  ]
 }

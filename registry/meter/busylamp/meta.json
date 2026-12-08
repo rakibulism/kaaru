@@ -1,11 +1,32 @@
 {
   "title": "Busylamp",
   "description": "A row of 40 small rounded ticks lit in ink up to the value, amber past the first alert mark, with taller outlined ticks at each mark.",
-  "useWhen": ["Light dashboards showing usage against a plan or a service level", "When thresholds should be visible on the bar itself"],
-  "avoidWhen": ["Dark interfaces", "Values that need fine precision, since 40 ticks round to 2.5%"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "tick-meter", "geometric"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 420, "height": 130 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light dashboards showing usage against a plan or a service level",
+    "When thresholds should be visible on the bar itself"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Values that need fine precision, since 40 ticks round to 2.5%"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "tick-meter",
+      "geometric"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 420,
+    "height": 130
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "busylamp"
 }

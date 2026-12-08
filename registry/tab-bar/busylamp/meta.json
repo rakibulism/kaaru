@@ -1,11 +1,35 @@
 {
   "title": "Busylamp",
   "description": "Floating frosted capsule tab bar; the active tab becomes a solid ink pill, badges are small lime counters.",
-  "useWhen": ["Light phone apps with four or five tabs", "Pairs with the Busylamp sidebar on desktop"],
-  "avoidWhen": ["Dark phone apps", "More than five tabs"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "frosted", "ios"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 72 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light phone apps with four or five tabs",
+    "Pairs with the Busylamp sidebar on desktop"
+  ],
+  "avoidWhen": [
+    "Dark phone apps",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "frosted",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 72
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "busylamp"
 }

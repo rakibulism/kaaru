@@ -1,11 +1,34 @@
 {
   "title": "Huntgroup",
   "description": "iOS large-title phone header on a cool light-gray ground: round photo left, a solid black round plus button right, a 34px title over a muted context line.",
-  "useWhen": ["Light phone layouts with one primary create action", "Pairing with a dark capsule tab bar"],
-  "avoidWhen": ["Dark phone layouts", "Screens whose main action needs a text label"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "round", "ios"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 390, "height": 150 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light phone layouts with one primary create action",
+    "Pairing with a dark capsule tab bar"
+  ],
+  "avoidWhen": [
+    "Dark phone layouts",
+    "Screens whose main action needs a text label"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "round",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 150
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "huntgroup"
 }

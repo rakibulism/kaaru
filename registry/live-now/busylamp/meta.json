@@ -1,11 +1,34 @@
 {
   "title": "Busylamp",
   "description": "A frosted capsule of status lamps: each reading gets a small lit dot (green, amber, rose or an empty ring) beside its label and value.",
-  "useWhen": ["Light dashboards that need system or queue status in one line", "Status that reads as on, warning or off more than as a trend"],
-  "avoidWhen": ["Dark interfaces", "Readings where the trend line matters, since this strip draws no trace"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "pill", "frosted", "lamps"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 1000, "height": 68 },
-  "fonts": ["Urbanist", "Geist Mono"],
+  "useWhen": [
+    "Light dashboards that need system or queue status in one line",
+    "Status that reads as on, warning or off more than as a trend"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Readings where the trend line matters, since this strip draws no trace"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "pill",
+      "frosted",
+      "lamps"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 1000,
+    "height": 68
+  },
+  "fonts": [
+    "Urbanist",
+    "Geist Mono"
+  ],
   "source": "busylamp"
 }

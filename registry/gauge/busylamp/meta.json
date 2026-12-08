@@ -1,11 +1,33 @@
 {
   "title": "Busylamp",
   "description": "Near-black card with a thick lime half-ring, a dotted outer scale that lights up to the score, and the reading in light dot-matrix numerals.",
-  "useWhen": ["A dark band of money or quality cards at the foot of a light dashboard", "One share or score that should feel like an instrument"],
-  "avoidWhen": ["All-light pages with no dark section", "Scores with letters, since the dot numerals draw digits only"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "dot-matrix", "lime-accent", "instrument"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 380, "height": 330 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "A dark band of money or quality cards at the foot of a light dashboard",
+    "One share or score that should feel like an instrument"
+  ],
+  "avoidWhen": [
+    "All-light pages with no dark section",
+    "Scores with letters, since the dot numerals draw digits only"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "dot-matrix",
+      "lime-accent",
+      "instrument"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 380,
+    "height": 330
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "busylamp"
 }

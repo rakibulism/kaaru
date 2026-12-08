@@ -1,11 +1,35 @@
 {
   "title": "Busylamp",
   "description": "Near-black money card: the balance drawn in light dot-matrix numerals, an amber lamp on the runway line, a lime tick meter that turns amber past 75%, and lime and charcoal pill buttons.",
-  "useWhen": ["A dark band of billing cards at the foot of a light dashboard", "Prepaid credit where the cap and the pace both matter"],
-  "avoidWhen": ["All-light pages with no dark section", "Balances in currencies written with letters, since the dot numerals draw digits and $ only"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "dot-matrix", "tick-meter", "lime-accent"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 400, "height": 420 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "A dark band of billing cards at the foot of a light dashboard",
+    "Prepaid credit where the cap and the pace both matter"
+  ],
+  "avoidWhen": [
+    "All-light pages with no dark section",
+    "Balances in currencies written with letters, since the dot numerals draw digits and $ only"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "dot-matrix",
+      "tick-meter",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 400,
+    "height": 420
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "busylamp"
 }

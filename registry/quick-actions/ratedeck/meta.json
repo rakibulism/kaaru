@@ -1,11 +1,35 @@
 {
   "title": "Ratedeck",
   "description": "Row of soft paper tiles with 22px corners, each led by a solid teal icon circle, with the job, a muted detail and an out arrow.",
-  "useWhen": ["The shortcuts row at the foot of a light dashboard", "Three or four jobs admins start most"],
-  "avoidWhen": ["Dark interfaces", "Long menus of more than six actions"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "rounded", "teal", "pill"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
-  "preview": { "width": 1100, "height": 200 },
+  "useWhen": [
+    "The shortcuts row at the foot of a light dashboard",
+    "Three or four jobs admins start most"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long menus of more than six actions"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "rounded",
+      "teal",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 200
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

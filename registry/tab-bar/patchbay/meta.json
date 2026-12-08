@@ -1,11 +1,33 @@
 {
   "title": "Patchbay",
   "description": "Floating frosted capsule tab bar; the current tab is a slightly wider solid black pill, the rest gray icon-over-label.",
-  "useWhen": ["Light phone apps with four or five tabs", "Interfaces built on pill shapes"],
-  "avoidWhen": ["Dark apps", "More than five tabs"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["glass", "pill", "ios"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
-  "preview": { "width": 390, "height": 80 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light phone apps with four or five tabs",
+    "Interfaces built on pill shapes"
+  ],
+  "avoidWhen": [
+    "Dark apps",
+    "More than five tabs"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "ios"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 80
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "patchbay"
 }

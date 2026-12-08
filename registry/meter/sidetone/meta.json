@@ -1,11 +1,33 @@
 {
   "title": "Sidetone",
   "description": "Pill target bar: an acid-lime fill over an olive-gray hatched remainder, amber threshold ticks and the reading in gray on the right.",
-  "useWhen": ["Devices online, minutes used or seats taken on a dark dashboard", "Stacks of two or three meters in one card"],
-  "avoidWhen": ["Light interfaces", "Values that can exceed the limit by a lot"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["flat", "hatched", "lime", "pill"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 360, "height": 100 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Devices online, minutes used or seats taken on a dark dashboard",
+    "Stacks of two or three meters in one card"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Values that can exceed the limit by a lot"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hatched",
+      "lime",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 100
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "sidetone"
 }

@@ -1,11 +1,32 @@
 {
   "title": "Ratedeck",
   "description": "Hairline tick trend in faint gray-teal beside its figure, the latest tick green when the move is good and coral when it isn't.",
-  "useWhen": ["Inside light tiles and table rows", "When a quieter, rhythmic trend reads better than a line"],
-  "avoidWhen": ["Dark surfaces", "Trends where the exact curve shape matters"],
-  "tags": { "theme": "light", "density": "compact", "style": ["flat", "ticks", "cool"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 300, "height": 56 },
+  "useWhen": [
+    "Inside light tiles and table rows",
+    "When a quieter, rhythmic trend reads better than a line"
+  ],
+  "avoidWhen": [
+    "Dark surfaces",
+    "Trends where the exact curve shape matters"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "ticks",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 300,
+    "height": 56
+  },
   "source": "ratedeck",
-  "fonts": ["Urbanist"]
+  "fonts": [
+    "Urbanist"
+  ]
 }

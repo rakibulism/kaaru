@@ -1,11 +1,32 @@
 {
   "title": "Switchboard",
   "description": "Dark dot-matrix heatmap: each cell is a round lamp whose size and green step grow with its value; on phones the grid turns on its side so hours run down the screen.",
-  "useWhen": ["Dark staffing views of calls by day and hour", "Grids up to about 7 by 14 cells"],
-  "avoidWhen": ["Light interfaces", "Grids where small value differences matter"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["dot-matrix", "console", "lamp"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 640, "height": 330 },
-  "fonts": ["Lexend"],
+  "useWhen": [
+    "Dark staffing views of calls by day and hour",
+    "Grids up to about 7 by 14 cells"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Grids where small value differences matter"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "dot-matrix",
+      "console",
+      "lamp"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 330
+  },
+  "fonts": [
+    "Lexend"
+  ],
   "source": "switchboard"
 }

@@ -1,11 +1,33 @@
 {
   "title": "Keepalive",
   "description": "A frosted white pill tray with a hairline edge; the active tab grows into a black pill with icon and label, the rest stay icon over label.",
-  "useWhen": ["Light phone layouts with four or five tabs", "Apps where the current tab should read at a glance"],
-  "avoidWhen": ["Dark interfaces", "More than five tabs, where the labels get clipped"],
-  "tags": { "theme": "light", "density": "comfortable", "style": ["frosted", "pill", "hairline"] },
-  "dependencies": ["@stylexjs/stylex", "@hugeicons/react"],
-  "preview": { "width": 390, "height": 72 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Light phone layouts with four or five tabs",
+    "Apps where the current tab should read at a glance"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than five tabs, where the labels get clipped"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "frosted",
+      "pill",
+      "hairline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react"
+  ],
+  "preview": {
+    "width": 390,
+    "height": 72
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "keepalive"
 }

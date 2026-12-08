@@ -1,11 +1,32 @@
 {
   "title": "Switchboard",
   "description": "Console instrument dial on a raised moss-gray tile: a 240-degree ring of ticks lit green up to the value (red when below target), a white notch at the target and a thin reading in the middle.",
-  "useWhen": ["Dark consoles with one headline score such as service level or call quality", "When the target matters as much as the value"],
-  "avoidWhen": ["Light interfaces", "Several scores side by side, where meters read faster"],
-  "tags": { "theme": "dark", "density": "compact", "style": ["instrument", "console", "ticks"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 240, "height": 300 },
-  "fonts": ["Lexend"],
+  "useWhen": [
+    "Dark consoles with one headline score such as service level or call quality",
+    "When the target matters as much as the value"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Several scores side by side, where meters read faster"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "compact",
+    "style": [
+      "instrument",
+      "console",
+      "ticks"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 300
+  },
+  "fonts": [
+    "Lexend"
+  ],
   "source": "switchboard"
 }

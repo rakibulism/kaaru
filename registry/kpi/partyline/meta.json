@@ -1,11 +1,33 @@
 {
   "title": "Partyline",
   "description": "Dark 22px-round stat tile with a gray label, a 44px thin figure followed by a small green or yellow tick, and an arrowed change beside the comparison.",
-  "useWhen": ["Rows of four to six headline numbers on a dark page", "Scoreboard-like stats where the figure dominates"],
-  "avoidWhen": ["Light interfaces", "When the trend shape matters, since it draws no history"],
-  "tags": { "theme": "dark", "density": "comfortable", "style": ["flat", "thin-type", "rounded", "green-accent"] },
-  "dependencies": ["@stylexjs/stylex"],
-  "preview": { "width": 240, "height": 168 },
-  "fonts": ["Urbanist"],
+  "useWhen": [
+    "Rows of four to six headline numbers on a dark page",
+    "Scoreboard-like stats where the figure dominates"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "When the trend shape matters, since it draws no history"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "thin-type",
+      "rounded",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 240,
+    "height": 168
+  },
+  "fonts": [
+    "Urbanist"
+  ],
   "source": "partyline"
 }
