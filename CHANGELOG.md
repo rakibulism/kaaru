@@ -9,6 +9,8 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### Unreleased
 
+### 0.2.1 · 2026-12-09
+
 - The npm package links to its source, now public at https://github.com/rakibulism/kaaru, with an issues link for bug reports.
 
 ### 0.2.0 · 2026-12-05
