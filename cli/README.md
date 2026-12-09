@@ -4,7 +4,7 @@ Add Kaaru components to your project with one command.
 
 Kaaru is a component library for AI agents. Each part of an interface (sidebar, top bar, KPI tile, table, gauge, heatmap and 18 more categories) comes in many looks that all take the same props. An agent, or you, picks the look that fits and copies it in. Swapping one look for another never touches your data.
 
-Browse every component: **https://kaaru-components-lib.vercel.app**
+Browse every component: **https://kaaru-components-lib.vercel.app** · Source: [github.com/rakibulism/kaaru](https://github.com/rakibulism/kaaru)
 
 ## Use
 

@@ -29,6 +29,14 @@
     "cli"
   ],
   "homepage": "https://kaaru-components-lib.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rakibulism/kaaru.git",
+    "directory": "cli"
+  },
+  "bugs": {
+    "url": "https://github.com/rakibulism/kaaru/issues"
+  },
   "publishConfig": {
     "access": "public"
   }
