@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "One wrapping row above a list, closed by a hairline: a white search pill, small segmented controls on a faint blue tray for short choices, pill selects with a drawn caret for longer ones, and a muted count at the far end.",
+  "useWhen": [
+    "Work queues and lists on a light page that filter by owner, urgency or source",
+    "Mixed filter sets where some have two or three choices and others many"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than four filters, which wrap into several rows"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "pill", "segmented"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 60 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

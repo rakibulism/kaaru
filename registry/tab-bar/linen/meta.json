@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "The native iOS tab bar on translucent white with a half-pixel hairline: 23px icons over small gray labels, the current tab in deep blue, and counts in a small blue pill.",
+  "useWhen": [
+    "Phone screens of a light operations app with four or five main pages",
+    "Products that should feel like a native iOS app on phones"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than five destinations"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "ios", "translucent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 64 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

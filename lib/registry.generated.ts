@@ -6,6 +6,7 @@ import Ex_sidebar_busylamp from "@/registry/sidebar/busylamp/example"
 import Ex_sidebar_crossbar from "@/registry/sidebar/crossbar/example"
 import Ex_sidebar_dialtone from "@/registry/sidebar/dialtone/example"
 import Ex_sidebar_hookflash from "@/registry/sidebar/hookflash/example"
+import Ex_sidebar_linen from "@/registry/sidebar/linen/example"
 import Ex_sidebar_loopback from "@/registry/sidebar/loopback/example"
 import Ex_sidebar_multiplex from "@/registry/sidebar/multiplex/example"
 import Ex_sidebar_offhook from "@/registry/sidebar/offhook/example"
@@ -21,6 +22,7 @@ import Ex_top_bar_dialtone from "@/registry/top-bar/dialtone/example"
 import Ex_top_bar_hookflash from "@/registry/top-bar/hookflash/example"
 import Ex_top_bar_huntgroup from "@/registry/top-bar/huntgroup/example"
 import Ex_top_bar_keepalive from "@/registry/top-bar/keepalive/example"
+import Ex_top_bar_linen from "@/registry/top-bar/linen/example"
 import Ex_top_bar_loopback from "@/registry/top-bar/loopback/example"
 import Ex_top_bar_multiplex from "@/registry/top-bar/multiplex/example"
 import Ex_top_bar_offhook from "@/registry/top-bar/offhook/example"
@@ -43,6 +45,7 @@ import Ex_header_dialtone from "@/registry/header/dialtone/example"
 import Ex_header_hookflash from "@/registry/header/hookflash/example"
 import Ex_header_huntgroup from "@/registry/header/huntgroup/example"
 import Ex_header_keepalive from "@/registry/header/keepalive/example"
+import Ex_header_linen from "@/registry/header/linen/example"
 import Ex_header_loopback from "@/registry/header/loopback/example"
 import Ex_header_multiplex from "@/registry/header/multiplex/example"
 import Ex_header_offhook from "@/registry/header/offhook/example"
@@ -65,6 +68,7 @@ import Ex_card_dialtone from "@/registry/card/dialtone/example"
 import Ex_card_hookflash from "@/registry/card/hookflash/example"
 import Ex_card_huntgroup from "@/registry/card/huntgroup/example"
 import Ex_card_keepalive from "@/registry/card/keepalive/example"
+import Ex_card_linen from "@/registry/card/linen/example"
 import Ex_card_loopback from "@/registry/card/loopback/example"
 import Ex_card_multiplex from "@/registry/card/multiplex/example"
 import Ex_card_offhook from "@/registry/card/offhook/example"
@@ -86,6 +90,7 @@ import Ex_drawer_crossbar from "@/registry/drawer/crossbar/example"
 import Ex_drawer_hookflash from "@/registry/drawer/hookflash/example"
 import Ex_drawer_huntgroup from "@/registry/drawer/huntgroup/example"
 import Ex_drawer_keepalive from "@/registry/drawer/keepalive/example"
+import Ex_drawer_linen from "@/registry/drawer/linen/example"
 import Ex_drawer_loopback from "@/registry/drawer/loopback/example"
 import Ex_drawer_multiplex from "@/registry/drawer/multiplex/example"
 import Ex_drawer_offhook from "@/registry/drawer/offhook/example"
@@ -107,6 +112,7 @@ import Ex_mobile_header_dialtone from "@/registry/mobile-header/dialtone/example
 import Ex_mobile_header_hookflash from "@/registry/mobile-header/hookflash/example"
 import Ex_mobile_header_huntgroup from "@/registry/mobile-header/huntgroup/example"
 import Ex_mobile_header_keepalive from "@/registry/mobile-header/keepalive/example"
+import Ex_mobile_header_linen from "@/registry/mobile-header/linen/example"
 import Ex_mobile_header_multiplex from "@/registry/mobile-header/multiplex/example"
 import Ex_mobile_header_offhook from "@/registry/mobile-header/offhook/example"
 import Ex_mobile_header_partyline from "@/registry/mobile-header/partyline/example"
@@ -123,6 +129,7 @@ import Ex_tab_bar_dialtone from "@/registry/tab-bar/dialtone/example"
 import Ex_tab_bar_hookflash from "@/registry/tab-bar/hookflash/example"
 import Ex_tab_bar_huntgroup from "@/registry/tab-bar/huntgroup/example"
 import Ex_tab_bar_keepalive from "@/registry/tab-bar/keepalive/example"
+import Ex_tab_bar_linen from "@/registry/tab-bar/linen/example"
 import Ex_tab_bar_multiplex from "@/registry/tab-bar/multiplex/example"
 import Ex_tab_bar_offhook from "@/registry/tab-bar/offhook/example"
 import Ex_tab_bar_partyline from "@/registry/tab-bar/partyline/example"
@@ -139,6 +146,7 @@ import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
 import Ex_tabs_hookflash from "@/registry/tabs/hookflash/example"
 import Ex_tabs_huntgroup from "@/registry/tabs/huntgroup/example"
 import Ex_tabs_keepalive from "@/registry/tabs/keepalive/example"
+import Ex_tabs_linen from "@/registry/tabs/linen/example"
 import Ex_tabs_offhook from "@/registry/tabs/offhook/example"
 import Ex_tabs_partyline from "@/registry/tabs/partyline/example"
 import Ex_tabs_pickup from "@/registry/tabs/pickup/example"
@@ -150,6 +158,7 @@ import Ex_tabs_tandem from "@/registry/tabs/tandem/example"
 import Ex_tabs_trunkcall from "@/registry/tabs/trunkcall/example"
 import Ex_tabs_wallboard from "@/registry/tabs/wallboard/example"
 import Ex_filter_bar_keepalive from "@/registry/filter-bar/keepalive/example"
+import Ex_filter_bar_linen from "@/registry/filter-bar/linen/example"
 import Ex_quick_actions_airtime from "@/registry/quick-actions/airtime/example"
 import Ex_quick_actions_backhaul from "@/registry/quick-actions/backhaul/example"
 import Ex_quick_actions_busylamp from "@/registry/quick-actions/busylamp/example"
@@ -158,6 +167,7 @@ import Ex_quick_actions_dialtone from "@/registry/quick-actions/dialtone/example
 import Ex_quick_actions_hookflash from "@/registry/quick-actions/hookflash/example"
 import Ex_quick_actions_huntgroup from "@/registry/quick-actions/huntgroup/example"
 import Ex_quick_actions_keepalive from "@/registry/quick-actions/keepalive/example"
+import Ex_quick_actions_linen from "@/registry/quick-actions/linen/example"
 import Ex_quick_actions_loopback from "@/registry/quick-actions/loopback/example"
 import Ex_quick_actions_multiplex from "@/registry/quick-actions/multiplex/example"
 import Ex_quick_actions_offhook from "@/registry/quick-actions/offhook/example"
@@ -176,6 +186,7 @@ import Ex_kpi_dialtone from "@/registry/kpi/dialtone/example"
 import Ex_kpi_hookflash from "@/registry/kpi/hookflash/example"
 import Ex_kpi_huntgroup from "@/registry/kpi/huntgroup/example"
 import Ex_kpi_keepalive from "@/registry/kpi/keepalive/example"
+import Ex_kpi_linen from "@/registry/kpi/linen/example"
 import Ex_kpi_loopback from "@/registry/kpi/loopback/example"
 import Ex_kpi_multiplex from "@/registry/kpi/multiplex/example"
 import Ex_kpi_offhook from "@/registry/kpi/offhook/example"
@@ -194,6 +205,7 @@ import Ex_live_now_busylamp from "@/registry/live-now/busylamp/example"
 import Ex_live_now_crossbar from "@/registry/live-now/crossbar/example"
 import Ex_live_now_dialtone from "@/registry/live-now/dialtone/example"
 import Ex_live_now_hookflash from "@/registry/live-now/hookflash/example"
+import Ex_live_now_linen from "@/registry/live-now/linen/example"
 import Ex_live_now_multiplex from "@/registry/live-now/multiplex/example"
 import Ex_live_now_patchbay from "@/registry/live-now/patchbay/example"
 import Ex_live_now_pickup from "@/registry/live-now/pickup/example"
@@ -209,6 +221,7 @@ import Ex_balance_crossbar from "@/registry/balance/crossbar/example"
 import Ex_balance_dialtone from "@/registry/balance/dialtone/example"
 import Ex_balance_hookflash from "@/registry/balance/hookflash/example"
 import Ex_balance_keepalive from "@/registry/balance/keepalive/example"
+import Ex_balance_linen from "@/registry/balance/linen/example"
 import Ex_balance_loopback from "@/registry/balance/loopback/example"
 import Ex_balance_multiplex from "@/registry/balance/multiplex/example"
 import Ex_balance_offhook from "@/registry/balance/offhook/example"
@@ -223,6 +236,7 @@ import Ex_table_crossbar from "@/registry/table/crossbar/example"
 import Ex_table_dialtone from "@/registry/table/dialtone/example"
 import Ex_table_hookflash from "@/registry/table/hookflash/example"
 import Ex_table_huntgroup from "@/registry/table/huntgroup/example"
+import Ex_table_linen from "@/registry/table/linen/example"
 import Ex_table_loopback from "@/registry/table/loopback/example"
 import Ex_table_multiplex from "@/registry/table/multiplex/example"
 import Ex_table_offhook from "@/registry/table/offhook/example"
@@ -246,6 +260,7 @@ import Ex_list_huntgroup from "@/registry/list/huntgroup/example"
 import Ex_list_huntgroup_status from "@/registry/list/huntgroup-status/example"
 import Ex_list_keepalive from "@/registry/list/keepalive/example"
 import Ex_list_keepalive_changes from "@/registry/list/keepalive-changes/example"
+import Ex_list_linen from "@/registry/list/linen/example"
 import Ex_list_loopback from "@/registry/list/loopback/example"
 import Ex_list_multiplex from "@/registry/list/multiplex/example"
 import Ex_list_offhook from "@/registry/list/offhook/example"
@@ -265,14 +280,18 @@ import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
 import Ex_chart_line_dialtone from "@/registry/chart-line/dialtone/example"
+import Ex_chart_line_linen from "@/registry/chart-line/linen/example"
 import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
 import Ex_chart_line_wallboard from "@/registry/chart-line/wallboard/example"
+import Ex_chart_area_linen from "@/registry/chart-area/linen/example"
 import Ex_chart_bar_airtime from "@/registry/chart-bar/airtime/example"
 import Ex_chart_bar_backhaul from "@/registry/chart-bar/backhaul/example"
 import Ex_chart_bar_busylamp from "@/registry/chart-bar/busylamp/example"
 import Ex_chart_bar_crossbar from "@/registry/chart-bar/crossbar/example"
 import Ex_chart_bar_dialtone from "@/registry/chart-bar/dialtone/example"
 import Ex_chart_bar_keepalive from "@/registry/chart-bar/keepalive/example"
+import Ex_chart_bar_linen from "@/registry/chart-bar/linen/example"
+import Ex_chart_bar_linen_columns from "@/registry/chart-bar/linen-columns/example"
 import Ex_chart_bar_offhook from "@/registry/chart-bar/offhook/example"
 import Ex_chart_bar_partyline from "@/registry/chart-bar/partyline/example"
 import Ex_chart_bar_pickup from "@/registry/chart-bar/pickup/example"
@@ -289,6 +308,7 @@ import Ex_chart_stacked_crossbar from "@/registry/chart-stacked/crossbar/example
 import Ex_chart_stacked_hookflash from "@/registry/chart-stacked/hookflash/example"
 import Ex_chart_stacked_huntgroup from "@/registry/chart-stacked/huntgroup/example"
 import Ex_chart_stacked_keepalive from "@/registry/chart-stacked/keepalive/example"
+import Ex_chart_stacked_linen from "@/registry/chart-stacked/linen/example"
 import Ex_chart_stacked_loopback from "@/registry/chart-stacked/loopback/example"
 import Ex_chart_stacked_multiplex from "@/registry/chart-stacked/multiplex/example"
 import Ex_chart_stacked_offhook from "@/registry/chart-stacked/offhook/example"
@@ -338,6 +358,7 @@ import Ex_meter_dialtone from "@/registry/meter/dialtone/example"
 import Ex_meter_hookflash from "@/registry/meter/hookflash/example"
 import Ex_meter_huntgroup from "@/registry/meter/huntgroup/example"
 import Ex_meter_keepalive from "@/registry/meter/keepalive/example"
+import Ex_meter_linen from "@/registry/meter/linen/example"
 import Ex_meter_loopback from "@/registry/meter/loopback/example"
 import Ex_meter_multiplex from "@/registry/meter/multiplex/example"
 import Ex_meter_offhook from "@/registry/meter/offhook/example"
@@ -354,6 +375,7 @@ import Ex_meter_whisper from "@/registry/meter/whisper/example"
 import Ex_sparkline_backhaul from "@/registry/sparkline/backhaul/example"
 import Ex_sparkline_hookflash from "@/registry/sparkline/hookflash/example"
 import Ex_sparkline_keepalive from "@/registry/sparkline/keepalive/example"
+import Ex_sparkline_linen from "@/registry/sparkline/linen/example"
 import Ex_sparkline_multiplex from "@/registry/sparkline/multiplex/example"
 import Ex_sparkline_partyline from "@/registry/sparkline/partyline/example"
 import Ex_sparkline_patchbay from "@/registry/sparkline/patchbay/example"
@@ -364,6 +386,8 @@ import Ex_sparkline_tandem from "@/registry/sparkline/tandem/example"
 import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
+import Ex_dialog_linen from "@/registry/dialog/linen/example"
+import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
 import Ex_empty_state_sidetone from "@/registry/empty-state/sidetone/example"
 
 export type VariantTags = { theme: "light" | "dark"; density: string; style?: string[] }
@@ -405,6 +429,7 @@ export const categories: Category[] = [
       "sidebar/crossbar",
       "sidebar/dialtone",
       "sidebar/hookflash",
+      "sidebar/linen",
       "sidebar/loopback",
       "sidebar/multiplex",
       "sidebar/offhook",
@@ -429,6 +454,7 @@ export const categories: Category[] = [
       "top-bar/hookflash",
       "top-bar/huntgroup",
       "top-bar/keepalive",
+      "top-bar/linen",
       "top-bar/loopback",
       "top-bar/multiplex",
       "top-bar/offhook",
@@ -460,6 +486,7 @@ export const categories: Category[] = [
       "header/hookflash",
       "header/huntgroup",
       "header/keepalive",
+      "header/linen",
       "header/loopback",
       "header/multiplex",
       "header/offhook",
@@ -491,6 +518,7 @@ export const categories: Category[] = [
       "card/hookflash",
       "card/huntgroup",
       "card/keepalive",
+      "card/linen",
       "card/loopback",
       "card/multiplex",
       "card/offhook",
@@ -521,6 +549,7 @@ export const categories: Category[] = [
       "drawer/hookflash",
       "drawer/huntgroup",
       "drawer/keepalive",
+      "drawer/linen",
       "drawer/loopback",
       "drawer/multiplex",
       "drawer/offhook",
@@ -551,6 +580,7 @@ export const categories: Category[] = [
       "mobile-header/hookflash",
       "mobile-header/huntgroup",
       "mobile-header/keepalive",
+      "mobile-header/linen",
       "mobile-header/multiplex",
       "mobile-header/offhook",
       "mobile-header/partyline",
@@ -576,6 +606,7 @@ export const categories: Category[] = [
       "tab-bar/hookflash",
       "tab-bar/huntgroup",
       "tab-bar/keepalive",
+      "tab-bar/linen",
       "tab-bar/multiplex",
       "tab-bar/offhook",
       "tab-bar/partyline",
@@ -601,6 +632,7 @@ export const categories: Category[] = [
       "tabs/hookflash",
       "tabs/huntgroup",
       "tabs/keepalive",
+      "tabs/linen",
       "tabs/offhook",
       "tabs/partyline",
       "tabs/pickup",
@@ -620,7 +652,8 @@ export const categories: Category[] = [
     "description": "Search plus a few filters above a table or list.",
     "props": "export type FilterOption = { value: string; label: string }\nexport type Filter = { id: string; label: string; options: FilterOption[] }\n\nexport type FilterValues = { query: string } & Record<string, string>\n\nexport type FilterBarProps = {\n  searchPlaceholder: string\n  filters: Filter[]\n  values: FilterValues\n  onChange: (values: FilterValues) => void\n  resultCount?: number\n}",
     "variants": [
-      "filter-bar/keepalive"
+      "filter-bar/keepalive",
+      "filter-bar/linen"
     ]
   },
   {
@@ -638,6 +671,7 @@ export const categories: Category[] = [
       "quick-actions/hookflash",
       "quick-actions/huntgroup",
       "quick-actions/keepalive",
+      "quick-actions/linen",
       "quick-actions/loopback",
       "quick-actions/multiplex",
       "quick-actions/offhook",
@@ -665,6 +699,7 @@ export const categories: Category[] = [
       "kpi/hookflash",
       "kpi/huntgroup",
       "kpi/keepalive",
+      "kpi/linen",
       "kpi/loopback",
       "kpi/multiplex",
       "kpi/offhook",
@@ -692,6 +727,7 @@ export const categories: Category[] = [
       "live-now/crossbar",
       "live-now/dialtone",
       "live-now/hookflash",
+      "live-now/linen",
       "live-now/multiplex",
       "live-now/patchbay",
       "live-now/pickup",
@@ -716,6 +752,7 @@ export const categories: Category[] = [
       "balance/dialtone",
       "balance/hookflash",
       "balance/keepalive",
+      "balance/linen",
       "balance/loopback",
       "balance/multiplex",
       "balance/offhook",
@@ -739,6 +776,7 @@ export const categories: Category[] = [
       "table/dialtone",
       "table/hookflash",
       "table/huntgroup",
+      "table/linen",
       "table/loopback",
       "table/multiplex",
       "table/offhook",
@@ -771,6 +809,7 @@ export const categories: Category[] = [
       "list/huntgroup-status",
       "list/keepalive",
       "list/keepalive-changes",
+      "list/linen",
       "list/loopback",
       "list/multiplex",
       "list/offhook",
@@ -799,8 +838,19 @@ export const categories: Category[] = [
     "props": "export type LineSeries = { id: string; label: string; values: number[] }\n\nexport type LineChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: LineSeries[]\n  unit?: string\n  /** A one-line takeaway shown with the chart. */\n  insight?: string\n}",
     "variants": [
       "chart-line/dialtone",
+      "chart-line/linen",
       "chart-line/tandem",
       "chart-line/wallboard"
+    ]
+  },
+  {
+    "id": "chart-area",
+    "title": "Area charts",
+    "group": "Charts",
+    "description": "Volume over time, one or two series.",
+    "props": "export type AreaSeries = { id: string; label: string; values: number[] }\n\nexport type AreaChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: AreaSeries[]\n  unit?: string\n  total?: string\n}",
+    "variants": [
+      "chart-area/linen"
     ]
   },
   {
@@ -816,6 +866,8 @@ export const categories: Category[] = [
       "chart-bar/crossbar",
       "chart-bar/dialtone",
       "chart-bar/keepalive",
+      "chart-bar/linen",
+      "chart-bar/linen-columns",
       "chart-bar/offhook",
       "chart-bar/partyline",
       "chart-bar/pickup",
@@ -841,6 +893,7 @@ export const categories: Category[] = [
       "chart-stacked/hookflash",
       "chart-stacked/huntgroup",
       "chart-stacked/keepalive",
+      "chart-stacked/linen",
       "chart-stacked/loopback",
       "chart-stacked/multiplex",
       "chart-stacked/offhook",
@@ -935,6 +988,7 @@ export const categories: Category[] = [
       "meter/hookflash",
       "meter/huntgroup",
       "meter/keepalive",
+      "meter/linen",
       "meter/loopback",
       "meter/multiplex",
       "meter/offhook",
@@ -960,6 +1014,7 @@ export const categories: Category[] = [
       "sparkline/backhaul",
       "sparkline/hookflash",
       "sparkline/keepalive",
+      "sparkline/linen",
       "sparkline/multiplex",
       "sparkline/partyline",
       "sparkline/patchbay",
@@ -973,12 +1028,23 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "dialog",
+    "title": "Dialogs",
+    "group": "Feedback",
+    "description": "Confirm a decision before it happens.",
+    "props": "export type DialogProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel: string\n  cancelLabel?: string\n  tone?: \"default\" | \"critical\"\n  onConfirm?: () => void\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "variants": [
+      "dialog/linen"
+    ]
+  },
+  {
     "id": "empty-state",
     "title": "Empty states",
     "group": "Feedback",
     "description": "What to show, and what to do next, when there is nothing yet.",
     "props": "export type EmptyStateProps = {\n  icon: IconSvgElement\n  title: string\n  description: string\n  action?: string\n  secondaryAction?: string\n  onAction?: () => void\n  onSecondaryAction?: () => void\n}",
     "variants": [
+      "empty-state/linen",
       "empty-state/sidetone"
     ]
   }
@@ -1176,6 +1242,44 @@ export const variants: Variant[] = [
     "source": "hookflash",
     "fonts": [
       "Urbanist"
+    ]
+  },
+  {
+    "id": "sidebar/linen",
+    "category": "sidebar",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A quiet sidebar with no surface of its own on a soft gray frame: muted 32px rows, the current page lifted onto white with a hairline, faint counts at the row end, a filled profile tile at the foot, and a toggle that folds it to a 60px icon rail.",
+    "useWhen": [
+      "Light operations dashboards where the page sits in its own white container beside the nav",
+      "Navigation with live counts next to each page"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Brands that need a colored nav surface"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "collapsible"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 228,
+      "height": 640
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
     ]
   },
   {
@@ -1743,6 +1847,44 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
+  },
+  {
+    "id": "top-bar/linen",
+    "category": "top-bar",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A plain white 54px bar on one hairline: workspace name, section links with a short blue bar under the current one, small outlined pill tools with a dot for news, and the person's role beside their photo.",
+    "useWhen": [
+      "Portals and light dashboards whose main navigation lives at the top",
+      "Outside users who see a few pages and no sidebar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Products with more than six or seven top sections"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 54
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "top-bar/loopback",
@@ -2572,6 +2714,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "header/linen",
+    "category": "header",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "The top of a white page under a soft blue glow from both corners: a quiet slash-separated breadcrumb, a 24px title with one muted line, and pill actions with the primary filled in deep blue.",
+    "useWhen": [
+      "Light operations pages that sit in a white container beside a quiet sidebar",
+      "Pages that need a trail back to their workspace"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Marketing pages that need a large hero"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "wash",
+        "pill",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 149
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "header/loopback",
     "category": "header",
     "slug": "loopback",
@@ -3373,6 +3553,41 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "card/linen",
+    "category": "card",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white card on one soft hairline with 16px corners and roomy padding: a 16px medium title over a faint subtitle, and the corner action as an underlined text button instead of a box.",
+    "useWhen": [
+      "Light operations dashboards built on a 12-column grid of quiet cards",
+      "Cards holding small figure tiles, tables or lists"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Brands that want filled or tinted card surfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 230
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "card/loopback",
     "category": "card",
     "slug": "loopback",
@@ -4141,6 +4356,44 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
+  },
+  {
+    "id": "drawer/linen",
+    "category": "drawer",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A plain white side panel the full height of the window with one hairline on its inner edge (a bottom sheet with a grabber and 26px corners on phones); facts sit on soft hairlines with state shown by chip fill, hatching and outline, and a deep blue primary pill closes the footer.",
+    "useWhen": [
+      "Details and decisions behind a row in a light operations app",
+      "Short forms such as a reason and a note before an action"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long multi-step flows that need a full page"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "sheet"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 476
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "drawer/loopback",
@@ -4937,6 +5190,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "mobile-header/linen",
+    "category": "mobile-header",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that picks up the small title once the large one scrolls away, a quiet gray action pill, the person's photo, and a 32px large title with one muted line.",
+    "useWhen": [
+      "Light phone screens of an operations app that should feel native on iOS",
+      "Pages that scroll, where the title needs to stay in view"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Screens that need a search field in the header"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "ios",
+        "translucent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 130
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "mobile-header/multiplex",
     "category": "mobile-header",
     "slug": "multiplex",
@@ -5536,6 +5827,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "tab-bar/linen",
+    "category": "tab-bar",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "The native iOS tab bar on translucent white with a half-pixel hairline: 23px icons over small gray labels, the current tab in deep blue, and counts in a small blue pill.",
+    "useWhen": [
+      "Phone screens of a light operations app with four or five main pages",
+      "Products that should feel like a native iOS app on phones"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than five destinations"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "ios",
+        "translucent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 390,
+      "height": 64
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "tab-bar/multiplex",
     "category": "tab-bar",
     "slug": "multiplex",
@@ -6125,6 +6454,41 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "tabs/linen",
+    "category": "tabs",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A segmented control on a faint blue tray with a 3px inset; the chosen tab lifts onto white with a blue-tinted hairline instead of a shadow, and counts sit faint after each label.",
+    "useWhen": [
+      "Switching between two to five views of one list on a light page",
+      "Compact filters such as mine or everyone's, or urgency levels"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long labels or many tabs, which scroll sideways"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 36
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "tabs/offhook",
     "category": "tabs",
     "slug": "offhook",
@@ -6515,6 +6879,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "filter-bar/linen",
+    "category": "filter-bar",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "One wrapping row above a list, closed by a hairline: a white search pill, small segmented controls on a faint blue tray for short choices, pill selects with a drawn caret for longer ones, and a muted count at the far end.",
+    "useWhen": [
+      "Work queues and lists on a light page that filter by owner, urgency or source",
+      "Mixed filter sets where some have two or three choices and others many"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than four filters, which wrap into several rows"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 1100,
+      "height": 60
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "quick-actions/airtime",
     "category": "quick-actions",
     "slug": "airtime",
@@ -6813,6 +7215,44 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
+  },
+  {
+    "id": "quick-actions/linen",
+    "category": "quick-actions",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white hairline card holding a faint blue tray inset 8px from its edge; each shortcut is a white row on a soft hairline with a bare muted icon, a label over a quiet line, and a faint chevron.",
+    "useWhen": [
+      "Light dashboards that list a handful of common next steps",
+      "Shortcuts that each need a short line of context"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than six actions, where a grid reads faster"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "tray",
+        "list"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 330
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "quick-actions/loopback",
@@ -7483,6 +7923,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "kpi/linen",
+    "category": "kpi",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, a blue trace ending in a dot, and the change told by arrow and weight instead of green or red.",
+    "useWhen": [
+      "Light, calm dashboards where a row of tiles sits on a tray or wash",
+      "Metrics where better or worse should not shout"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Tiles that must flag good and bad at a glance by color"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "tile"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 280,
+      "height": 166
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "kpi/loopback",
     "category": "kpi",
     "slug": "loopback",
@@ -8137,6 +8615,42 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "live-now/linen",
+    "category": "live-now",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "White figure tiles on a soft blue tray inside a white card: caption, firm number, then a thin blue meter against its limit or a short trace. Urgent tiles wear fine hatching, ones to watch a light blue tint.",
+    "useWhen": [
+      "The one bright band on a calm light page, for numbers changing right now",
+      "Live counts that sit against a limit"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Pages that already have a colorful hero"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "tray",
+        "tiles"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 760,
+      "height": 261
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "live-now/multiplex",
     "category": "live-now",
     "slug": "multiplex",
@@ -8686,6 +9200,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "balance/linen",
+    "category": "balance",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Balance as a firm figure in a white tile with its runway sentence and a thin blue bar, top-up rules as label and value rows on soft hairlines, spend against the cap as a second bar, and a deep-blue pill with an underlined text alternative.",
+    "useWhen": [
+      "Light billing and wallet cards that need to read calm",
+      "When the runway matters more than the number"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Tight spaces under about 280px wide"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 380,
+      "height": 531
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "balance/loopback",
     "category": "balance",
     "slug": "loopback",
@@ -9198,6 +9750,44 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "huntgroup"
+  },
+  {
+    "id": "table/linen",
+    "category": "table",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white card with the table running edge to edge: sentence-case column names on one hairline, roomy rows on softer hairlines, tabular numbers, and status in one chip shape: hatched for now, light blue for soon, gray for later, a tick for done.",
+    "useWhen": [
+      "Light operations tables where status must stay calm and colorless",
+      "Records with a few numbers and one state column"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Tables that need sorting or row selection"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "chips"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 760,
+      "height": 442
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "table/loopback",
@@ -10044,6 +10634,45 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "list/linen",
+    "category": "list",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "White rows on a soft blue tray set 8px inside a white card: the item and a quiet line of what is at stake, its figure in one chip shape (hatched for now, light blue for soon, gray for later) and a small pill for the row's own action.",
+    "useWhen": [
+      "Needs-attention feeds on light, calm dashboards",
+      "Lists where each row has one clear action"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Long lists of dozens of rows"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "tray",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 560,
+      "height": 636
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "list/loopback",
     "category": "list",
     "slug": "loopback",
@@ -10754,6 +11383,42 @@ export const variants: Variant[] = [
     "source": "dialtone"
   },
   {
+    "id": "chart-line/linen",
+    "category": "chart-line",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Blue, clay and light-blue lines on a quiet frame: soft gridlines, the middle level labelled in ink, a faint wash under the lead series and a dot on the latest point. Hover or arrow keys drop a dashed rule and a small white card.",
+    "useWhen": [
+      "Light dashboards showing one to three series over time",
+      "Pages that pair a chart with calm white surfaces"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Charts where the y axis needs many ticks"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "tooltip"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 720,
+      "height": 392
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "chart-line/tandem",
     "category": "chart-line",
     "slug": "tandem",
@@ -10824,6 +11489,42 @@ export const variants: Variant[] = [
     "source": "wallboard",
     "fonts": [
       "Inter Tight"
+    ]
+  },
+  {
+    "id": "chart-area/linen",
+    "category": "chart-area",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Two areas from a zero floor: blue in front and clay behind, each a line over a soft wash of its own color, the total set firm in the header, and a dashed rule with a small white card on hover or arrow keys.",
+    "useWhen": [
+      "Light dashboards comparing two volumes over time",
+      "When the total matters as much as the shape"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than two series, where the washes muddy"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "tooltip"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 720,
+      "height": 392
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
     ]
   },
   {
@@ -11040,6 +11741,78 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
+  },
+  {
+    "id": "chart-bar/linen",
+    "category": "chart-bar",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Horizontal share bars: name, a soft rounded gray track and the figure with its share of the total. The bar the story is about fills blue, the rest light blue; on phones each bar drops under its name.",
+    "useWhen": [
+      "Ranked categories on light, calm dashboards",
+      "Long labels that would not fit under vertical columns"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Time series, where order along an axis matters"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "soft",
+        "horizontal",
+        "ranked"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 560,
+      "height": 458
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
+    "id": "chart-bar/linen-columns",
+    "category": "chart-bar",
+    "slug": "linen-columns",
+    "title": "Linen columns",
+    "description": "Columns drawn like a bridge chart's totals: each stands on one hairline with its figure above and name below; the highlighted column is solid blue, the rest are outlined in it.",
+    "useWhen": [
+      "Short series such as weekdays or months on light dashboards",
+      "When one bar is the story and the rest are context"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than about twelve bars"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "outline",
+        "columns"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 400
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "chart-bar/offhook",
@@ -11613,6 +12386,43 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "keepalive"
+  },
+  {
+    "id": "chart-stacked/linen",
+    "category": "chart-stacked",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A rail of columns split bottom-up into blue, light blue and clay with a one-pixel gap between parts. Hover or arrow keys quiet the other columns and name the parts in a small white card.",
+    "useWhen": [
+      "Light dashboards splitting a daily or hourly count into two or three parts",
+      "Dense rails of up to about 24 periods"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "When exact part values must be read without hovering"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "rail",
+        "tooltip"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 720,
+      "height": 364
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "chart-stacked/loopback",
@@ -13377,6 +14187,42 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "meter/linen",
+    "category": "meter",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white tile with name and reading on one line, a thin blue bar on a gray track and each mark as a dashed ink line standing proud of it. Past a mark the fill turns deep blue.",
+    "useWhen": [
+      "Allowances and limits on light, calm dashboards",
+      "When an alert threshold needs to be visible on the bar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Many meters stacked tightly, where the tile frame adds noise"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "threshold"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 320,
+      "height": 142
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "meter/loopback",
     "category": "meter",
     "slug": "loopback",
@@ -13948,6 +14794,44 @@ export const variants: Variant[] = [
     "source": "keepalive"
   },
   {
+    "id": "sparkline/linen",
+    "category": "sparkline",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white tile with caption and a firm latest value with a direction arrow, over a full-width blue trace ending in a dot and a faint dashed line at the first reading.",
+    "useWhen": [
+      "Light dashboards that pair a figure with its recent shape",
+      "Narrow cards, since the trace takes the container's width"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "When the exact values along the trace matter"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "trace"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 280,
+      "height": 185
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "sparkline/multiplex",
     "category": "sparkline",
     "slug": "multiplex",
@@ -14299,6 +15183,80 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "dialog/linen",
+    "category": "dialog",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white hairline box with 16px corners set high over a soft ink scrim: the question and its consequence lead, and the footer pairs a ghost cancel with a deep blue pill, or an ink pill when the step can't be undone. No red anywhere.",
+    "useWhen": [
+      "Confirming a decision in a light operations app before it happens",
+      "Products that show stakes by weight and fill instead of traffic-light colors"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Confirmations that need a form; use a drawer instead"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 520,
+      "height": 260
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
+    "id": "empty-state/linen",
+    "category": "empty-state",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Quiet and centered on a white hairline panel: a bare muted icon, a medium title and one faint line, then one deep blue pill for the recommended step and an underlined text link for the alternative.",
+    "useWhen": [
+      "Empty lists and cleared work queues on a light page",
+      "Filters that match nothing, with one clear way forward"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "First-run onboarding that needs an illustration"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 420,
+      "height": 240
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "empty-state/sidetone",
     "category": "empty-state",
     "slug": "sidetone",
@@ -14343,6 +15301,7 @@ export const examples: Record<string, ComponentType> = {
   "sidebar/crossbar": Ex_sidebar_crossbar,
   "sidebar/dialtone": Ex_sidebar_dialtone,
   "sidebar/hookflash": Ex_sidebar_hookflash,
+  "sidebar/linen": Ex_sidebar_linen,
   "sidebar/loopback": Ex_sidebar_loopback,
   "sidebar/multiplex": Ex_sidebar_multiplex,
   "sidebar/offhook": Ex_sidebar_offhook,
@@ -14358,6 +15317,7 @@ export const examples: Record<string, ComponentType> = {
   "top-bar/hookflash": Ex_top_bar_hookflash,
   "top-bar/huntgroup": Ex_top_bar_huntgroup,
   "top-bar/keepalive": Ex_top_bar_keepalive,
+  "top-bar/linen": Ex_top_bar_linen,
   "top-bar/loopback": Ex_top_bar_loopback,
   "top-bar/multiplex": Ex_top_bar_multiplex,
   "top-bar/offhook": Ex_top_bar_offhook,
@@ -14380,6 +15340,7 @@ export const examples: Record<string, ComponentType> = {
   "header/hookflash": Ex_header_hookflash,
   "header/huntgroup": Ex_header_huntgroup,
   "header/keepalive": Ex_header_keepalive,
+  "header/linen": Ex_header_linen,
   "header/loopback": Ex_header_loopback,
   "header/multiplex": Ex_header_multiplex,
   "header/offhook": Ex_header_offhook,
@@ -14402,6 +15363,7 @@ export const examples: Record<string, ComponentType> = {
   "card/hookflash": Ex_card_hookflash,
   "card/huntgroup": Ex_card_huntgroup,
   "card/keepalive": Ex_card_keepalive,
+  "card/linen": Ex_card_linen,
   "card/loopback": Ex_card_loopback,
   "card/multiplex": Ex_card_multiplex,
   "card/offhook": Ex_card_offhook,
@@ -14423,6 +15385,7 @@ export const examples: Record<string, ComponentType> = {
   "drawer/hookflash": Ex_drawer_hookflash,
   "drawer/huntgroup": Ex_drawer_huntgroup,
   "drawer/keepalive": Ex_drawer_keepalive,
+  "drawer/linen": Ex_drawer_linen,
   "drawer/loopback": Ex_drawer_loopback,
   "drawer/multiplex": Ex_drawer_multiplex,
   "drawer/offhook": Ex_drawer_offhook,
@@ -14444,6 +15407,7 @@ export const examples: Record<string, ComponentType> = {
   "mobile-header/hookflash": Ex_mobile_header_hookflash,
   "mobile-header/huntgroup": Ex_mobile_header_huntgroup,
   "mobile-header/keepalive": Ex_mobile_header_keepalive,
+  "mobile-header/linen": Ex_mobile_header_linen,
   "mobile-header/multiplex": Ex_mobile_header_multiplex,
   "mobile-header/offhook": Ex_mobile_header_offhook,
   "mobile-header/partyline": Ex_mobile_header_partyline,
@@ -14460,6 +15424,7 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/hookflash": Ex_tab_bar_hookflash,
   "tab-bar/huntgroup": Ex_tab_bar_huntgroup,
   "tab-bar/keepalive": Ex_tab_bar_keepalive,
+  "tab-bar/linen": Ex_tab_bar_linen,
   "tab-bar/multiplex": Ex_tab_bar_multiplex,
   "tab-bar/offhook": Ex_tab_bar_offhook,
   "tab-bar/partyline": Ex_tab_bar_partyline,
@@ -14476,6 +15441,7 @@ export const examples: Record<string, ComponentType> = {
   "tabs/hookflash": Ex_tabs_hookflash,
   "tabs/huntgroup": Ex_tabs_huntgroup,
   "tabs/keepalive": Ex_tabs_keepalive,
+  "tabs/linen": Ex_tabs_linen,
   "tabs/offhook": Ex_tabs_offhook,
   "tabs/partyline": Ex_tabs_partyline,
   "tabs/pickup": Ex_tabs_pickup,
@@ -14487,6 +15453,7 @@ export const examples: Record<string, ComponentType> = {
   "tabs/trunkcall": Ex_tabs_trunkcall,
   "tabs/wallboard": Ex_tabs_wallboard,
   "filter-bar/keepalive": Ex_filter_bar_keepalive,
+  "filter-bar/linen": Ex_filter_bar_linen,
   "quick-actions/airtime": Ex_quick_actions_airtime,
   "quick-actions/backhaul": Ex_quick_actions_backhaul,
   "quick-actions/busylamp": Ex_quick_actions_busylamp,
@@ -14495,6 +15462,7 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/hookflash": Ex_quick_actions_hookflash,
   "quick-actions/huntgroup": Ex_quick_actions_huntgroup,
   "quick-actions/keepalive": Ex_quick_actions_keepalive,
+  "quick-actions/linen": Ex_quick_actions_linen,
   "quick-actions/loopback": Ex_quick_actions_loopback,
   "quick-actions/multiplex": Ex_quick_actions_multiplex,
   "quick-actions/offhook": Ex_quick_actions_offhook,
@@ -14513,6 +15481,7 @@ export const examples: Record<string, ComponentType> = {
   "kpi/hookflash": Ex_kpi_hookflash,
   "kpi/huntgroup": Ex_kpi_huntgroup,
   "kpi/keepalive": Ex_kpi_keepalive,
+  "kpi/linen": Ex_kpi_linen,
   "kpi/loopback": Ex_kpi_loopback,
   "kpi/multiplex": Ex_kpi_multiplex,
   "kpi/offhook": Ex_kpi_offhook,
@@ -14531,6 +15500,7 @@ export const examples: Record<string, ComponentType> = {
   "live-now/crossbar": Ex_live_now_crossbar,
   "live-now/dialtone": Ex_live_now_dialtone,
   "live-now/hookflash": Ex_live_now_hookflash,
+  "live-now/linen": Ex_live_now_linen,
   "live-now/multiplex": Ex_live_now_multiplex,
   "live-now/patchbay": Ex_live_now_patchbay,
   "live-now/pickup": Ex_live_now_pickup,
@@ -14546,6 +15516,7 @@ export const examples: Record<string, ComponentType> = {
   "balance/dialtone": Ex_balance_dialtone,
   "balance/hookflash": Ex_balance_hookflash,
   "balance/keepalive": Ex_balance_keepalive,
+  "balance/linen": Ex_balance_linen,
   "balance/loopback": Ex_balance_loopback,
   "balance/multiplex": Ex_balance_multiplex,
   "balance/offhook": Ex_balance_offhook,
@@ -14560,6 +15531,7 @@ export const examples: Record<string, ComponentType> = {
   "table/dialtone": Ex_table_dialtone,
   "table/hookflash": Ex_table_hookflash,
   "table/huntgroup": Ex_table_huntgroup,
+  "table/linen": Ex_table_linen,
   "table/loopback": Ex_table_loopback,
   "table/multiplex": Ex_table_multiplex,
   "table/offhook": Ex_table_offhook,
@@ -14583,6 +15555,7 @@ export const examples: Record<string, ComponentType> = {
   "list/huntgroup-status": Ex_list_huntgroup_status,
   "list/keepalive": Ex_list_keepalive,
   "list/keepalive-changes": Ex_list_keepalive_changes,
+  "list/linen": Ex_list_linen,
   "list/loopback": Ex_list_loopback,
   "list/multiplex": Ex_list_multiplex,
   "list/offhook": Ex_list_offhook,
@@ -14602,14 +15575,18 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
   "chart-line/dialtone": Ex_chart_line_dialtone,
+  "chart-line/linen": Ex_chart_line_linen,
   "chart-line/tandem": Ex_chart_line_tandem,
   "chart-line/wallboard": Ex_chart_line_wallboard,
+  "chart-area/linen": Ex_chart_area_linen,
   "chart-bar/airtime": Ex_chart_bar_airtime,
   "chart-bar/backhaul": Ex_chart_bar_backhaul,
   "chart-bar/busylamp": Ex_chart_bar_busylamp,
   "chart-bar/crossbar": Ex_chart_bar_crossbar,
   "chart-bar/dialtone": Ex_chart_bar_dialtone,
   "chart-bar/keepalive": Ex_chart_bar_keepalive,
+  "chart-bar/linen": Ex_chart_bar_linen,
+  "chart-bar/linen-columns": Ex_chart_bar_linen_columns,
   "chart-bar/offhook": Ex_chart_bar_offhook,
   "chart-bar/partyline": Ex_chart_bar_partyline,
   "chart-bar/pickup": Ex_chart_bar_pickup,
@@ -14626,6 +15603,7 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/hookflash": Ex_chart_stacked_hookflash,
   "chart-stacked/huntgroup": Ex_chart_stacked_huntgroup,
   "chart-stacked/keepalive": Ex_chart_stacked_keepalive,
+  "chart-stacked/linen": Ex_chart_stacked_linen,
   "chart-stacked/loopback": Ex_chart_stacked_loopback,
   "chart-stacked/multiplex": Ex_chart_stacked_multiplex,
   "chart-stacked/offhook": Ex_chart_stacked_offhook,
@@ -14675,6 +15653,7 @@ export const examples: Record<string, ComponentType> = {
   "meter/hookflash": Ex_meter_hookflash,
   "meter/huntgroup": Ex_meter_huntgroup,
   "meter/keepalive": Ex_meter_keepalive,
+  "meter/linen": Ex_meter_linen,
   "meter/loopback": Ex_meter_loopback,
   "meter/multiplex": Ex_meter_multiplex,
   "meter/offhook": Ex_meter_offhook,
@@ -14691,6 +15670,7 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/backhaul": Ex_sparkline_backhaul,
   "sparkline/hookflash": Ex_sparkline_hookflash,
   "sparkline/keepalive": Ex_sparkline_keepalive,
+  "sparkline/linen": Ex_sparkline_linen,
   "sparkline/multiplex": Ex_sparkline_multiplex,
   "sparkline/partyline": Ex_sparkline_partyline,
   "sparkline/patchbay": Ex_sparkline_patchbay,
@@ -14701,5 +15681,7 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/trunkcall": Ex_sparkline_trunkcall,
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
+  "dialog/linen": Ex_dialog_linen,
+  "empty-state/linen": Ex_empty_state_linen,
   "empty-state/sidetone": Ex_empty_state_sidetone,
 }

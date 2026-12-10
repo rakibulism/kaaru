@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that picks up the small title once the large one scrolls away, a quiet gray action pill, the person's photo, and a 32px large title with one muted line.",
+  "useWhen": [
+    "Light phone screens of an operations app that should feel native on iOS",
+    "Pages that scroll, where the title needs to stay in view"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Screens that need a search field in the header"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "ios", "translucent"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 390, "height": 130 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

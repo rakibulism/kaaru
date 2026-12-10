@@ -26,6 +26,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Library
 
+### 2026-12-10
+
+- **Linen**, 24 variants from a client project, named by their look: cool neutral ink on soft white, hairlines, pill buttons and a calm blue, in Geist. It covers sidebar, top bar, page header, mobile header, tab bar, tabs, filter bar, card, drawer, dialog, empty state, quick actions, KPI tile, live strip, balance, table, list, and line, area, bar (two looks), stacked and sparkline charts plus a meter. Area charts and dialogs now have their first variants, so both categories appear in the catalog.
+
 ### 2026-12-05
 
 - Search in the catalog: press ⌘K (Ctrl K) or `/`, or use the field in the sidebar. It searches every category and variant by name, project, look (light, dark, compact…), typeface and description, with arrow keys and Enter to open. When no result matches every word, it shows the closest ones.

@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "Quiet and centered on a white hairline panel: a bare muted icon, a medium title and one faint line, then one deep blue pill for the recommended step and an underlined text link for the alternative.",
+  "useWhen": [
+    "Empty lists and cleared work queues on a light page",
+    "Filters that match nothing, with one clear way forward"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "First-run onboarding that needs an illustration"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "neutral", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 420, "height": 240 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

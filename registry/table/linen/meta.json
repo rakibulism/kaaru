@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A white card with the table running edge to edge: sentence-case column names on one hairline, roomy rows on softer hairlines, tabular numbers, and status in one chip shape: hatched for now, light blue for soon, gray for later, a tick for done.",
+  "useWhen": [
+    "Light operations tables where status must stay calm and colorless",
+    "Records with a few numbers and one state column"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Tables that need sorting or row selection"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "chips"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 760,
+    "height": 442
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

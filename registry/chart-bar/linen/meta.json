@@ -1,0 +1,33 @@
+{
+  "title": "Linen",
+  "description": "Horizontal share bars: name, a soft rounded gray track and the figure with its share of the total. The bar the story is about fills blue, the rest light blue; on phones each bar drops under its name.",
+  "useWhen": [
+    "Ranked categories on light, calm dashboards",
+    "Long labels that would not fit under vertical columns"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Time series, where order along an axis matters"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "soft",
+      "horizontal",
+      "ranked"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 560,
+    "height": 458
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

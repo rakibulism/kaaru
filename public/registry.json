@@ -1,8 +1,8 @@
 {
   "name": "kaaru",
-  "version": "2026.12.08",
-  "variantCount": 364,
-  "categoryCount": 25,
+  "version": "2026.12.10",
+  "variantCount": 388,
+  "categoryCount": 27,
   "license": "Apache-2.0",
   "homepage": "https://kaaru-components-lib.vercel.app",
   "description": "Components for AI agents: many styled variants per component, one set of props per category.",
@@ -202,6 +202,43 @@
             "Urbanist"
           ],
           "add": "npx kaaru add sidebar/hookflash"
+        },
+        {
+          "id": "sidebar/linen",
+          "title": "Linen",
+          "description": "A quiet sidebar with no surface of its own on a soft gray frame: muted 32px rows, the current page lifted onto white with a hairline, faint counts at the row end, a filled profile tile at the foot, and a toggle that folds it to a 60px icon rail.",
+          "useWhen": [
+            "Light operations dashboards where the page sits in its own white container beside the nav",
+            "Navigation with live counts next to each page"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Brands that need a colored nav surface"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "collapsible"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 228,
+            "height": 640
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add sidebar/linen"
         },
         {
           "id": "sidebar/loopback",
@@ -762,6 +799,43 @@
           ],
           "source": "keepalive",
           "add": "npx kaaru add top-bar/keepalive"
+        },
+        {
+          "id": "top-bar/linen",
+          "title": "Linen",
+          "description": "A plain white 54px bar on one hairline: workspace name, section links with a short blue bar under the current one, small outlined pill tools with a dot for news, and the person's role beside their photo.",
+          "useWhen": [
+            "Portals and light dashboards whose main navigation lives at the top",
+            "Outside users who see a few pages and no sidebar"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Products with more than six or seven top sections"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "pill"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 1100,
+            "height": 54
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add top-bar/linen"
         },
         {
           "id": "top-bar/loopback",
@@ -1578,6 +1652,43 @@
           "add": "npx kaaru add header/keepalive"
         },
         {
+          "id": "header/linen",
+          "title": "Linen",
+          "description": "The top of a white page under a soft blue glow from both corners: a quiet slash-separated breadcrumb, a 24px title with one muted line, and pill actions with the primary filled in deep blue.",
+          "useWhen": [
+            "Light operations pages that sit in a white container beside a quiet sidebar",
+            "Pages that need a trail back to their workspace"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Marketing pages that need a large hero"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "wash",
+              "pill",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 1100,
+            "height": 149
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add header/linen"
+        },
+        {
           "id": "header/loopback",
           "title": "Loopback",
           "description": "A huge light 64px title with a dot-separated breadcrumb above and a light meta line below; actions are white pills with one black primary.",
@@ -2366,6 +2477,40 @@
           "add": "npx kaaru add card/keepalive"
         },
         {
+          "id": "card/linen",
+          "title": "Linen",
+          "description": "A white card on one soft hairline with 16px corners and roomy padding: a 16px medium title over a faint subtitle, and the corner action as an underlined text button instead of a box.",
+          "useWhen": [
+            "Light operations dashboards built on a 12-column grid of quiet cards",
+            "Cards holding small figure tiles, tables or lists"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Brands that want filled or tinted card surfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 230
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add card/linen"
+        },
+        {
           "id": "card/loopback",
           "title": "Loopback",
           "description": "A borderless white card with near-square 4px corners on a pale canvas; light 15px title, muted subtitle, a gray pill for the action.",
@@ -3122,6 +3267,43 @@
           ],
           "source": "keepalive",
           "add": "npx kaaru add drawer/keepalive"
+        },
+        {
+          "id": "drawer/linen",
+          "title": "Linen",
+          "description": "A plain white side panel the full height of the window with one hairline on its inner edge (a bottom sheet with a grabber and 26px corners on phones); facts sit on soft hairlines with state shown by chip fill, hatching and outline, and a deep blue primary pill closes the footer.",
+          "useWhen": [
+            "Details and decisions behind a row in a light operations app",
+            "Short forms such as a reason and a note before an action"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long multi-step flows that need a full page"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "sheet"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 476
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add drawer/linen"
         },
         {
           "id": "drawer/loopback",
@@ -3906,6 +4088,43 @@
           "add": "npx kaaru add mobile-header/keepalive"
         },
         {
+          "id": "mobile-header/linen",
+          "title": "Linen",
+          "description": "An iOS frame on white: a translucent 48px bar on a half-pixel hairline that picks up the small title once the large one scrolls away, a quiet gray action pill, the person's photo, and a 32px large title with one muted line.",
+          "useWhen": [
+            "Light phone screens of an operations app that should feel native on iOS",
+            "Pages that scroll, where the title needs to stay in view"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Screens that need a search field in the header"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "ios",
+              "translucent"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 390,
+            "height": 130
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add mobile-header/linen"
+        },
+        {
           "id": "mobile-header/multiplex",
           "title": "Multiplex",
           "description": "iOS large-title header on a warm canvas: a black pill action and a square-cornered photo up top, then a bold 34px title and muted date.",
@@ -4498,6 +4717,43 @@
           "add": "npx kaaru add tab-bar/keepalive"
         },
         {
+          "id": "tab-bar/linen",
+          "title": "Linen",
+          "description": "The native iOS tab bar on translucent white with a half-pixel hairline: 23px icons over small gray labels, the current tab in deep blue, and counts in a small blue pill.",
+          "useWhen": [
+            "Phone screens of a light operations app with four or five main pages",
+            "Products that should feel like a native iOS app on phones"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than five destinations"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "ios",
+              "translucent"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 390,
+            "height": 64
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add tab-bar/linen"
+        },
+        {
           "id": "tab-bar/multiplex",
           "title": "Multiplex",
           "description": "A dark frosted capsule with five icon-and-label tabs; the live tab sits on an acid-yellow pill.",
@@ -5080,6 +5336,40 @@
           "add": "npx kaaru add tabs/keepalive"
         },
         {
+          "id": "tabs/linen",
+          "title": "Linen",
+          "description": "A segmented control on a faint blue tray with a 3px inset; the chosen tab lifts onto white with a blue-tinted hairline instead of a shadow, and counts sit faint after each label.",
+          "useWhen": [
+            "Switching between two to five views of one list on a light page",
+            "Compact filters such as mine or everyone's, or urgency levels"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long labels or many tabs, which scroll sideways"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "segmented"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 36
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add tabs/linen"
+        },
+        {
           "id": "tabs/offhook",
           "title": "Offhook",
           "description": "A white pill track with the chosen item as an ink pill and counts in quiet gray; scrolls sideways when it runs out of room.",
@@ -5466,6 +5756,43 @@
           ],
           "source": "keepalive",
           "add": "npx kaaru add filter-bar/keepalive"
+        },
+        {
+          "id": "filter-bar/linen",
+          "title": "Linen",
+          "description": "One wrapping row above a list, closed by a hairline: a white search pill, small segmented controls on a faint blue tray for short choices, pill selects with a drawn caret for longer ones, and a muted count at the far end.",
+          "useWhen": [
+            "Work queues and lists on a light page that filter by owner, urgency or source",
+            "Mixed filter sets where some have two or three choices and others many"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than four filters, which wrap into several rows"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "compact",
+            "style": [
+              "flat",
+              "hairline",
+              "pill",
+              "segmented"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 1100,
+            "height": 60
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add filter-bar/linen"
         }
       ]
     },
@@ -5767,6 +6094,43 @@
           ],
           "source": "keepalive",
           "add": "npx kaaru add quick-actions/keepalive"
+        },
+        {
+          "id": "quick-actions/linen",
+          "title": "Linen",
+          "description": "A white hairline card holding a faint blue tray inset 8px from its edge; each shortcut is a white row on a soft hairline with a bare muted icon, a label over a quiet line, and a faint chevron.",
+          "useWhen": [
+            "Light dashboards that list a handful of common next steps",
+            "Shortcuts that each need a short line of context"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than six actions, where a grid reads faster"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "tray",
+              "list"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 480,
+            "height": 330
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add quick-actions/linen"
         },
         {
           "id": "quick-actions/loopback",
@@ -6428,6 +6792,43 @@
           "add": "npx kaaru add kpi/keepalive"
         },
         {
+          "id": "kpi/linen",
+          "title": "Linen",
+          "description": "A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, a blue trace ending in a dot, and the change told by arrow and weight instead of green or red.",
+          "useWhen": [
+            "Light, calm dashboards where a row of tiles sits on a tray or wash",
+            "Metrics where better or worse should not shout"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Tiles that must flag good and bad at a glance by color"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "tile"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 280,
+            "height": 166
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add kpi/linen"
+        },
+        {
           "id": "kpi/loopback",
           "title": "Loopback",
           "description": "Frosted gray KPI tile: label and change on top, a big light centered figure with a raised unit, then a hairline barcode trend whose latest bar is mint.",
@@ -7073,6 +7474,41 @@
           "add": "npx kaaru add live-now/hookflash"
         },
         {
+          "id": "live-now/linen",
+          "title": "Linen",
+          "description": "White figure tiles on a soft blue tray inside a white card: caption, firm number, then a thin blue meter against its limit or a short trace. Urgent tiles wear fine hatching, ones to watch a light blue tint.",
+          "useWhen": [
+            "The one bright band on a calm light page, for numbers changing right now",
+            "Live counts that sit against a limit"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Pages that already have a colorful hero"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "tray",
+              "tiles"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 760,
+            "height": 261
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add live-now/linen"
+        },
+        {
           "id": "live-now/multiplex",
           "title": "Multiplex",
           "description": "A white card of field tiles: muted label, a thin 30px figure, a square state tag (yellow, hatched, ink or gray) and a hairline trace ending on a yellow dot.",
@@ -7616,6 +8052,43 @@
           "add": "npx kaaru add balance/keepalive"
         },
         {
+          "id": "balance/linen",
+          "title": "Linen",
+          "description": "Balance as a firm figure in a white tile with its runway sentence and a thin blue bar, top-up rules as label and value rows on soft hairlines, spend against the cap as a second bar, and a deep-blue pill with an underlined text alternative.",
+          "useWhen": [
+            "Light billing and wallet cards that need to read calm",
+            "When the runway matters more than the number"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Tight spaces under about 280px wide"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "pill"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 380,
+            "height": 531
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add balance/linen"
+        },
+        {
           "id": "balance/loopback",
           "title": "Loopback",
           "description": "The one loud surface: an electric-blue card with a 60px light balance, a lime runway chip and a hatched usage meter with a lime cap.",
@@ -8123,6 +8596,43 @@
           ],
           "source": "huntgroup",
           "add": "npx kaaru add table/huntgroup"
+        },
+        {
+          "id": "table/linen",
+          "title": "Linen",
+          "description": "A white card with the table running edge to edge: sentence-case column names on one hairline, roomy rows on softer hairlines, tabular numbers, and status in one chip shape: hatched for now, light blue for soon, gray for later, a tick for done.",
+          "useWhen": [
+            "Light operations tables where status must stay calm and colorless",
+            "Records with a few numbers and one state column"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Tables that need sorting or row selection"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "chips"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 760,
+            "height": 442
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add table/linen"
         },
         {
           "id": "table/loopback",
@@ -8955,6 +9465,44 @@
           "add": "npx kaaru add list/keepalive-changes"
         },
         {
+          "id": "list/linen",
+          "title": "Linen",
+          "description": "White rows on a soft blue tray set 8px inside a white card: the item and a quiet line of what is at stake, its figure in one chip shape (hatched for now, light blue for soon, gray for later) and a small pill for the row's own action.",
+          "useWhen": [
+            "Needs-attention feeds on light, calm dashboards",
+            "Lists where each row has one clear action"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Long lists of dozens of rows"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "tray",
+              "pill"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 636
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add list/linen"
+        },
+        {
           "id": "list/loopback",
           "title": "Loopback",
           "description": "Borderless white card with soft hairline rows, each led by a round gray tile; urgent rows get an ink tile and values sit light on the right.",
@@ -9655,6 +10203,41 @@
           "add": "npx kaaru add chart-line/dialtone"
         },
         {
+          "id": "chart-line/linen",
+          "title": "Linen",
+          "description": "Blue, clay and light-blue lines on a quiet frame: soft gridlines, the middle level labelled in ink, a faint wash under the lead series and a dot on the latest point. Hover or arrow keys drop a dashed rule and a small white card.",
+          "useWhen": [
+            "Light dashboards showing one to three series over time",
+            "Pages that pair a chart with calm white surfaces"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Charts where the y axis needs many ticks"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "tooltip"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 720,
+            "height": 392
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add chart-line/linen"
+        },
+        {
           "id": "chart-line/tandem",
           "title": "Tandem",
           "description": "Solid ink line over a dashed comparison on a hairline grid, axis on the right, a lime now-dot and a floating card above the hovered point.",
@@ -9724,6 +10307,50 @@
             "Inter Tight"
           ],
           "add": "npx kaaru add chart-line/wallboard"
+        }
+      ]
+    },
+    {
+      "id": "chart-area",
+      "title": "Area charts",
+      "group": "Charts",
+      "description": "Volume over time, one or two series.",
+      "props": "export type AreaSeries = { id: string; label: string; values: number[] }\n\nexport type AreaChartProps = {\n  title: string\n  subtitle: string\n  labels: string[]\n  series: AreaSeries[]\n  unit?: string\n  total?: string\n}",
+      "variants": [
+        {
+          "id": "chart-area/linen",
+          "title": "Linen",
+          "description": "Two areas from a zero floor: blue in front and clay behind, each a line over a soft wash of its own color, the total set firm in the header, and a dashed rule with a small white card on hover or arrow keys.",
+          "useWhen": [
+            "Light dashboards comparing two volumes over time",
+            "When the total matters as much as the shape"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than two series, where the washes muddy"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "tooltip"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 720,
+            "height": 392
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add chart-area/linen"
         }
       ]
     },
@@ -9942,6 +10569,76 @@
           ],
           "source": "keepalive",
           "add": "npx kaaru add chart-bar/keepalive"
+        },
+        {
+          "id": "chart-bar/linen",
+          "title": "Linen",
+          "description": "Horizontal share bars: name, a soft rounded gray track and the figure with its share of the total. The bar the story is about fills blue, the rest light blue; on phones each bar drops under its name.",
+          "useWhen": [
+            "Ranked categories on light, calm dashboards",
+            "Long labels that would not fit under vertical columns"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Time series, where order along an axis matters"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "soft",
+              "horizontal",
+              "ranked"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 560,
+            "height": 458
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add chart-bar/linen"
+        },
+        {
+          "id": "chart-bar/linen-columns",
+          "title": "Linen columns",
+          "description": "Columns drawn like a bridge chart's totals: each stands on one hairline with its figure above and name below; the highlighted column is solid blue, the rest are outlined in it.",
+          "useWhen": [
+            "Short series such as weekdays or months on light dashboards",
+            "When one bar is the story and the rest are context"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "More than about twelve bars"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "outline",
+              "columns"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 400
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add chart-bar/linen-columns"
         },
         {
           "id": "chart-bar/offhook",
@@ -10508,6 +11205,42 @@
           ],
           "source": "keepalive",
           "add": "npx kaaru add chart-stacked/keepalive"
+        },
+        {
+          "id": "chart-stacked/linen",
+          "title": "Linen",
+          "description": "A rail of columns split bottom-up into blue, light blue and clay with a one-pixel gap between parts. Hover or arrow keys quiet the other columns and name the parts in a small white card.",
+          "useWhen": [
+            "Light dashboards splitting a daily or hourly count into two or three parts",
+            "Dense rails of up to about 24 periods"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "When exact part values must be read without hovering"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "rail",
+              "tooltip"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 720,
+            "height": 364
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add chart-stacked/linen"
         },
         {
           "id": "chart-stacked/loopback",
@@ -12268,6 +13001,41 @@
           "add": "npx kaaru add meter/keepalive"
         },
         {
+          "id": "meter/linen",
+          "title": "Linen",
+          "description": "A white tile with name and reading on one line, a thin blue bar on a gray track and each mark as a dashed ink line standing proud of it. Past a mark the fill turns deep blue.",
+          "useWhen": [
+            "Allowances and limits on light, calm dashboards",
+            "When an alert threshold needs to be visible on the bar"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Many meters stacked tightly, where the tile frame adds noise"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "threshold"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 320,
+            "height": 142
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add meter/linen"
+        },
+        {
           "id": "meter/loopback",
           "title": "Loopback",
           "description": "A solid ink run with a mint cap over a finely hatched track, thresholds as thin ink ticks, the reading set light on the right.",
@@ -12832,6 +13600,43 @@
           "add": "npx kaaru add sparkline/keepalive"
         },
         {
+          "id": "sparkline/linen",
+          "title": "Linen",
+          "description": "A white tile with caption and a firm latest value with a direction arrow, over a full-width blue trace ending in a dot and a faint dashed line at the first reading.",
+          "useWhen": [
+            "Light dashboards that pair a figure with its recent shape",
+            "Narrow cards, since the trace takes the container's width"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "When the exact values along the trace matter"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "soft",
+              "trace"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 280,
+            "height": 185
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add sparkline/linen"
+        },
+        {
           "id": "sparkline/multiplex",
           "title": "Multiplex",
           "description": "A hairline ink trend on a dotted baseline ending on a yellow dot, with the figure set thin beside it.",
@@ -13175,12 +13980,93 @@
       ]
     },
     {
+      "id": "dialog",
+      "title": "Dialogs",
+      "group": "Feedback",
+      "description": "Confirm a decision before it happens.",
+      "props": "export type DialogProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  description: string\n  confirmLabel: string\n  cancelLabel?: string\n  tone?: \"default\" | \"critical\"\n  onConfirm?: () => void\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+      "variants": [
+        {
+          "id": "dialog/linen",
+          "title": "Linen",
+          "description": "A white hairline box with 16px corners set high over a soft ink scrim: the question and its consequence lead, and the footer pairs a ghost cancel with a deep blue pill, or an ink pill when the step can't be undone. No red anywhere.",
+          "useWhen": [
+            "Confirming a decision in a light operations app before it happens",
+            "Products that show stakes by weight and fill instead of traffic-light colors"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "Confirmations that need a form; use a drawer instead"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "pill"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 520,
+            "height": 260
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add dialog/linen"
+        }
+      ]
+    },
+    {
       "id": "empty-state",
       "title": "Empty states",
       "group": "Feedback",
       "description": "What to show, and what to do next, when there is nothing yet.",
       "props": "export type EmptyStateProps = {\n  icon: IconSvgElement\n  title: string\n  description: string\n  action?: string\n  secondaryAction?: string\n  onAction?: () => void\n  onSecondaryAction?: () => void\n}",
       "variants": [
+        {
+          "id": "empty-state/linen",
+          "title": "Linen",
+          "description": "Quiet and centered on a white hairline panel: a bare muted icon, a medium title and one faint line, then one deep blue pill for the recommended step and an underlined text link for the alternative.",
+          "useWhen": [
+            "Empty lists and cleared work queues on a light page",
+            "Filters that match nothing, with one clear way forward"
+          ],
+          "avoidWhen": [
+            "Dark interfaces",
+            "First-run onboarding that needs an illustration"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "neutral",
+              "pill"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 420,
+            "height": 240
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "add": "npx kaaru add empty-state/linen"
+        },
         {
           "id": "empty-state/sidetone",
           "title": "Sidetone",

@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A plain white side panel the full height of the window with one hairline on its inner edge (a bottom sheet with a grabber and 26px corners on phones); facts sit on soft hairlines with state shown by chip fill, hatching and outline, and a deep blue primary pill closes the footer.",
+  "useWhen": [
+    "Details and decisions behind a row in a light operations app",
+    "Short forms such as a reason and a note before an action"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long multi-step flows that need a full page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "sheet"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 520,
+    "height": 476
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "A segmented control on a faint blue tray with a 3px inset; the chosen tab lifts onto white with a blue-tinted hairline instead of a shadow, and counts sit faint after each label.",
+  "useWhen": [
+    "Switching between two to five views of one list on a light page",
+    "Compact filters such as mine or everyone's, or urgency levels"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Long labels or many tabs, which scroll sideways"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "segmented"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 520, "height": 36 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

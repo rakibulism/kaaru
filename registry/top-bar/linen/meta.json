@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "A plain white 54px bar on one hairline: workspace name, section links with a short blue bar under the current one, small outlined pill tools with a dot for news, and the person's role beside their photo.",
+  "useWhen": [
+    "Portals and light dashboards whose main navigation lives at the top",
+    "Outside users who see a few pages and no sidebar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Products with more than six or seven top sections"
+  ],
+  "tags": { "theme": "light", "density": "compact", "style": ["flat", "hairline", "neutral", "pill"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 1100, "height": 54 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

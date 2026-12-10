@@ -1,0 +1,34 @@
+{
+  "title": "Linen",
+  "description": "A rail of columns split bottom-up into blue, light blue and clay with a one-pixel gap between parts. Hover or arrow keys quiet the other columns and name the parts in a small white card.",
+  "useWhen": [
+    "Light dashboards splitting a daily or hourly count into two or three parts",
+    "Dense rails of up to about 24 periods"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "When exact part values must be read without hovering"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "rail",
+      "tooltip"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 364
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Linen",
+  "description": "A white card on one soft hairline with 16px corners and roomy padding: a 16px medium title over a faint subtitle, and the corner action as an underlined text button instead of a box.",
+  "useWhen": [
+    "Light operations dashboards built on a 12-column grid of quiet cards",
+    "Cards holding small figure tiles, tables or lists"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Brands that want filled or tinted card surfaces"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "hairline", "neutral"] },
+  "dependencies": ["@stylexjs/stylex"],
+  "preview": { "width": 420, "height": 230 },
+  "source": "client project",
+  "fonts": ["Geist"]
+}

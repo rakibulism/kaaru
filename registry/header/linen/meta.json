@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "The top of a white page under a soft blue glow from both corners: a quiet slash-separated breadcrumb, a 24px title with one muted line, and pill actions with the primary filled in deep blue.",
+  "useWhen": [
+    "Light operations pages that sit in a white container beside a quiet sidebar",
+    "Pages that need a trail back to their workspace"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Marketing pages that need a large hero"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "wash",
+      "pill",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 1100,
+    "height": 149
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A white figure tile on a soft hairline: gray caption, a firm 28px number with a gray unit, a blue trace ending in a dot, and the change told by arrow and weight instead of green or red.",
+  "useWhen": [
+    "Light, calm dashboards where a row of tiles sits on a tray or wash",
+    "Metrics where better or worse should not shout"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Tiles that must flag good and bad at a glance by color"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "tile"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 280,
+    "height": 166
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

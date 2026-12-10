@@ -1,0 +1,33 @@
+{
+  "title": "Linen",
+  "description": "Blue, clay and light-blue lines on a quiet frame: soft gridlines, the middle level labelled in ink, a faint wash under the lead series and a dot on the latest point. Hover or arrow keys drop a dashed rule and a small white card.",
+  "useWhen": [
+    "Light dashboards showing one to three series over time",
+    "Pages that pair a chart with calm white surfaces"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Charts where the y axis needs many ticks"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "tooltip"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 392
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}
