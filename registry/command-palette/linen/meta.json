@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A white search panel with 16px corners on one hairline: a 48px field with an esc key cap, results under faint group headings, the row under the cursor on a soft gray tint, codes in mono and an arrow that appears on the active row.",
+  "useWhen": [
+    "Jumping to pages, records and settings in a light operations app",
+    "Apps where people look things up by a code or a number"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Search that needs filters, previews or long result descriptions"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "keyboard"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 660,
+    "height": 553
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

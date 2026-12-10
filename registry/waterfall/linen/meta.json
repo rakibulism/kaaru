@@ -1,0 +1,34 @@
+{
+  "title": "Linen",
+  "description": "Plan-to-actual bridge: totals stand on the floor (the first in light blue, later ones deep blue), steps float between running levels joined by dashed hairlines, gains solid blue and losses outlined. Figures sit above each bar; hover or arrow keys quiet the rest and show the level before and after.",
+  "useWhen": [
+    "Explaining how a figure moved from plan or last period to actual, step by step",
+    "Light, calm dashboards with three to eight steps"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than about ten steps, where the names crowd under the columns",
+    "Trends over time"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "tooltip"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 350
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

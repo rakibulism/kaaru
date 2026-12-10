@@ -1,0 +1,33 @@
+{
+  "title": "Linen",
+  "description": "Lanes on one time axis over soft gray tracks: a dashed white band for each grace period, an ink tick where the lane was due, a blue bar for time present with a ringed dot at the join and a hollow dot where it left, fine hatching for time owed past grace, and a soft blue now playhead.",
+  "useWhen": [
+    "Who joined a call, shift or session and when, against when they were expected",
+    "A handful of lanes on a light, calm dashboard"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Many lanes or long ranges, where a full Gantt chart fits better"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "timeline"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 376
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

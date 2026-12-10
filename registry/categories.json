@@ -60,6 +60,12 @@
     "description": "A card of the shortcuts people use most."
   },
   {
+    "id": "command-palette",
+    "title": "Command palettes",
+    "group": "Navigation",
+    "description": "\u2318K search over pages, records and actions."
+  },
+  {
     "id": "kpi",
     "title": "KPI tiles",
     "group": "Data",
@@ -90,6 +96,18 @@
     "description": "A short, scannable feed of items that need a look."
   },
   {
+    "id": "deadline-strip",
+    "title": "Deadline strips",
+    "group": "Data",
+    "description": "Items placed by time left, from overdue to later."
+  },
+  {
+    "id": "step-progress",
+    "title": "Step progress",
+    "group": "Data",
+    "description": "Named stages on a line, with the current one marked and a held state."
+  },
+  {
     "id": "chart-line",
     "title": "Line charts",
     "group": "Charts",
@@ -114,6 +132,18 @@
     "description": "Bars split into two or three parts over time."
   },
   {
+    "id": "waterfall",
+    "title": "Waterfalls",
+    "group": "Charts",
+    "description": "A start, the steps up and down, and the end."
+  },
+  {
+    "id": "variance-bars",
+    "title": "Variance bars",
+    "group": "Charts",
+    "description": "Bars that grow either way from plan, for ahead or behind."
+  },
+  {
     "id": "chart-donut",
     "title": "Donut charts",
     "group": "Charts",
@@ -130,6 +160,12 @@
     "title": "Heatmaps",
     "group": "Charts",
     "description": "Values by day and hour, to show when things are busy."
+  },
+  {
+    "id": "lane-timeline",
+    "title": "Lane timelines",
+    "group": "Charts",
+    "description": "A few lanes on one time axis, with joins and grace periods."
   },
   {
     "id": "gauge",
@@ -150,6 +186,12 @@
     "description": "A trend the size of a word, next to its number."
   },
   {
+    "id": "verdict",
+    "title": "Verdicts",
+    "group": "Feedback",
+    "description": "The one-sentence answer at the top of a page, with what to do."
+  },
+  {
     "id": "dialog",
     "title": "Dialogs",
     "group": "Feedback",
@@ -160,5 +202,11 @@
     "title": "Empty states",
     "group": "Feedback",
     "description": "What to show, and what to do next, when there is nothing yet."
+  },
+  {
+    "id": "notifications",
+    "title": "Notifications",
+    "group": "Feedback",
+    "description": "A panel of updates grouped by when, with unread markers."
   }
 ]

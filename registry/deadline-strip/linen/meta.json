@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A strip of time left: overdue under a faint hatched blue wash, a \"now\" playhead with a knob, due soon up to a dashed rule, and later on a square-root scale. Each item is a thin blue mark; high priority stands taller, the most urgent is tallest. Hover or arrow keys quiet the rest and name the item in a small white card.",
+  "useWhen": [
+    "A queue where the shape of the day matters more than the list: callbacks, tickets, approvals by time left",
+    "Light, calm dashboards that pair the strip with a full list elsewhere"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "More than about 40 items, where the marks crowd together",
+    "When each item needs its own row of detail"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "soft",
+      "interactive",
+      "tooltip"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 720,
+    "height": 213
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

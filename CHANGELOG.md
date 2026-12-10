@@ -28,6 +28,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-10
 
+- 8 new categories, each with a first **Linen** variant: command palettes (⌘K over pages, records and actions), notifications (grouped by day, with unread markers), verdicts (the one-sentence answer at the top of a page, with one action), deadline strips (items by time left, from overdue to later), waterfalls (plan, steps up and down, actual), variance bars (ahead or behind plan from a center line), lane timelines (lanes on one time axis with joins and grace periods) and step progress (named stages with a held state).
 - **Linen**, 24 variants from a client project, named by their look: cool neutral ink on soft white, hairlines, pill buttons and a calm blue, in Geist. It covers sidebar, top bar, page header, mobile header, tab bar, tabs, filter bar, card, drawer, dialog, empty state, quick actions, KPI tile, live strip, balance, table, list, and line, area, bar (two looks), stacked and sparkline charts plus a meter. Area charts and dialogs now have their first variants, so both categories appear in the catalog.
 
 ### 2026-12-05

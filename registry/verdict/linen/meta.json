@@ -1,0 +1,33 @@
+{
+  "title": "Linen",
+  "description": "The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray line of why, and a deep blue pill with an underlined text link beside it; tone changes the surface (hatched blue, a light blue wash, an outline or plain white) instead of using red or green.",
+  "useWhen": [
+    "Stating the answer at the top of an operations page before any figure",
+    "Pages that have one recommended action and one quieter alternative"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Alerts that must be read as errors with a strong color"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 900,
+    "height": 133
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

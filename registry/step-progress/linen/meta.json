@@ -1,0 +1,33 @@
+{
+  "title": "Linen",
+  "description": "Stage names as small words over a thin 3px blue line: done stages gray, the current one in weight, later ones faint; a held step stops the line halfway and names what it waits on, and phones show only the current stage with its count.",
+  "useWhen": [
+    "Showing where an order, a port-in or an invoice stands inside a row or a card",
+    "Light operations apps that track short linear processes"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Processes with more than about six stages or branching paths"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "line"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 123
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

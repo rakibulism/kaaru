@@ -178,6 +178,7 @@ import Ex_quick_actions_sidetone from "@/registry/quick-actions/sidetone/example
 import Ex_quick_actions_switchboard from "@/registry/quick-actions/switchboard/example"
 import Ex_quick_actions_tandem from "@/registry/quick-actions/tandem/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
+import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
 import Ex_kpi_airtime from "@/registry/kpi/airtime/example"
 import Ex_kpi_backhaul from "@/registry/kpi/backhaul/example"
 import Ex_kpi_busylamp from "@/registry/kpi/busylamp/example"
@@ -279,6 +280,8 @@ import Ex_list_trunkcall_activity from "@/registry/list/trunkcall-activity/examp
 import Ex_list_wallboard from "@/registry/list/wallboard/example"
 import Ex_list_wallboard_queues from "@/registry/list/wallboard-queues/example"
 import Ex_list_whisper from "@/registry/list/whisper/example"
+import Ex_deadline_strip_linen from "@/registry/deadline-strip/linen/example"
+import Ex_step_progress_linen from "@/registry/step-progress/linen/example"
 import Ex_chart_line_dialtone from "@/registry/chart-line/dialtone/example"
 import Ex_chart_line_linen from "@/registry/chart-line/linen/example"
 import Ex_chart_line_tandem from "@/registry/chart-line/tandem/example"
@@ -321,6 +324,8 @@ import Ex_chart_stacked_switchboard from "@/registry/chart-stacked/switchboard/e
 import Ex_chart_stacked_tandem from "@/registry/chart-stacked/tandem/example"
 import Ex_chart_stacked_trunkcall from "@/registry/chart-stacked/trunkcall/example"
 import Ex_chart_stacked_whisper from "@/registry/chart-stacked/whisper/example"
+import Ex_waterfall_linen from "@/registry/waterfall/linen/example"
+import Ex_variance_bars_linen from "@/registry/variance-bars/linen/example"
 import Ex_chart_donut_airtime from "@/registry/chart-donut/airtime/example"
 import Ex_chart_donut_hookflash from "@/registry/chart-donut/hookflash/example"
 import Ex_chart_donut_huntgroup from "@/registry/chart-donut/huntgroup/example"
@@ -340,6 +345,7 @@ import Ex_route_map_compass from "@/registry/route-map/compass/example"
 import Ex_heatmap_partyline from "@/registry/heatmap/partyline/example"
 import Ex_heatmap_ringback from "@/registry/heatmap/ringback/example"
 import Ex_heatmap_switchboard from "@/registry/heatmap/switchboard/example"
+import Ex_lane_timeline_linen from "@/registry/lane-timeline/linen/example"
 import Ex_gauge_backhaul from "@/registry/gauge/backhaul/example"
 import Ex_gauge_busylamp from "@/registry/gauge/busylamp/example"
 import Ex_gauge_hookflash from "@/registry/gauge/hookflash/example"
@@ -386,9 +392,11 @@ import Ex_sparkline_tandem from "@/registry/sparkline/tandem/example"
 import Ex_sparkline_trunkcall from "@/registry/sparkline/trunkcall/example"
 import Ex_sparkline_wallboard from "@/registry/sparkline/wallboard/example"
 import Ex_sparkline_whisper from "@/registry/sparkline/whisper/example"
+import Ex_verdict_linen from "@/registry/verdict/linen/example"
 import Ex_dialog_linen from "@/registry/dialog/linen/example"
 import Ex_empty_state_linen from "@/registry/empty-state/linen/example"
 import Ex_empty_state_sidetone from "@/registry/empty-state/sidetone/example"
+import Ex_notifications_linen from "@/registry/notifications/linen/example"
 
 export type VariantTags = { theme: "light" | "dark"; density: string; style?: string[] }
 
@@ -685,6 +693,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "command-palette",
+    "title": "Command palettes",
+    "group": "Navigation",
+    "description": "⌘K search over pages, records and actions.",
+    "props": "export type CommandItem = {\n  id: string\n  label: string\n  /** Heading the item is listed under, e.g. \"Pages\" or \"Numbers\". */\n  group: string\n  /** A short code or key shown in mono, e.g. a number or an id. */\n  code?: string\n  detail?: string\n  icon?: IconSvgElement\n}\n\nexport type CommandPaletteProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  placeholder: string\n  items: CommandItem[]\n  onSelect?: (id: string) => void\n  emptyLabel: string\n  /**\n   * \"modal\" (default) uses the native <dialog> top layer.\n   * \"inline\" renders the panel in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
+    "variants": [
+      "command-palette/linen"
+    ]
+  },
+  {
     "id": "kpi",
     "title": "KPI tiles",
     "group": "Data",
@@ -831,6 +849,26 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "deadline-strip",
+    "title": "Deadline strips",
+    "group": "Data",
+    "description": "Items placed by time left, from overdue to later.",
+    "props": "export type DeadlineItem = {\n  id: string\n  label: string\n  detail: string\n  /** Minutes until it is due. Negative means overdue. */\n  minutesLeft: number\n  priority?: \"high\" | \"normal\"\n}\n\nexport type DeadlineStripProps = {\n  title: string\n  subtitle: string\n  items: DeadlineItem[]\n  /** Items due within this many minutes count as due soon. */\n  soonWithinMin: number\n  /** How far ahead the strip reaches, in minutes. */\n  horizonMin: number\n  labels: { overdue: string; soon: string; later: string; now: string }\n  onSelect?: (id: string) => void\n}",
+    "variants": [
+      "deadline-strip/linen"
+    ]
+  },
+  {
+    "id": "step-progress",
+    "title": "Step progress",
+    "group": "Data",
+    "description": "Named stages on a line, with the current one marked and a held state.",
+    "props": "export type StepProgressProps = {\n  steps: { id: string; label: string }[]\n  /** Index of the current step. Steps before it are done. */\n  current: number\n  /** The current step is waiting on someone. */\n  held?: boolean\n  heldLabel?: string\n  caption?: string\n}",
+    "variants": [
+      "step-progress/linen"
+    ]
+  },
+  {
     "id": "chart-line",
     "title": "Line charts",
     "group": "Charts",
@@ -909,6 +947,26 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "waterfall",
+    "title": "Waterfalls",
+    "group": "Charts",
+    "description": "A start, the steps up and down, and the end.",
+    "props": "export type WaterfallStep = {\n  label: string\n  /** For a total, the level; for a step, the change (negative goes down). */\n  value: number\n  total?: boolean\n}\n\nexport type WaterfallProps = {\n  title: string\n  subtitle: string\n  steps: WaterfallStep[]\n  unit?: string\n}",
+    "variants": [
+      "waterfall/linen"
+    ]
+  },
+  {
+    "id": "variance-bars",
+    "title": "Variance bars",
+    "group": "Charts",
+    "description": "Bars that grow either way from plan, for ahead or behind.",
+    "props": "export type VarianceRow = {\n  label: string\n  /** Difference from plan, in percent. Negative is behind. */\n  value: number\n  /** Optional context, e.g. the row's share of the total, shown as text. */\n  detail?: string\n}\n\nexport type VarianceBarsProps = {\n  title: string\n  subtitle: string\n  rows: VarianceRow[]\n  labels: { behind: string; ahead: string }\n  /** Differences smaller than this, either way, count as on plan. */\n  threshold?: number\n}",
+    "variants": [
+      "variance-bars/linen"
+    ]
+  },
+  {
     "id": "chart-donut",
     "title": "Donut charts",
     "group": "Charts",
@@ -952,6 +1010,16 @@ export const categories: Category[] = [
       "heatmap/partyline",
       "heatmap/ringback",
       "heatmap/switchboard"
+    ]
+  },
+  {
+    "id": "lane-timeline",
+    "title": "Lane timelines",
+    "group": "Charts",
+    "description": "A few lanes on one time axis, with joins and grace periods.",
+    "props": "export type Lane = {\n  id: string\n  label: string\n  detail?: string\n  status: \"on\" | \"late\" | \"missed\" | \"done\"\n  /** When the lane was expected to start, in minutes from the range start. */\n  start: number\n  /** When it actually joined, if it did. */\n  joinedAt?: number\n  /** When it left, if it has. */\n  leftAt?: number\n  /** Until when a late join is still fine. */\n  graceUntil?: number\n}\n\nexport type LaneTimelineProps = {\n  title: string\n  subtitle: string\n  /** The time axis, in minutes. */\n  range: { from: number; to: number }\n  ticks: { at: number; label: string }[]\n  /** Where \"now\" is on the axis. */\n  now?: number\n  lanes: Lane[]\n  statusLabels: { on: string; late: string; missed: string; done: string }\n}",
+    "variants": [
+      "lane-timeline/linen"
     ]
   },
   {
@@ -1028,6 +1096,16 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "verdict",
+    "title": "Verdicts",
+    "group": "Feedback",
+    "description": "The one-sentence answer at the top of a page, with what to do.",
+    "props": "export type VerdictProps = {\n  /** A short label above the headline, e.g. \"Right now\". */\n  eyebrow?: string\n  headline: string\n  body?: string\n  /** The one recommended action. */\n  action?: string\n  /** A quieter alternative, shown as a text link. */\n  altAction?: string\n  tone?: \"neutral\" | \"positive\" | \"warning\" | \"critical\"\n  onAction?: () => void\n  onAltAction?: () => void\n}",
+    "variants": [
+      "verdict/linen"
+    ]
+  },
+  {
     "id": "dialog",
     "title": "Dialogs",
     "group": "Feedback",
@@ -1046,6 +1124,16 @@ export const categories: Category[] = [
     "variants": [
       "empty-state/linen",
       "empty-state/sidetone"
+    ]
+  },
+  {
+    "id": "notifications",
+    "title": "Notifications",
+    "group": "Feedback",
+    "description": "A panel of updates grouped by when, with unread markers.",
+    "props": "export type NotificationItem = {\n  id: string\n  text: string\n  /** What it is about, e.g. a number, an order or a queue. */\n  subject?: string\n  time: string\n  unread?: boolean\n  person?: { name: string; avatar: string }\n}\n\nexport type NotificationsProps = {\n  title: string\n  groups: { label: string; items: NotificationItem[] }[]\n  markAllLabel?: string\n  emptyLabel: string\n  onOpen?: (id: string) => void\n  onMarkAllRead?: () => void\n}",
+    "variants": [
+      "notifications/linen"
     ]
   }
 ]
@@ -7627,6 +7715,44 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "command-palette/linen",
+    "category": "command-palette",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white search panel with 16px corners on one hairline: a 48px field with an esc key cap, results under faint group headings, the row under the cursor on a soft gray tint, codes in mono and an arrow that appears on the active row.",
+    "useWhen": [
+      "Jumping to pages, records and settings in a light operations app",
+      "Apps where people look things up by a code or a number"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Search that needs filters, previews or long result descriptions"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "keyboard"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 660,
+      "height": 553
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "kpi/airtime",
     "category": "kpi",
     "slug": "airtime",
@@ -11346,6 +11472,80 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "deadline-strip/linen",
+    "category": "deadline-strip",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A strip of time left: overdue under a faint hatched blue wash, a \"now\" playhead with a knob, due soon up to a dashed rule, and later on a square-root scale. Each item is a thin blue mark; high priority stands taller, the most urgent is tallest. Hover or arrow keys quiet the rest and name the item in a small white card.",
+    "useWhen": [
+      "A queue where the shape of the day matters more than the list: callbacks, tickets, approvals by time left",
+      "Light, calm dashboards that pair the strip with a full list elsewhere"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than about 40 items, where the marks crowd together",
+      "When each item needs its own row of detail"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "interactive",
+        "tooltip"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 720,
+      "height": 213
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
+    "id": "step-progress/linen",
+    "category": "step-progress",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Stage names as small words over a thin 3px blue line: done stages gray, the current one in weight, later ones faint; a held step stops the line halfway and names what it waits on, and phones show only the current stage with its count.",
+    "useWhen": [
+      "Showing where an order, a port-in or an invoice stands inside a row or a card",
+      "Light operations apps that track short linear processes"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Processes with more than about six stages or branching paths"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "line"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 123
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "chart-line/dialtone",
     "category": "chart-line",
     "slug": "dialtone",
@@ -12857,6 +13057,79 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "waterfall/linen",
+    "category": "waterfall",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Plan-to-actual bridge: totals stand on the floor (the first in light blue, later ones deep blue), steps float between running levels joined by dashed hairlines, gains solid blue and losses outlined. Figures sit above each bar; hover or arrow keys quiet the rest and show the level before and after.",
+    "useWhen": [
+      "Explaining how a figure moved from plan or last period to actual, step by step",
+      "Light, calm dashboards with three to eight steps"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "More than about ten steps, where the names crowd under the columns",
+      "Trends over time"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "tooltip"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 720,
+      "height": 350
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
+    "id": "variance-bars/linen",
+    "category": "variance-bars",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Bars from a center line on a thin gray track: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and anything inside the soft gray on-plan band quieted. The two ends are named once above.",
+    "useWhen": [
+      "Showing which teams, regions or lines are ahead of or behind plan, and by how much",
+      "Light, calm dashboards where a small tolerance counts as on plan"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Absolute values with no plan to compare against"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "diverging"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 412
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "chart-donut/airtime",
     "category": "chart-donut",
     "slug": "airtime",
@@ -13539,6 +13812,42 @@ export const variants: Variant[] = [
       "Lexend"
     ],
     "source": "switchboard"
+  },
+  {
+    "id": "lane-timeline/linen",
+    "category": "lane-timeline",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "Lanes on one time axis over soft gray tracks: a dashed white band for each grace period, an ink tick where the lane was due, a blue bar for time present with a ringed dot at the join and a hollow dot where it left, fine hatching for time owed past grace, and a soft blue now playhead.",
+    "useWhen": [
+      "Who joined a call, shift or session and when, against when they were expected",
+      "A handful of lanes on a light, calm dashboard"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Many lanes or long ranges, where a full Gantt chart fits better"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "soft",
+        "timeline"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 376
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   },
   {
     "id": "gauge/backhaul",
@@ -15183,6 +15492,42 @@ export const variants: Variant[] = [
     "source": "whisper"
   },
   {
+    "id": "verdict/linen",
+    "category": "verdict",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray line of why, and a deep blue pill with an underlined text link beside it; tone changes the surface (hatched blue, a light blue wash, an outline or plain white) instead of using red or green.",
+    "useWhen": [
+      "Stating the answer at the top of an operations page before any figure",
+      "Pages that have one recommended action and one quieter alternative"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Alerts that must be read as errors with a strong color"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 900,
+      "height": 133
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
+  },
+  {
     "id": "dialog/linen",
     "category": "dialog",
     "slug": "linen",
@@ -15292,6 +15637,44 @@ export const variants: Variant[] = [
       "Urbanist"
     ],
     "source": "sidetone"
+  },
+  {
+    "id": "notifications/linen",
+    "category": "notifications",
+    "slug": "linen",
+    "title": "Linen",
+    "description": "A white panel with 12px corners on one hairline: the title and a quiet mark-all-read in the header, updates under faint day headings, unread rows on a soft gray tint with their time set in ink, and a photo or a ringed bell leading each row.",
+    "useWhen": [
+      "A bell popover or sheet in a light operations app",
+      "Feeds that mix updates from people with updates from the system"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Notification centers that need filters, tabs or inline actions per row"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "neutral",
+        "soft"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 460,
+      "height": 547
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ]
   }
 ]
 
@@ -15473,6 +15856,7 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/switchboard": Ex_quick_actions_switchboard,
   "quick-actions/tandem": Ex_quick_actions_tandem,
   "quick-actions/whisper": Ex_quick_actions_whisper,
+  "command-palette/linen": Ex_command_palette_linen,
   "kpi/airtime": Ex_kpi_airtime,
   "kpi/backhaul": Ex_kpi_backhaul,
   "kpi/busylamp": Ex_kpi_busylamp,
@@ -15574,6 +15958,8 @@ export const examples: Record<string, ComponentType> = {
   "list/wallboard": Ex_list_wallboard,
   "list/wallboard-queues": Ex_list_wallboard_queues,
   "list/whisper": Ex_list_whisper,
+  "deadline-strip/linen": Ex_deadline_strip_linen,
+  "step-progress/linen": Ex_step_progress_linen,
   "chart-line/dialtone": Ex_chart_line_dialtone,
   "chart-line/linen": Ex_chart_line_linen,
   "chart-line/tandem": Ex_chart_line_tandem,
@@ -15616,6 +16002,8 @@ export const examples: Record<string, ComponentType> = {
   "chart-stacked/tandem": Ex_chart_stacked_tandem,
   "chart-stacked/trunkcall": Ex_chart_stacked_trunkcall,
   "chart-stacked/whisper": Ex_chart_stacked_whisper,
+  "waterfall/linen": Ex_waterfall_linen,
+  "variance-bars/linen": Ex_variance_bars_linen,
   "chart-donut/airtime": Ex_chart_donut_airtime,
   "chart-donut/hookflash": Ex_chart_donut_hookflash,
   "chart-donut/huntgroup": Ex_chart_donut_huntgroup,
@@ -15635,6 +16023,7 @@ export const examples: Record<string, ComponentType> = {
   "heatmap/partyline": Ex_heatmap_partyline,
   "heatmap/ringback": Ex_heatmap_ringback,
   "heatmap/switchboard": Ex_heatmap_switchboard,
+  "lane-timeline/linen": Ex_lane_timeline_linen,
   "gauge/backhaul": Ex_gauge_backhaul,
   "gauge/busylamp": Ex_gauge_busylamp,
   "gauge/hookflash": Ex_gauge_hookflash,
@@ -15681,7 +16070,9 @@ export const examples: Record<string, ComponentType> = {
   "sparkline/trunkcall": Ex_sparkline_trunkcall,
   "sparkline/wallboard": Ex_sparkline_wallboard,
   "sparkline/whisper": Ex_sparkline_whisper,
+  "verdict/linen": Ex_verdict_linen,
   "dialog/linen": Ex_dialog_linen,
   "empty-state/linen": Ex_empty_state_linen,
   "empty-state/sidetone": Ex_empty_state_sidetone,
+  "notifications/linen": Ex_notifications_linen,
 }

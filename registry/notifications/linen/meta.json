@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "A white panel with 12px corners on one hairline: the title and a quiet mark-all-read in the header, updates under faint day headings, unread rows on a soft gray tint with their time set in ink, and a photo or a ringed bell leading each row.",
+  "useWhen": [
+    "A bell popover or sheet in a light operations app",
+    "Feeds that mix updates from people with updates from the system"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Notification centers that need filters, tabs or inline actions per row"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "neutral",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 460,
+    "height": 547
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

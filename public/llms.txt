@@ -12,7 +12,7 @@
 
 Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/<variant>.json.
 
-Library version 2026.12.10: 388 variants in 27 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.10: 396 variants in 35 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -1973,6 +1973,47 @@ Soft gray 22px-rounded tiles on a white card: the icon in a white circle, label 
 - Avoid when: Dark interfaces; More than six actions, where a menu is clearer
 - Add: `npx kaaru add quick-actions/whisper`
 
+## Command palettes (`command-palette`)
+
+⌘K search over pages, records and actions.
+
+```ts
+export type CommandItem = {
+  id: string
+  label: string
+  /** Heading the item is listed under, e.g. "Pages" or "Numbers". */
+  group: string
+  /** A short code or key shown in mono, e.g. a number or an id. */
+  code?: string
+  detail?: string
+  icon?: IconSvgElement
+}
+
+export type CommandPaletteProps = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  placeholder: string
+  items: CommandItem[]
+  onSelect?: (id: string) => void
+  emptyLabel: string
+  /**
+   * "modal" (default) uses the native <dialog> top layer.
+   * "inline" renders the panel in place, for previews and docs.
+   */
+  presentation?: "modal" | "inline"
+}
+```
+
+### command-palette/linen — Linen
+
+A white search panel with 16px corners on one hairline: a 48px field with an esc key cap, results under faint group headings, the row under the cursor on a soft gray tint, codes in mono and an arrow that appears on the active row.
+
+- Tags: light, compact, flat, hairline, neutral, keyboard
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Jumping to pages, records and settings in a light operations app; Apps where people look things up by a code or a number
+- Avoid when: Dark interfaces; Search that needs filters, previews or long result descriptions
+- Add: `npx kaaru add command-palette/linen`
+
 ## KPI tiles (`kpi`)
 
 One headline number with its change and a hint of history.
@@ -3101,6 +3142,69 @@ A quiet feed on a white card: hairlines between items, a small glyph circle and 
 - Avoid when: Dark interfaces; Long logs that need sorting or paging
 - Add: `npx kaaru add list/whisper`
 
+## Deadline strips (`deadline-strip`)
+
+Items placed by time left, from overdue to later.
+
+```ts
+export type DeadlineItem = {
+  id: string
+  label: string
+  detail: string
+  /** Minutes until it is due. Negative means overdue. */
+  minutesLeft: number
+  priority?: "high" | "normal"
+}
+
+export type DeadlineStripProps = {
+  title: string
+  subtitle: string
+  items: DeadlineItem[]
+  /** Items due within this many minutes count as due soon. */
+  soonWithinMin: number
+  /** How far ahead the strip reaches, in minutes. */
+  horizonMin: number
+  labels: { overdue: string; soon: string; later: string; now: string }
+  onSelect?: (id: string) => void
+}
+```
+
+### deadline-strip/linen — Linen
+
+A strip of time left: overdue under a faint hatched blue wash, a "now" playhead with a knob, due soon up to a dashed rule, and later on a square-root scale. Each item is a thin blue mark; high priority stands taller, the most urgent is tallest. Hover or arrow keys quiet the rest and name the item in a small white card.
+
+- Tags: light, comfortable, flat, hairline, soft, interactive, tooltip
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: A queue where the shape of the day matters more than the list: callbacks, tickets, approvals by time left; Light, calm dashboards that pair the strip with a full list elsewhere
+- Avoid when: Dark interfaces; More than about 40 items, where the marks crowd together; When each item needs its own row of detail
+- Add: `npx kaaru add deadline-strip/linen`
+
+## Step progress (`step-progress`)
+
+Named stages on a line, with the current one marked and a held state.
+
+```ts
+export type StepProgressProps = {
+  steps: { id: string; label: string }[]
+  /** Index of the current step. Steps before it are done. */
+  current: number
+  /** The current step is waiting on someone. */
+  held?: boolean
+  heldLabel?: string
+  caption?: string
+}
+```
+
+### step-progress/linen — Linen
+
+Stage names as small words over a thin 3px blue line: done stages gray, the current one in weight, later ones faint; a held step stops the line halfway and names what it waits on, and phones show only the current stage with its count.
+
+- Tags: light, compact, flat, hairline, neutral, line
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Showing where an order, a port-in or an invoice stands inside a row or a card; Light operations apps that track short linear processes
+- Avoid when: Dark interfaces; Processes with more than about six stages or branching paths
+- Add: `npx kaaru add step-progress/linen`
+
 ## Line charts (`chart-line`)
 
 Change over time for one to three series.
@@ -3590,6 +3694,69 @@ Stems instead of stacks: a thin ink stem per period for the first series, topped
 - Avoid when: Three-part splits, since only the first two series are drawn; Readers who need to compare part sizes exactly
 - Add: `npx kaaru add chart-stacked/whisper`
 
+## Waterfalls (`waterfall`)
+
+A start, the steps up and down, and the end.
+
+```ts
+export type WaterfallStep = {
+  label: string
+  /** For a total, the level; for a step, the change (negative goes down). */
+  value: number
+  total?: boolean
+}
+
+export type WaterfallProps = {
+  title: string
+  subtitle: string
+  steps: WaterfallStep[]
+  unit?: string
+}
+```
+
+### waterfall/linen — Linen
+
+Plan-to-actual bridge: totals stand on the floor (the first in light blue, later ones deep blue), steps float between running levels joined by dashed hairlines, gains solid blue and losses outlined. Figures sit above each bar; hover or arrow keys quiet the rest and show the level before and after.
+
+- Tags: light, comfortable, flat, hairline, soft, tooltip
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Explaining how a figure moved from plan or last period to actual, step by step; Light, calm dashboards with three to eight steps
+- Avoid when: Dark interfaces; More than about ten steps, where the names crowd under the columns; Trends over time
+- Add: `npx kaaru add waterfall/linen`
+
+## Variance bars (`variance-bars`)
+
+Bars that grow either way from plan, for ahead or behind.
+
+```ts
+export type VarianceRow = {
+  label: string
+  /** Difference from plan, in percent. Negative is behind. */
+  value: number
+  /** Optional context, e.g. the row's share of the total, shown as text. */
+  detail?: string
+}
+
+export type VarianceBarsProps = {
+  title: string
+  subtitle: string
+  rows: VarianceRow[]
+  labels: { behind: string; ahead: string }
+  /** Differences smaller than this, either way, count as on plan. */
+  threshold?: number
+}
+```
+
+### variance-bars/linen — Linen
+
+Bars from a center line on a thin gray track: ahead grows toward the end in solid blue, behind toward the start as a blue outline, behind past the threshold in fine hatching, and anything inside the soft gray on-plan band quieted. The two ends are named once above.
+
+- Tags: light, comfortable, flat, hairline, soft, diverging
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Showing which teams, regions or lines are ahead of or behind plan, and by how much; Light, calm dashboards where a small tolerance counts as on plan
+- Avoid when: Dark interfaces; Absolute values with no plan to compare against
+- Add: `npx kaaru add variance-bars/linen`
+
 ## Donut charts (`chart-donut`)
 
 Share of a whole across two to six parts.
@@ -3852,6 +4019,49 @@ Dark dot-matrix heatmap: each cell is a round lamp whose size and green step gro
 - Use when: Dark staffing views of calls by day and hour; Grids up to about 7 by 14 cells
 - Avoid when: Light interfaces; Grids where small value differences matter
 - Add: `npx kaaru add heatmap/switchboard`
+
+## Lane timelines (`lane-timeline`)
+
+A few lanes on one time axis, with joins and grace periods.
+
+```ts
+export type Lane = {
+  id: string
+  label: string
+  detail?: string
+  status: "on" | "late" | "missed" | "done"
+  /** When the lane was expected to start, in minutes from the range start. */
+  start: number
+  /** When it actually joined, if it did. */
+  joinedAt?: number
+  /** When it left, if it has. */
+  leftAt?: number
+  /** Until when a late join is still fine. */
+  graceUntil?: number
+}
+
+export type LaneTimelineProps = {
+  title: string
+  subtitle: string
+  /** The time axis, in minutes. */
+  range: { from: number; to: number }
+  ticks: { at: number; label: string }[]
+  /** Where "now" is on the axis. */
+  now?: number
+  lanes: Lane[]
+  statusLabels: { on: string; late: string; missed: string; done: string }
+}
+```
+
+### lane-timeline/linen — Linen
+
+Lanes on one time axis over soft gray tracks: a dashed white band for each grace period, an ink tick where the lane was due, a blue bar for time present with a ringed dot at the join and a hollow dot where it left, fine hatching for time owed past grace, and a soft blue now playhead.
+
+- Tags: light, comfortable, flat, hairline, soft, timeline
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Who joined a call, shift or session and when, against when they were expected; A handful of lanes on a light, calm dashboard
+- Avoid when: Dark interfaces; Many lanes or long ranges, where a full Gantt chart fits better
+- Add: `npx kaaru add lane-timeline/linen`
 
 ## Gauges (`gauge`)
 
@@ -4363,6 +4573,36 @@ A single 1.5px ink line with no fill or axes, beside a muted label and the curre
 - Avoid when: Dark interfaces; Trends people must read exact values from
 - Add: `npx kaaru add sparkline/whisper`
 
+## Verdicts (`verdict`)
+
+The one-sentence answer at the top of a page, with what to do.
+
+```ts
+export type VerdictProps = {
+  /** A short label above the headline, e.g. "Right now". */
+  eyebrow?: string
+  headline: string
+  body?: string
+  /** The one recommended action. */
+  action?: string
+  /** A quieter alternative, shown as a text link. */
+  altAction?: string
+  tone?: "neutral" | "positive" | "warning" | "critical"
+  onAction?: () => void
+  onAltAction?: () => void
+}
+```
+
+### verdict/linen — Linen
+
+The page's first card: a faint eyebrow, one firm 19px medium sentence, a gray line of why, and a deep blue pill with an underlined text link beside it; tone changes the surface (hatched blue, a light blue wash, an outline or plain white) instead of using red or green.
+
+- Tags: light, comfortable, flat, hairline, neutral, pill
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Stating the answer at the top of an operations page before any figure; Pages that have one recommended action and one quieter alternative
+- Avoid when: Dark interfaces; Alerts that must be read as errors with a strong color
+- Add: `npx kaaru add verdict/linen`
+
 ## Dialogs (`dialog`)
 
 Confirm a decision before it happens.
@@ -4430,3 +4670,38 @@ Centered on a charcoal card: a lime-tinted round icon, a bold short title, a gra
 - Use when: An all-clear or no-data state inside a dark dashboard card; When the next step is one obvious action
 - Avoid when: Light interfaces; Full-page onboarding, which needs more room
 - Add: `npx kaaru add empty-state/sidetone`
+
+## Notifications (`notifications`)
+
+A panel of updates grouped by when, with unread markers.
+
+```ts
+export type NotificationItem = {
+  id: string
+  text: string
+  /** What it is about, e.g. a number, an order or a queue. */
+  subject?: string
+  time: string
+  unread?: boolean
+  person?: { name: string; avatar: string }
+}
+
+export type NotificationsProps = {
+  title: string
+  groups: { label: string; items: NotificationItem[] }[]
+  markAllLabel?: string
+  emptyLabel: string
+  onOpen?: (id: string) => void
+  onMarkAllRead?: () => void
+}
+```
+
+### notifications/linen — Linen
+
+A white panel with 12px corners on one hairline: the title and a quiet mark-all-read in the header, updates under faint day headings, unread rows on a soft gray tint with their time set in ink, and a photo or a ringed bell leading each row.
+
+- Tags: light, compact, flat, hairline, neutral, soft
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: A bell popover or sheet in a light operations app; Feeds that mix updates from people with updates from the system
+- Avoid when: Dark interfaces; Notification centers that need filters, tabs or inline actions per row
+- Add: `npx kaaru add notifications/linen`
