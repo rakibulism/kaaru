@@ -7,7 +7,29 @@ const PHONE = "@media (max-width: 639px)"
 const focusRing = { outline: "2px solid var(--k-focus)", outlineOffset: 2 }
 
 /** One block of the account page: a title, a line on what it's for, then its rows. */
-export function Section({ id, title, subtitle, children, side }: { id?: string; title: string; subtitle: string; children: ReactNode; side?: ReactNode }) {
+export function Section({
+  id,
+  title,
+  subtitle,
+  children,
+  side,
+  bare,
+}: {
+  id?: string
+  title: string
+  subtitle: string
+  children: ReactNode
+  side?: ReactNode
+  /** The page's only section: the page head already says what it is, so only its actions show. */
+  bare?: boolean
+}) {
+  if (bare)
+    return (
+      <section aria-label={title} {...stylex.props(s.section)}>
+        {side ? <div {...stylex.props(s.bareSide)}>{side}</div> : null}
+        <div {...stylex.props(s.body)}>{children}</div>
+      </section>
+    )
   return (
     <section id={id} aria-labelledby={id ? `${id}-t` : undefined} {...stylex.props(s.section)}>
       <div {...stylex.props(s.head)}>
@@ -85,6 +107,7 @@ export const s = stylex.create({
     borderTopColor: "var(--k-line)",
     scrollMarginTop: 88,
   },
+  bareSide: { display: "flex", justifyContent: "flex-end" },
   head: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 16, flexWrap: "wrap" },
   headText: { display: "flex", flexDirection: "column", gap: 4, minWidth: 0, maxWidth: 560 },
   title: { margin: 0, fontSize: 20, lineHeight: "28px", fontWeight: 500, letterSpacing: "-0.01em" },

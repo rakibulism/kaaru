@@ -120,7 +120,7 @@ export function AccountMenu() {
               Public profile
             </Link>
           ) : null}
-          <Link href="/account#activity" role="menuitem" data-menu-item="" data-hover-item="" data-sound="link" {...stylex.props(styles.item)}>
+          <Link href="/account/activity" role="menuitem" data-menu-item="" data-hover-item="" data-sound="link" {...stylex.props(styles.item)}>
             <HugeiconsIcon icon={Activity01Icon} size={16} strokeWidth={1.6} />
             Activity
           </Link>

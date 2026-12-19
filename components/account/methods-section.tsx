@@ -33,7 +33,7 @@ type Open = null | "email" | "phone" | "password" | "authenticator"
 
 const when = (t: number) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(t)
 
-export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuthId; providers: OAuthId[] }) {
+export function MethodsSection({ me, taken, providers, bare }: { me: Me; taken?: OAuthId; providers: OAuthId[]; bare?: boolean }) {
   const [open, setOpen] = useState<Open>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<Record<string, string>>({})
@@ -56,7 +56,7 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
     if (!taken) return
     toast(`That ${OAUTH_NAME[taken]} account already belongs to another Kaaru account.`, "error")
     // Said once; a refresh shouldn't say it again.
-    history.replaceState(null, "", `${location.pathname}#methods`)
+    history.replaceState(null, "", location.pathname)
   }, [taken])
 
   const toggle = (o: Open) => {
@@ -158,11 +158,11 @@ export function MethodsSection({ me, taken, providers }: { me: Me; taken?: OAuth
     setBusy(provider)
     const r = await startLink(provider)
     if (!r.ok) return fail(r)
-    await signIn(provider, { redirectTo: "/account#methods" })
+    await signIn(provider, { redirectTo: "/account/sign-in" })
   }
 
   return (
-    <Section id="methods" title="Sign-in methods" subtitle="Every way you can get into your account. Keep at least two, so losing one never locks you out.">
+    <Section id="methods" bare={bare} title="Sign-in methods" subtitle="Every way you can get into your account. Keep at least two, so losing one never locks you out.">
       <Row title="Account ID" value={<span style={{ fontFamily: "var(--font-geist-mono), ui-monospace, monospace" }}>{me.handle}</span>} actions={<SmallButton onClick={() => navigator.clipboard?.writeText(me.handle).then(() => toast("Account ID copied"))}>Copy</SmallButton>} />
 
       <Row title="Email" value={me.email ?? "Not added"} actions={<SmallButton onClick={() => toggle("email")} aria-expanded={open === "email"}>{me.email ? "Change" : "Add"}</SmallButton>}>

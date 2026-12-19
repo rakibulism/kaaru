@@ -13,7 +13,7 @@ import { Row, Section, Switch } from "./settings-ui"
 const savePrefs = (p: Prefs) =>
   fetch("/api/me/prefs", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(p) }).catch(() => {})
 
-export function PrefsSection() {
+export function PrefsSection({ bare }: { bare?: boolean }) {
   const theme = useThemeChoice()
   const sound = useSoundPrefs()
   const notify = useNotifyState()
@@ -45,7 +45,7 @@ export function PrefsSection() {
         : "A note when new components or updates land, on this device."
 
   return (
-    <Section id="preferences" title="Preferences" subtitle="How Kaaru looks and sounds. Saved to your account, so they follow you to any device.">
+    <Section id="preferences" bare={bare} title="Preferences" subtitle="How Kaaru looks and sounds. Saved to your account, so they follow you to any device.">
       <Row
         title="Theme"
         value="Device default follows your system's light or dark setting."

@@ -100,7 +100,7 @@ export default function TermsOfService() {
 
       <LegalSection title="Ending your use">
         <P>
-          You can stop using Kaaru and delete your account at any time from <A href="/account">Account</A>. Accounts that break these terms may
+          You can stop using Kaaru and delete your account at any time from <A href="/account/privacy">Privacy and data</A> in your account. Accounts that break these terms may
           be suspended or removed.
         </P>
       </LegalSection>
