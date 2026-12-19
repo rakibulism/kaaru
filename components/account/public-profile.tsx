@@ -16,13 +16,19 @@ const PHONE = "@media (max-width: 639px)"
 
 type Props = { name: string; username: string; avatar: AvatarSpec; joined: number; github: string | null; items: Contribution[] | null }
 
-const day = (t: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(new Date(t))
 /** "Dec 19", with the year only when it isn't this year. */
 const short = (t: string) => {
   const d = new Date(t)
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", ...(d.getFullYear() === new Date().getFullYear() ? {} : { year: "numeric" }) }).format(d)
 }
-const STATE: Record<Outcome, string> = { waiting: "Open", added: "Added", "not-planned": "Not planned", built: "Merged", fixed: "Merged", merged: "Merged" }
+/** What happened, as the log line starts: "Added to Kaaru Dec 19". */
+const DONE: Record<Exclude<Outcome, "waiting">, string> = {
+  added: "Added to Kaaru",
+  built: "Built into Kaaru",
+  fixed: "Fixed in Kaaru",
+  merged: "Merged",
+  "not-planned": "Not planned",
+}
 
 /** On the shelf: work that led to a component in the catalog, shown as that component. */
 const onShelf = (i: Contribution) => (i.outcome === "added" && !!i.category) || ((i.outcome === "built" || i.outcome === "fixed") && !!i.variant)
@@ -30,9 +36,10 @@ const onShelf = (i: Contribution) => (i.outcome === "added" && !!i.category) || 
 /** Someone's public page: who they are, and what they asked Kaaru for or gave it. */
 export function PublicProfile({ name, username, avatar, joined, github, items }: Props) {
   const shelf = items?.filter(onShelf) ?? []
-  const rest = items?.filter((i) => !onShelf(i)) ?? []
-  const requests = rest.filter((i) => i.kind === "request")
-  const submissions = rest.filter((i) => i.kind === "submission")
+  // The logs keep everything, newest first, so approved work stays listed with what became of it.
+  const log = [...(items ?? [])].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  const requests = log.filter((i) => i.kind === "request")
+  const submissions = log.filter((i) => i.kind === "submission")
   const first = name.split(" ")[0]
   return (
     <div {...stylex.props(st.page)}>
@@ -78,20 +85,20 @@ export function PublicProfile({ name, username, avatar, joined, github, items }:
             title="Submitted"
             subtitle={
               <>
-                Components and fixes sent to Kaaru as pull requests.{" "}
+                Every pull request {first} sent, and what became of it.{" "}
                 <a href="https://github.com/rakibulism/kaaru/blob/main/CONTRIBUTING.md#send-in-a-component" target="_blank" rel="noopener" {...stylex.props(st.inline)}>
                   How to send one in
                 </a>
               </>
             }
             items={submissions}
-            empty={shelf.some((i) => i.kind === "submission") ? "Nothing waiting." : "No submissions yet."}
+            empty="No submissions yet."
           />
           <List
             title="Requested"
-            subtitle="Components asked for as GitHub issues."
+            subtitle={`Every component ${first} asked for on GitHub, and what became of it.`}
             items={requests}
-            empty={shelf.some((i) => i.kind === "request") ? "Nothing waiting." : "No requests yet."}
+            empty="No requests yet."
           />
         </div>
         </>
@@ -110,21 +117,66 @@ function List({ title, subtitle, items, empty }: { title: string; subtitle: Reac
       {items.length ? (
         <ul {...stylex.props(st.ul)}>
           {items.map((i) => (
-            <li key={i.number}>
-              <a href={i.url} target="_blank" rel="noopener" data-sound="link" {...stylex.props(st.item, i.outcome === "not-planned" && st.itemDone)}>
-                <span {...stylex.props(st.itemTitle)}>{i.title}</span>
-                <span {...stylex.props(st.itemMeta)}>
-                  {STATE[i.outcome]} · #{i.number} · {day(i.doneAt ?? i.createdAt)}
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={13} strokeWidth={1.7} />
-                </span>
-              </a>
-            </li>
+            <LogRow key={i.number} item={i} />
           ))}
         </ul>
       ) : (
         <p {...stylex.props(st.none)}>{empty}</p>
       )}
     </section>
+  )
+}
+
+/** "Component request: search bar" reads as "Search bar". */
+const plainTitle = (t: string) => {
+  const s = t.replace(/^component request:\s*/i, "").trim() || t
+  return s.charAt(0).toUpperCase() + s.slice(1)
+}
+
+/**
+ * One line of the log: what was asked for or sent, then its story in dates ("Asked Dec 18 ·
+ * Added to Kaaru Dec 19"). Work that reached the catalog links to it; the GitHub link sits beside.
+ */
+function LogRow({ item: i }: { item: Contribution }) {
+  const asked = i.kind === "request" ? "Asked" : "Sent"
+  const inKaaru = onShelf(i) ? (i.variant ? `/${i.variant}` : `/${i.category}`) : null
+  const name = i.kind === "request" && i.outcome === "added" && i.category ? (getCategory(i.category)?.title ?? plainTitle(i.title)) : plainTitle(i.title)
+  return (
+    <li {...stylex.props(st.item, i.outcome === "not-planned" && st.itemDone)}>
+      <div {...stylex.props(st.itemTop)}>
+        {inKaaru ? (
+          <a href={inKaaru} data-sound="link" {...stylex.props(st.itemTitle, st.itemLink)}>
+            {name}
+          </a>
+        ) : (
+          <span {...stylex.props(st.itemTitle)}>{name}</span>
+        )}
+        <a href={i.url} target="_blank" rel="noopener" data-sound="link" aria-label={`#${i.number} on GitHub`} {...stylex.props(st.gh2)}>
+          #{i.number}
+          <HugeiconsIcon icon={ArrowUpRight01Icon} size={13} strokeWidth={1.7} />
+        </a>
+      </div>
+      <p {...stylex.props(st.itemMeta)}>
+        {asked} {short(i.createdAt)}
+        {" · "}
+        {i.outcome === "waiting" ? (
+          i.kind === "request" ? "Waiting for a look" : "Waiting for review"
+        ) : (
+          <strong {...stylex.props(st.state, i.outcome === "not-planned" && st.stateMuted)}>
+            {DONE[i.outcome]}
+            {i.doneAt ? ` ${short(i.doneAt)}` : ""}
+          </strong>
+        )}
+        {inKaaru ? (
+          <>
+            {" · "}
+            <a href={inKaaru} data-sound="link" {...stylex.props(st.inline)}>
+              {i.variant ? "See it" : "See the looks"}
+            </a>
+          </>
+        ) : null}
+      </p>
+    </li>
   )
 }
 
@@ -220,12 +272,24 @@ const st = stylex.create({
     borderBottomStyle: "solid",
     borderBottomColor: "var(--k-line)",
     color: "var(--k-text)",
-    textDecoration: "none",
-    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
   },
   itemDone: { color: "var(--k-muted)" },
-  itemTitle: { fontSize: 15, lineHeight: "22px", fontWeight: 500, overflowWrap: "anywhere" },
-  itemMeta: { display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--k-muted)" },
+  itemTop: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, minWidth: 0 },
+  itemTitle: { fontSize: 15, lineHeight: "22px", fontWeight: 500, overflowWrap: "anywhere", minWidth: 0 },
+  itemLink: { color: "inherit", textDecoration: { default: "none", ":hover": "underline" }, textUnderlineOffset: 3 },
+  gh2: {
+    flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 4,
+    fontSize: 13,
+    color: { default: "var(--k-muted)", ":hover": "var(--k-text)" },
+    textDecoration: "none",
+    fontVariantNumeric: "tabular-nums",
+  },
+  itemMeta: { margin: 0, fontSize: 13, lineHeight: "20px", color: "var(--k-muted)" },
+  state: { fontWeight: 500, color: "var(--k-text)" },
+  stateMuted: { fontWeight: 400, color: "var(--k-muted)" },
   none: { margin: 0, paddingBlock: 14, fontSize: 14, color: "var(--k-muted)", borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: "var(--k-line)" },
   empty: { display: "flex", alignItems: "center", gap: 20, paddingBlock: 24, borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: "var(--k-line)" },
   emptyText: { margin: 0, maxWidth: 460, fontSize: 15, lineHeight: "22px", color: "var(--k-muted)" },
