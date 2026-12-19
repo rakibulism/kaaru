@@ -19,7 +19,7 @@ A submission is a pull request that adds a variant (a new look for an existing p
 
 ### Steps
 
-1. Fork the repo, then branch from `dev`. Pull requests go into `dev`, never `main`.
+1. Fork the repo and work on any branch in your fork, starting from `dev`.
 2. `pnpm install`, then `pnpm dev`. The catalog runs at http://localhost:3272.
 3. Add `registry/<category>/<variant>/` with three files:
    - `component.tsx`: the component, taking its props from `../_contract`.
@@ -40,7 +40,11 @@ A submission is a pull request that adds a variant (a new look for an existing p
    ```
    Then open `/<category>/<variant>` in the catalog and look at it at 375, 768 and 1440.
 7. Add one line under today's date in the **Library** section of `CHANGELOG.md`.
-8. Open the pull request into `dev` and fill in the checklist.
+8. Open the pull request and fill in the checklist. Whatever branch it targets, it's moved within seconds to its own branch here, `pr/<number>` (for example `pr/12`), with a note saying so. Keep pushing to the same branch in your fork; the pull request picks it up.
+
+### Where pull requests go
+
+`main` (the live site) and `dev` (the next release) are protected: only the maintainer updates them. Each pull request from a fork gets its own `pr/<number>` branch, copied from `dev`. Once it's reviewed and merged there, the maintainer brings it into `dev`, and it reaches the site with the next release.
 
 ## License
 
