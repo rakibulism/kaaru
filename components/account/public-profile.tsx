@@ -28,6 +28,7 @@ const DONE: Record<Exclude<Outcome, "waiting">, string> = {
   fixed: "Fixed in Kaaru",
   merged: "Merged",
   "not-planned": "Not planned",
+  closed: "Closed without merging",
 }
 
 /** On the shelf: work that led to a component in the catalog, shown as that component. */
@@ -142,7 +143,7 @@ function LogRow({ item: i }: { item: Contribution }) {
   const inKaaru = onShelf(i) ? (i.variant ? `/${i.variant}` : `/${i.category}`) : null
   const name = i.kind === "request" && i.outcome === "added" && i.category ? (getCategory(i.category)?.title ?? plainTitle(i.title)) : plainTitle(i.title)
   return (
-    <li {...stylex.props(st.item, i.outcome === "not-planned" && st.itemDone)}>
+    <li {...stylex.props(st.item, (i.outcome === "not-planned" || i.outcome === "closed") && st.itemDone)}>
       <div {...stylex.props(st.itemTop)}>
         {inKaaru ? (
           <a href={inKaaru} data-sound="link" {...stylex.props(st.itemTitle, st.itemLink)}>
@@ -162,7 +163,7 @@ function LogRow({ item: i }: { item: Contribution }) {
         {i.outcome === "waiting" ? (
           i.kind === "request" ? "Waiting for a look" : "Waiting for review"
         ) : (
-          <strong {...stylex.props(st.state, i.outcome === "not-planned" && st.stateMuted)}>
+          <strong {...stylex.props(st.state, (i.outcome === "not-planned" || i.outcome === "closed") && st.stateMuted)}>
             {DONE[i.outcome]}
             {i.doneAt ? ` ${short(i.doneAt)}` : ""}
           </strong>

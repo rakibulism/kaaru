@@ -12,8 +12,9 @@ const REPO = "rakibulism/kaaru"
  * - built: a merged pull request that added a component
  * - fixed: a merged pull request that changed one
  * - merged: a merged pull request that touched no component (docs, the site)
+ * - closed: a pull request closed without merging
  */
-export type Outcome = "waiting" | "added" | "not-planned" | "built" | "fixed" | "merged"
+export type Outcome = "waiting" | "added" | "not-planned" | "built" | "fixed" | "merged" | "closed"
 
 export type Contribution = {
   number: number
@@ -113,8 +114,11 @@ export async function contributions(login: string): Promise<Contribution[] | nul
         const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at }
         if (i.pull_request) {
           const merged = i.pull_request.merged_at
-          // A pull request closed without merging never became part of Kaaru.
-          if (!merged) return i.state === "open" ? { ...base, kind: "submission", outcome: "waiting", doneAt: null, category: null, variant: null } : null
+          if (!merged) {
+            if (i.state === "open") return { ...base, kind: "submission", outcome: "waiting", doneAt: null, category: null, variant: null }
+            // Closed without merging: it stays in the person's log, so they see what happened to it.
+            return { ...base, kind: "submission", outcome: "closed", doneAt: i.closed_at, category: null, variant: null }
+          }
           const { outcome, variant } = await prOutcome(i.number, headers)
           return { ...base, kind: "submission", outcome, doneAt: merged, category: variant ? getVariant(variant)!.category : null, variant }
         }
@@ -123,12 +127,12 @@ export async function contributions(login: string): Promise<Contribution[] | nul
         if (i.state === "open") return { ...base, kind: "request", outcome: "waiting", doneAt: null, category, variant: null }
         // Closed as not planned: it wasn't built. Closed any other way: it's in Kaaru, shown as its
         // category's card when the name matches one.
-        if (i.state_reason === "not_planned") return { ...base, kind: "request", outcome: "not-planned", doneAt: null, category: null, variant: null }
+        if (i.state_reason === "not_planned") return { ...base, kind: "request", outcome: "not-planned", doneAt: i.closed_at, category: null, variant: null }
         return { ...base, kind: "request", outcome: "added", doneAt: i.closed_at, category, variant: null }
       }),
     )
-    // Done first (newest done first), then waiting (newest first), then not planned.
-    const rank: Record<Outcome, number> = { built: 0, added: 0, fixed: 0, merged: 1, waiting: 2, "not-planned": 3 }
+    // Done first (newest done first), then waiting (newest first), then not planned or closed.
+    const rank: Record<Outcome, number> = { built: 0, added: 0, fixed: 0, merged: 1, waiting: 2, "not-planned": 3, closed: 3 }
     return out
       .filter((x): x is Contribution => !!x)
       .sort((a, b) => rank[a.outcome] - rank[b.outcome] || (b.doneAt ?? b.createdAt).localeCompare(a.doneAt ?? a.createdAt))
