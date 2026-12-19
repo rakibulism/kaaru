@@ -174,6 +174,20 @@ import Ex_tab_bar_wallboard from "@/registry/tab-bar/wallboard/example"
 import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
 import Ex_tab_bar_wirecenter from "@/registry/tab-bar/wirecenter/example"
 import Ex_workspace_switcher_graphite from "@/registry/workspace-switcher/graphite/example"
+import Ex_breadcrumb_backhaul from "@/registry/breadcrumb/backhaul/example"
+import Ex_breadcrumb_busylamp from "@/registry/breadcrumb/busylamp/example"
+import Ex_breadcrumb_crossbar from "@/registry/breadcrumb/crossbar/example"
+import Ex_breadcrumb_dialtone from "@/registry/breadcrumb/dialtone/example"
+import Ex_breadcrumb_keepalive from "@/registry/breadcrumb/keepalive/example"
+import Ex_breadcrumb_linen from "@/registry/breadcrumb/linen/example"
+import Ex_breadcrumb_loopback from "@/registry/breadcrumb/loopback/example"
+import Ex_breadcrumb_offhook from "@/registry/breadcrumb/offhook/example"
+import Ex_breadcrumb_ratedeck from "@/registry/breadcrumb/ratedeck/example"
+import Ex_breadcrumb_sidetone from "@/registry/breadcrumb/sidetone/example"
+import Ex_breadcrumb_switchboard from "@/registry/breadcrumb/switchboard/example"
+import Ex_breadcrumb_tandem from "@/registry/breadcrumb/tandem/example"
+import Ex_breadcrumb_wallboard from "@/registry/breadcrumb/wallboard/example"
+import Ex_breadcrumb_whisper from "@/registry/breadcrumb/whisper/example"
 import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
 import Ex_tabs_dialplan from "@/registry/tabs/dialplan/example"
 import Ex_tabs_graphite from "@/registry/tabs/graphite/example"
@@ -712,7 +726,7 @@ export const families: Family[] = [
   {
     "id": "linen",
     "title": "Linen",
-    "count": 27,
+    "count": 28,
     "themes": [
       "light"
     ],
@@ -728,6 +742,7 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "tabs",
       "filter-bar",
       "command-palette",
@@ -790,7 +805,7 @@ export const families: Family[] = [
   {
     "id": "switchboard",
     "title": "Switchboard",
-    "count": 22,
+    "count": 23,
     "themes": [
       "dark"
     ],
@@ -807,6 +822,7 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "tabs",
       "quick-actions",
       "kpi",
@@ -863,7 +879,7 @@ export const families: Family[] = [
   {
     "id": "keepalive",
     "title": "Keepalive",
-    "count": 19,
+    "count": 20,
     "themes": [
       "dark",
       "light"
@@ -880,6 +896,7 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "tabs",
       "filter-bar",
       "quick-actions",
@@ -892,6 +909,146 @@ export const families: Family[] = [
       "chart-donut",
       "meter",
       "sparkline"
+    ]
+  },
+  {
+    "id": "tandem",
+    "title": "Tandem",
+    "count": 20,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "wallboard",
+    "title": "Wallboard",
+    "count": 20,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "busylamp",
+    "title": "Busylamp",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
+      "meter"
+    ]
+  },
+  {
+    "id": "offhook",
+    "title": "Offhook",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter"
     ]
   },
   {
@@ -929,81 +1086,11 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "tandem",
-    "title": "Tandem",
+    "id": "sidetone",
+    "title": "Sidetone",
     "count": 19,
     "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "payment-card",
-      "chart-line",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "wallboard",
-    "title": "Wallboard",
-    "count": 19,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "payment-card",
-      "chart-line",
-      "chart-bar",
-      "chart-donut",
-      "gauge",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "busylamp",
-    "title": "Busylamp",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
+      "dark"
     ],
     "densities": [
       "comfortable",
@@ -1018,17 +1105,52 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
+      "tabs",
       "quick-actions",
       "kpi",
-      "live-now",
-      "balance",
       "table",
       "list",
       "payment-card",
       "chart-bar",
       "chart-stacked",
       "gauge",
-      "meter"
+      "meter",
+      "empty-state"
+    ]
+  },
+  {
+    "id": "whisper",
+    "title": "Whisper",
+    "count": 19,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "quick-actions",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
     ]
   },
   {
@@ -1093,39 +1215,6 @@ export const families: Family[] = [
       "chart-donut",
       "meter",
       "sparkline"
-    ]
-  },
-  {
-    "id": "offhook",
-    "title": "Offhook",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter"
     ]
   },
   {
@@ -1194,75 +1283,9 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "sidetone",
-    "title": "Sidetone",
-    "count": 18,
-    "themes": [
-      "dark"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "gauge",
-      "meter",
-      "empty-state"
-    ]
-  },
-  {
-    "id": "whisper",
-    "title": "Whisper",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
     "id": "backhaul",
     "title": "Backhaul",
-    "count": 16,
+    "count": 17,
     "themes": [
       "light"
     ],
@@ -1277,6 +1300,7 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "quick-actions",
       "kpi",
       "table",
@@ -1292,7 +1316,7 @@ export const families: Family[] = [
   {
     "id": "crossbar",
     "title": "Crossbar",
-    "count": 16,
+    "count": 17,
     "themes": [
       "dark",
       "light"
@@ -1308,6 +1332,7 @@ export const families: Family[] = [
       "header",
       "card",
       "drawer",
+      "breadcrumb",
       "tabs",
       "quick-actions",
       "kpi",
@@ -1324,7 +1349,7 @@ export const families: Family[] = [
   {
     "id": "dialtone",
     "title": "Dialtone",
-    "count": 16,
+    "count": 17,
     "themes": [
       "light"
     ],
@@ -1340,6 +1365,7 @@ export const families: Family[] = [
       "card",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "quick-actions",
       "kpi",
       "live-now",
@@ -1355,7 +1381,7 @@ export const families: Family[] = [
   {
     "id": "ratedeck",
     "title": "Ratedeck",
-    "count": 16,
+    "count": 17,
     "themes": [
       "dark",
       "light"
@@ -1370,6 +1396,7 @@ export const families: Family[] = [
       "header",
       "card",
       "drawer",
+      "breadcrumb",
       "tabs",
       "quick-actions",
       "kpi",
@@ -1382,6 +1409,37 @@ export const families: Family[] = [
       "chart-donut",
       "meter",
       "sparkline"
+    ]
+  },
+  {
+    "id": "loopback",
+    "title": "Loopback",
+    "count": 16,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "breadcrumb",
+      "quick-actions",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-stacked",
+      "chart-donut",
+      "gauge",
+      "meter"
     ]
   },
   {
@@ -1412,36 +1470,6 @@ export const families: Family[] = [
       "chart-donut",
       "meter",
       "sparkline"
-    ]
-  },
-  {
-    "id": "loopback",
-    "title": "Loopback",
-    "count": 15,
-    "themes": [
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "quick-actions",
-      "kpi",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-stacked",
-      "chart-donut",
-      "gauge",
-      "meter"
     ]
   },
   {
@@ -1773,6 +1801,29 @@ export const categories: Category[] = [
     "props": "export type Workspace = {\n  id: string\n  name: string\n  /** Who it is for, or what it holds, in a few words. */\n  description?: string\n  icon: IconSvgElement\n  /** The tile color, as any CSS color. Glyphs on it are white. */\n  color: string\n  current?: boolean\n}\n\nexport type ThemeMode = \"system\" | \"light\" | \"dark\"\n\nexport type WorkspaceSwitcherProps = {\n  open: boolean\n  onOpenChange: (open: boolean) => void\n  title: string\n  workspaces: Workspace[]\n  onSelect?: (id: string) => void\n  /** Label over the appearance switch. Leave out to hide the switch. */\n  settingsLabel?: string\n  theme?: ThemeMode\n  onThemeChange?: (mode: ThemeMode) => void\n  /** One extra link at the foot, e.g. the other language. */\n  link?: { label: string }\n  onLink?: () => void\n  /**\n   * \"modal\" (default) opens over the page with the native <dialog> top layer.\n   * \"inline\" renders the sheet in place, for previews and docs.\n   */\n  presentation?: \"modal\" | \"inline\"\n}",
     "variants": [
       "workspace-switcher/graphite"
+    ]
+  },
+  {
+    "id": "breadcrumb",
+    "title": "Breadcrumbs",
+    "group": "Navigation",
+    "description": "The trail of parent pages above a title, each one a link back up, ending on the current page.",
+    "props": "export type BreadcrumbItem = {\n  id: string\n  label: string\n  /** Where the level lives. With an href the level is a real link; without one it is a button that calls `onNavigate`. */\n  href?: string\n}\n\nexport type BreadcrumbProps = {\n  items: BreadcrumbItem[]\n  /** Called with the item's id when a level is chosen, also for levels that have an href (for client-side routing). */\n  onNavigate?: (id: string) => void\n}",
+    "variants": [
+      "breadcrumb/backhaul",
+      "breadcrumb/busylamp",
+      "breadcrumb/crossbar",
+      "breadcrumb/dialtone",
+      "breadcrumb/keepalive",
+      "breadcrumb/linen",
+      "breadcrumb/loopback",
+      "breadcrumb/offhook",
+      "breadcrumb/ratedeck",
+      "breadcrumb/sidetone",
+      "breadcrumb/switchboard",
+      "breadcrumb/tandem",
+      "breadcrumb/wallboard",
+      "breadcrumb/whisper"
     ]
   },
   {
@@ -10052,6 +10103,551 @@ export const variants: Variant[] = [
       "SF Pro"
     ],
     "accents": []
+  },
+  {
+    "id": "breadcrumb/backhaul",
+    "category": "breadcrumb",
+    "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
+    "title": "Backhaul",
+    "description": "Gray 13px levels that never break mid-name, with a lighter slash between them, on the pale page.",
+    "useWhen": [
+      "Under or above a light title on a clean light page"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "rounded",
+        "barcode"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "backhaul",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": [
+      "#1754ea"
+    ]
+  },
+  {
+    "id": "breadcrumb/busylamp",
+    "category": "breadcrumb",
+    "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
+    "title": "Busylamp",
+    "description": "An 11px uppercase mono kicker with wide tracking, levels split by a padded middle dot.",
+    "useWhen": [
+      "A technical, labeled feel above a bold title",
+      "Light pages with mono details"
+    ],
+    "avoidWhen": [
+      "Long level names",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "two-tone",
+        "geometric"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "busylamp",
+    "fonts": [
+      "Urbanist",
+      "Geist Mono"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/crossbar",
+    "category": "breadcrumb",
+    "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
+    "title": "Crossbar",
+    "description": "Mid-gray 13px levels with a near-invisible dark slash, on a charcoal surface.",
+    "useWhen": [
+      "Dark consoles",
+      "Above a large light-weight title"
+    ],
+    "avoidWhen": [
+      "Light interfaces"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type",
+        "charcoal"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "crossbar",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/dialtone",
+    "category": "breadcrumb",
+    "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
+    "title": "Dialtone",
+    "description": "Larger 15px slate levels with a soft gray slash, the current page in ink, on the cool gray page.",
+    "useWhen": [
+      "The top row of a roomy page, beside search and the avatar",
+      "Light glass pages"
+    ],
+    "avoidWhen": [
+      "Dense tool screens",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "glass",
+        "pill",
+        "big-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "dialtone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/keepalive",
+    "category": "breadcrumb",
+    "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
+    "title": "Keepalive",
+    "description": "Gray 13px levels with a pale slash and the current page in semibold black, on the light gray page.",
+    "useWhen": [
+      "Light pages where the current page should stand out in the trail"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "keepalive",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/linen",
+    "category": "breadcrumb",
+    "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
+    "title": "Linen",
+    "description": "One quiet 13px line with faint slashes, the top level muted and the rest in medium ink; the current page trims with an ellipsis and narrow screens keep only the last two levels.",
+    "useWhen": [
+      "The top strip of a white page under a soft blue glow",
+      "Deep trails that must stay on one line"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "wash",
+        "pill",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": [
+      "#3284f6"
+    ]
+  },
+  {
+    "id": "breadcrumb/loopback",
+    "category": "breadcrumb",
+    "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
+    "title": "Loopback",
+    "description": "Light-weight 13px ink levels split by a middle dot, monochrome on the pale gray page.",
+    "useWhen": [
+      "Monochrome light pages",
+      "Above a big regular-weight title"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "monochrome",
+        "pill",
+        "mint-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "loopback",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/offhook",
+    "category": "breadcrumb",
+    "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
+    "title": "Offhook",
+    "description": "Warm gray 13px levels with a lighter warm-gray slash between them, sitting straight on the beige canvas.",
+    "useWhen": [
+      "Above a large title on a warm light page"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "warm",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "offhook",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/ratedeck",
+    "category": "breadcrumb",
+    "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
+    "title": "Ratedeck",
+    "description": "Pale teal-white 13px levels split by a dimmed slash, made for the deep teal hero band.",
+    "useWhen": [
+      "Above a large title on a colored hero",
+      "Dark teal pages"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Dense tool screens"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "glass",
+        "pill",
+        "teal",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "ratedeck",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/sidetone",
+    "category": "breadcrumb",
+    "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
+    "title": "Sidetone",
+    "description": "Medium-weight 13px white levels split by a dimmed slash, made for the blue-violet hero card.",
+    "useWhen": [
+      "Above the title of a dark hero card",
+      "Gradient or photo headers"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Plain dark surfaces where the white reads too loud"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "hero",
+        "gradient",
+        "rounded"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 90
+    },
+    "source": "sidetone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/switchboard",
+    "category": "breadcrumb",
+    "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
+    "title": "Switchboard",
+    "description": "Small 12px sage-gray levels with a dim slash, the current page lit near-white on the dark console.",
+    "useWhen": [
+      "Dark live consoles",
+      "Compact trails above a thin title"
+    ],
+    "avoidWhen": [
+      "Light interfaces"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "pill",
+        "thin-type",
+        "console"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "switchboard",
+    "fonts": [
+      "Lexend"
+    ],
+    "accents": [
+      "#3ddc68"
+    ]
+  },
+  {
+    "id": "breadcrumb/tandem",
+    "category": "breadcrumb",
+    "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
+    "title": "Tandem",
+    "description": "Gray 13px levels with a pale lilac-gray slash, on the soft lavender canvas.",
+    "useWhen": [
+      "Above an editorial display title",
+      "Light pages"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type",
+        "editorial"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "tandem",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
+    ]
+  },
+  {
+    "id": "breadcrumb/wallboard",
+    "category": "breadcrumb",
+    "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
+    "title": "Wallboard",
+    "description": "Muted gray 13px levels joined by a small thin chevron, on the light gray frame.",
+    "useWhen": [
+      "Above a large light title",
+      "Light dashboards on a gray frame"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "capsule",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "wallboard",
+    "fonts": [
+      "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
+    ]
+  },
+  {
+    "id": "breadcrumb/whisper",
+    "category": "breadcrumb",
+    "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
+    "title": "Whisper",
+    "description": "One 14px line of muted levels joined by middle dots, ending on the current page in medium-weight ink.",
+    "useWhen": [
+      "Above a very large thin title",
+      "Cool light pages"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "thin-type",
+        "pill",
+        "cool"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 80
+    },
+    "source": "whisper",
+    "fonts": [
+      "Figtree"
+    ],
+    "accents": [
+      "#1e63e0"
+    ]
   },
   {
     "id": "tabs/crossbar",
@@ -25560,6 +26156,20 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/whisper": Ex_tab_bar_whisper,
   "tab-bar/wirecenter": Ex_tab_bar_wirecenter,
   "workspace-switcher/graphite": Ex_workspace_switcher_graphite,
+  "breadcrumb/backhaul": Ex_breadcrumb_backhaul,
+  "breadcrumb/busylamp": Ex_breadcrumb_busylamp,
+  "breadcrumb/crossbar": Ex_breadcrumb_crossbar,
+  "breadcrumb/dialtone": Ex_breadcrumb_dialtone,
+  "breadcrumb/keepalive": Ex_breadcrumb_keepalive,
+  "breadcrumb/linen": Ex_breadcrumb_linen,
+  "breadcrumb/loopback": Ex_breadcrumb_loopback,
+  "breadcrumb/offhook": Ex_breadcrumb_offhook,
+  "breadcrumb/ratedeck": Ex_breadcrumb_ratedeck,
+  "breadcrumb/sidetone": Ex_breadcrumb_sidetone,
+  "breadcrumb/switchboard": Ex_breadcrumb_switchboard,
+  "breadcrumb/tandem": Ex_breadcrumb_tandem,
+  "breadcrumb/wallboard": Ex_breadcrumb_wallboard,
+  "breadcrumb/whisper": Ex_breadcrumb_whisper,
   "tabs/crossbar": Ex_tabs_crossbar,
   "tabs/dialplan": Ex_tabs_dialplan,
   "tabs/graphite": Ex_tabs_graphite,

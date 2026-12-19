@@ -1,0 +1,32 @@
+{
+  "title": "Crossbar",
+  "description": "Mid-gray 13px levels with a near-invisible dark slash, on a charcoal surface.",
+  "useWhen": [
+    "Dark consoles",
+    "Above a large light-weight title"
+  ],
+  "avoidWhen": [
+    "Light interfaces"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type",
+      "charcoal"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 80
+  },
+  "source": "crossbar",
+  "fonts": [
+    "Outfit"
+  ]
+}

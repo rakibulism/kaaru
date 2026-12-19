@@ -1,0 +1,31 @@
+{
+  "title": "Backhaul",
+  "description": "Gray 13px levels that never break mid-name, with a lighter slash between them, on the pale page.",
+  "useWhen": [
+    "Under or above a light title on a clean light page"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 80
+  },
+  "source": "backhaul",
+  "fonts": [
+    "Geist"
+  ]
+}

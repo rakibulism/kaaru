@@ -1,0 +1,30 @@
+{
+  "title": "Keepalive",
+  "description": "Gray 13px levels with a pale slash and the current page in semibold black, on the light gray page.",
+  "useWhen": [
+    "Light pages where the current page should stand out in the trail"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 80
+  },
+  "source": "keepalive",
+  "fonts": [
+    "Urbanist"
+  ]
+}

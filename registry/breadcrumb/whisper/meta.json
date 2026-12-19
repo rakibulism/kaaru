@@ -1,0 +1,32 @@
+{
+  "title": "Whisper",
+  "description": "One 14px line of muted levels joined by middle dots, ending on the current page in medium-weight ink.",
+  "useWhen": [
+    "Above a very large thin title",
+    "Cool light pages"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "thin-type",
+      "pill",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 80
+  },
+  "source": "whisper",
+  "fonts": [
+    "Figtree"
+  ]
+}

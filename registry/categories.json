@@ -54,6 +54,12 @@
     "description": "A sheet listing workspaces with colored tiles, settings and a link, to jump between products."
   },
   {
+    "id": "breadcrumb",
+    "title": "Breadcrumbs",
+    "group": "Navigation",
+    "description": "The trail of parent pages above a title, each one a link back up, ending on the current page."
+  },
+  {
     "id": "tabs",
     "title": "Tabs",
     "group": "Navigation",

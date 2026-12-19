@@ -1,0 +1,32 @@
+{
+  "title": "Loopback",
+  "description": "Light-weight 13px ink levels split by a middle dot, monochrome on the pale gray page.",
+  "useWhen": [
+    "Monochrome light pages",
+    "Above a big regular-weight title"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 80
+  },
+  "source": "loopback",
+  "fonts": [
+    "Outfit"
+  ]
+}

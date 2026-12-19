@@ -1,0 +1,33 @@
+{
+  "title": "Sidetone",
+  "description": "Medium-weight 13px white levels split by a dimmed slash, made for the blue-violet hero card.",
+  "useWhen": [
+    "Above the title of a dark hero card",
+    "Gradient or photo headers"
+  ],
+  "avoidWhen": [
+    "Light pages",
+    "Plain dark surfaces where the white reads too loud"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "hero",
+      "gradient",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 90
+  },
+  "source": "sidetone",
+  "fonts": [
+    "Urbanist"
+  ]
+}

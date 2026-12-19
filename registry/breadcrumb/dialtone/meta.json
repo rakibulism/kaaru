@@ -1,0 +1,33 @@
+{
+  "title": "Dialtone",
+  "description": "Larger 15px slate levels with a soft gray slash, the current page in ink, on the cool gray page.",
+  "useWhen": [
+    "The top row of a roomy page, beside search and the avatar",
+    "Light glass pages"
+  ],
+  "avoidWhen": [
+    "Dense tool screens",
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "glass",
+      "pill",
+      "big-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 80
+  },
+  "source": "dialtone",
+  "fonts": [
+    "Urbanist"
+  ]
+}

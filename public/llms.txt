@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.19: 536 variants in 67 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.19: 550 variants in 68 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -32,28 +32,28 @@ A look is a family of variants drawn in one style, named by the slug before the 
 - `tieline` Tieline: 34 variants, dark and light, 32 categories
 - `wirecenter` Wirecenter: 32 variants, dark and light, 24 categories
 - `dialplan` Dialplan: 31 variants, light, 28 categories
-- `linen` Linen: 27 variants, light, 27 categories
+- `linen` Linen: 28 variants, light, 28 categories
 - `graphite` Graphite: 25 variants, light, 23 categories
-- `switchboard` Switchboard: 22 variants, dark, 22 categories
+- `switchboard` Switchboard: 23 variants, dark, 23 categories
 - `hookflash` Hookflash: 20 variants, dark and light, 20 categories
-- `keepalive` Keepalive: 19 variants, dark and light, 18 categories
+- `keepalive` Keepalive: 20 variants, dark and light, 19 categories
+- `tandem` Tandem: 20 variants, dark and light, 20 categories
+- `wallboard` Wallboard: 20 variants, dark and light, 19 categories
+- `busylamp` Busylamp: 19 variants, dark and light, 19 categories
+- `offhook` Offhook: 19 variants, dark and light, 19 categories
 - `partyline` Partyline: 19 variants, dark and light, 18 categories
-- `tandem` Tandem: 19 variants, dark and light, 19 categories
-- `wallboard` Wallboard: 19 variants, dark and light, 18 categories
-- `busylamp` Busylamp: 18 variants, dark and light, 18 categories
+- `sidetone` Sidetone: 19 variants, dark, 19 categories
+- `whisper` Whisper: 19 variants, dark and light, 19 categories
 - `huntgroup` Huntgroup: 18 variants, dark and light, 16 categories
 - `multiplex` Multiplex: 18 variants, light, 18 categories
-- `offhook` Offhook: 18 variants, dark and light, 18 categories
 - `patchbay` Patchbay: 18 variants, light, 17 categories
 - `ringback` Ringback: 18 variants, dark and light, 18 categories
-- `sidetone` Sidetone: 18 variants, dark, 18 categories
-- `whisper` Whisper: 18 variants, dark and light, 18 categories
-- `backhaul` Backhaul: 16 variants, light, 16 categories
-- `crossbar` Crossbar: 16 variants, dark and light, 16 categories
-- `dialtone` Dialtone: 16 variants, light, 16 categories
-- `ratedeck` Ratedeck: 16 variants, dark and light, 16 categories
+- `backhaul` Backhaul: 17 variants, light, 17 categories
+- `crossbar` Crossbar: 17 variants, dark and light, 17 categories
+- `dialtone` Dialtone: 17 variants, light, 17 categories
+- `ratedeck` Ratedeck: 17 variants, dark and light, 17 categories
+- `loopback` Loopback: 16 variants, light, 16 categories
 - `trunkcall` Trunkcall: 16 variants, light, 15 categories
-- `loopback` Loopback: 15 variants, light, 15 categories
 - `airtime` Airtime: 14 variants, dark, 14 categories
 - `pickup` Pickup: 14 variants, dark and light, 14 categories
 - `compass` Compass: 2 variants, light, 2 categories
@@ -2320,6 +2320,179 @@ A white bottom sheet with 16px top corners and a gray grabber over a dim scrim: 
 - Use when: Phone screens of an app with several workspaces or products to jump between; A switcher that also holds appearance and language
 - Avoid when: Dark interfaces; Apps with one workspace, or more than about eight
 - Add: `npx kaaru add workspace-switcher/graphite`
+
+## Breadcrumbs (`breadcrumb`)
+
+The trail of parent pages above a title, each one a link back up, ending on the current page.
+
+```ts
+export type BreadcrumbItem = {
+  id: string
+  label: string
+  /** Where the level lives. With an href the level is a real link; without one it is a button that calls `onNavigate`. */
+  href?: string
+}
+
+export type BreadcrumbProps = {
+  items: BreadcrumbItem[]
+  /** Called with the item's id when a level is chosen, also for levels that have an href (for client-side routing). */
+  onNavigate?: (id: string) => void
+}
+```
+
+### breadcrumb/backhaul — Backhaul
+
+Gray 13px levels that never break mid-name, with a lighter slash between them, on the pale page.
+
+- Look: Backhaul (`backhaul`)
+- Tags: light, comfortable, flat, hairline, rounded, barcode
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Under or above a light title on a clean light page
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/backhaul`
+
+### breadcrumb/busylamp — Busylamp
+
+An 11px uppercase mono kicker with wide tracking, levels split by a padded middle dot.
+
+- Look: Busylamp (`busylamp`)
+- Tags: light, roomy, flat, pill, two-tone, geometric
+- Typeface: Urbanist, Geist Mono (load it in your app; the component inherits the font)
+- Use when: A technical, labeled feel above a bold title; Light pages with mono details
+- Avoid when: Long level names; Dark interfaces
+- Add: `npx kaaru add breadcrumb/busylamp`
+
+### breadcrumb/crossbar — Crossbar
+
+Mid-gray 13px levels with a near-invisible dark slash, on a charcoal surface.
+
+- Look: Crossbar (`crossbar`)
+- Tags: dark, roomy, flat, pill, thin-type, charcoal
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Dark consoles; Above a large light-weight title
+- Avoid when: Light interfaces
+- Add: `npx kaaru add breadcrumb/crossbar`
+
+### breadcrumb/dialtone — Dialtone
+
+Larger 15px slate levels with a soft gray slash, the current page in ink, on the cool gray page.
+
+- Look: Dialtone (`dialtone`)
+- Tags: light, roomy, flat, glass, pill, big-type
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: The top row of a roomy page, beside search and the avatar; Light glass pages
+- Avoid when: Dense tool screens; Dark interfaces
+- Add: `npx kaaru add breadcrumb/dialtone`
+
+### breadcrumb/keepalive — Keepalive
+
+Gray 13px levels with a pale slash and the current page in semibold black, on the light gray page.
+
+- Look: Keepalive (`keepalive`)
+- Tags: light, roomy, flat, pill, thin-type
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light pages where the current page should stand out in the trail
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/keepalive`
+
+### breadcrumb/linen — Linen
+
+One quiet 13px line with faint slashes, the top level muted and the rest in medium ink; the current page trims with an ellipsis and narrow screens keep only the last two levels.
+
+- Look: Linen (`linen`)
+- Tags: light, comfortable, flat, wash, pill, neutral
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: The top strip of a white page under a soft blue glow; Deep trails that must stay on one line
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/linen`
+
+### breadcrumb/loopback — Loopback
+
+Light-weight 13px ink levels split by a middle dot, monochrome on the pale gray page.
+
+- Look: Loopback (`loopback`)
+- Tags: light, roomy, flat, monochrome, pill, mint-accent
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Monochrome light pages; Above a big regular-weight title
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/loopback`
+
+### breadcrumb/offhook — Offhook
+
+Warm gray 13px levels with a lighter warm-gray slash between them, sitting straight on the beige canvas.
+
+- Look: Offhook (`offhook`)
+- Tags: light, roomy, flat, pill, warm, thin-type
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Above a large title on a warm light page
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/offhook`
+
+### breadcrumb/ratedeck — Ratedeck
+
+Pale teal-white 13px levels split by a dimmed slash, made for the deep teal hero band.
+
+- Look: Ratedeck (`ratedeck`)
+- Tags: dark, roomy, glass, pill, teal, thin-type
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Above a large title on a colored hero; Dark teal pages
+- Avoid when: Light pages; Dense tool screens
+- Add: `npx kaaru add breadcrumb/ratedeck`
+
+### breadcrumb/sidetone — Sidetone
+
+Medium-weight 13px white levels split by a dimmed slash, made for the blue-violet hero card.
+
+- Look: Sidetone (`sidetone`)
+- Tags: dark, roomy, flat, hero, gradient, rounded
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Above the title of a dark hero card; Gradient or photo headers
+- Avoid when: Light pages; Plain dark surfaces where the white reads too loud
+- Add: `npx kaaru add breadcrumb/sidetone`
+
+### breadcrumb/switchboard — Switchboard
+
+Small 12px sage-gray levels with a dim slash, the current page lit near-white on the dark console.
+
+- Look: Switchboard (`switchboard`)
+- Tags: dark, roomy, pill, thin-type, console
+- Typeface: Lexend (load it in your app; the component inherits the font)
+- Use when: Dark live consoles; Compact trails above a thin title
+- Avoid when: Light interfaces
+- Add: `npx kaaru add breadcrumb/switchboard`
+
+### breadcrumb/tandem — Tandem
+
+Gray 13px levels with a pale lilac-gray slash, on the soft lavender canvas.
+
+- Look: Tandem (`tandem`)
+- Tags: light, roomy, flat, pill, thin-type, editorial
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Above an editorial display title; Light pages
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/tandem`
+
+### breadcrumb/wallboard — Wallboard
+
+Muted gray 13px levels joined by a small thin chevron, on the light gray frame.
+
+- Look: Wallboard (`wallboard`)
+- Tags: light, roomy, flat, capsule, thin-type
+- Typeface: Inter Tight (load it in your app; the component inherits the font)
+- Use when: Above a large light title; Light dashboards on a gray frame
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/wallboard`
+
+### breadcrumb/whisper — Whisper
+
+One 14px line of muted levels joined by middle dots, ending on the current page in medium-weight ink.
+
+- Look: Whisper (`whisper`)
+- Tags: light, roomy, flat, thin-type, pill, cool
+- Typeface: Figtree (load it in your app; the component inherits the font)
+- Use when: Above a very large thin title; Cool light pages
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add breadcrumb/whisper`
 
 ## Tabs (`tabs`)
 

@@ -1,8 +1,8 @@
 {
   "name": "kaaru",
   "version": "2026.12.19",
-  "variantCount": 536,
-  "categoryCount": 67,
+  "variantCount": 550,
+  "categoryCount": 68,
   "familyCount": 28,
   "license": "Apache-2.0",
   "homepage": "https://kaaru.rakibulism.space",
@@ -38,7 +38,7 @@
     {
       "id": "linen",
       "title": "Linen",
-      "count": 27,
+      "count": 28,
       "themes": [
         "light"
       ]
@@ -54,7 +54,7 @@
     {
       "id": "switchboard",
       "title": "Switchboard",
-      "count": 22,
+      "count": 23,
       "themes": [
         "dark"
       ]
@@ -71,6 +71,42 @@
     {
       "id": "keepalive",
       "title": "Keepalive",
+      "count": 20,
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "tandem",
+      "title": "Tandem",
+      "count": 20,
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "wallboard",
+      "title": "Wallboard",
+      "count": 20,
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "busylamp",
+      "title": "Busylamp",
+      "count": 19,
+      "themes": [
+        "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "offhook",
+      "title": "Offhook",
       "count": 19,
       "themes": [
         "dark",
@@ -87,27 +123,17 @@
       ]
     },
     {
-      "id": "tandem",
-      "title": "Tandem",
+      "id": "sidetone",
+      "title": "Sidetone",
       "count": 19,
       "themes": [
-        "dark",
-        "light"
+        "dark"
       ]
     },
     {
-      "id": "wallboard",
-      "title": "Wallboard",
+      "id": "whisper",
+      "title": "Whisper",
       "count": 19,
-      "themes": [
-        "dark",
-        "light"
-      ]
-    },
-    {
-      "id": "busylamp",
-      "title": "Busylamp",
-      "count": 18,
       "themes": [
         "dark",
         "light"
@@ -131,15 +157,6 @@
       ]
     },
     {
-      "id": "offhook",
-      "title": "Offhook",
-      "count": 18,
-      "themes": [
-        "dark",
-        "light"
-      ]
-    },
-    {
       "id": "patchbay",
       "title": "Patchbay",
       "count": 18,
@@ -157,26 +174,9 @@
       ]
     },
     {
-      "id": "sidetone",
-      "title": "Sidetone",
-      "count": 18,
-      "themes": [
-        "dark"
-      ]
-    },
-    {
-      "id": "whisper",
-      "title": "Whisper",
-      "count": 18,
-      "themes": [
-        "dark",
-        "light"
-      ]
-    },
-    {
       "id": "backhaul",
       "title": "Backhaul",
-      "count": 16,
+      "count": 17,
       "themes": [
         "light"
       ]
@@ -184,7 +184,7 @@
     {
       "id": "crossbar",
       "title": "Crossbar",
-      "count": 16,
+      "count": 17,
       "themes": [
         "dark",
         "light"
@@ -193,7 +193,7 @@
     {
       "id": "dialtone",
       "title": "Dialtone",
-      "count": 16,
+      "count": 17,
       "themes": [
         "light"
       ]
@@ -201,9 +201,17 @@
     {
       "id": "ratedeck",
       "title": "Ratedeck",
-      "count": 16,
+      "count": 17,
       "themes": [
         "dark",
+        "light"
+      ]
+    },
+    {
+      "id": "loopback",
+      "title": "Loopback",
+      "count": 16,
+      "themes": [
         "light"
       ]
     },
@@ -211,14 +219,6 @@
       "id": "trunkcall",
       "title": "Trunkcall",
       "count": 16,
-      "themes": [
-        "light"
-      ]
-    },
-    {
-      "id": "loopback",
-      "title": "Loopback",
-      "count": 15,
       "themes": [
         "light"
       ]
@@ -7545,6 +7545,546 @@
           ],
           "accents": [],
           "add": "npx kaaru add workspace-switcher/graphite"
+        }
+      ]
+    },
+    {
+      "id": "breadcrumb",
+      "title": "Breadcrumbs",
+      "group": "Navigation",
+      "description": "The trail of parent pages above a title, each one a link back up, ending on the current page.",
+      "props": "export type BreadcrumbItem = {\n  id: string\n  label: string\n  /** Where the level lives. With an href the level is a real link; without one it is a button that calls `onNavigate`. */\n  href?: string\n}\n\nexport type BreadcrumbProps = {\n  items: BreadcrumbItem[]\n  /** Called with the item's id when a level is chosen, also for levels that have an href (for client-side routing). */\n  onNavigate?: (id: string) => void\n}",
+      "variants": [
+        {
+          "id": "breadcrumb/backhaul",
+          "family": "backhaul",
+          "familyTitle": "Backhaul",
+          "title": "Backhaul",
+          "description": "Gray 13px levels that never break mid-name, with a lighter slash between them, on the pale page.",
+          "useWhen": [
+            "Under or above a light title on a clean light page"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "hairline",
+              "rounded",
+              "barcode"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "backhaul",
+          "fonts": [
+            "Geist"
+          ],
+          "accents": [
+            "#1754ea"
+          ],
+          "add": "npx kaaru add breadcrumb/backhaul"
+        },
+        {
+          "id": "breadcrumb/busylamp",
+          "family": "busylamp",
+          "familyTitle": "Busylamp",
+          "title": "Busylamp",
+          "description": "An 11px uppercase mono kicker with wide tracking, levels split by a padded middle dot.",
+          "useWhen": [
+            "A technical, labeled feel above a bold title",
+            "Light pages with mono details"
+          ],
+          "avoidWhen": [
+            "Long level names",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "pill",
+              "two-tone",
+              "geometric"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "busylamp",
+          "fonts": [
+            "Urbanist",
+            "Geist Mono"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/busylamp"
+        },
+        {
+          "id": "breadcrumb/crossbar",
+          "family": "crossbar",
+          "familyTitle": "Crossbar",
+          "title": "Crossbar",
+          "description": "Mid-gray 13px levels with a near-invisible dark slash, on a charcoal surface.",
+          "useWhen": [
+            "Dark consoles",
+            "Above a large light-weight title"
+          ],
+          "avoidWhen": [
+            "Light interfaces"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "pill",
+              "thin-type",
+              "charcoal"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "crossbar",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/crossbar"
+        },
+        {
+          "id": "breadcrumb/dialtone",
+          "family": "dialtone",
+          "familyTitle": "Dialtone",
+          "title": "Dialtone",
+          "description": "Larger 15px slate levels with a soft gray slash, the current page in ink, on the cool gray page.",
+          "useWhen": [
+            "The top row of a roomy page, beside search and the avatar",
+            "Light glass pages"
+          ],
+          "avoidWhen": [
+            "Dense tool screens",
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "glass",
+              "pill",
+              "big-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "dialtone",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/dialtone"
+        },
+        {
+          "id": "breadcrumb/keepalive",
+          "family": "keepalive",
+          "familyTitle": "Keepalive",
+          "title": "Keepalive",
+          "description": "Gray 13px levels with a pale slash and the current page in semibold black, on the light gray page.",
+          "useWhen": [
+            "Light pages where the current page should stand out in the trail"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "pill",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "keepalive",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/keepalive"
+        },
+        {
+          "id": "breadcrumb/linen",
+          "family": "linen",
+          "familyTitle": "Linen",
+          "title": "Linen",
+          "description": "One quiet 13px line with faint slashes, the top level muted and the rest in medium ink; the current page trims with an ellipsis and narrow screens keep only the last two levels.",
+          "useWhen": [
+            "The top strip of a white page under a soft blue glow",
+            "Deep trails that must stay on one line"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "comfortable",
+            "style": [
+              "flat",
+              "wash",
+              "pill",
+              "neutral"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "client project",
+          "fonts": [
+            "Geist"
+          ],
+          "accents": [
+            "#3284f6"
+          ],
+          "add": "npx kaaru add breadcrumb/linen"
+        },
+        {
+          "id": "breadcrumb/loopback",
+          "family": "loopback",
+          "familyTitle": "Loopback",
+          "title": "Loopback",
+          "description": "Light-weight 13px ink levels split by a middle dot, monochrome on the pale gray page.",
+          "useWhen": [
+            "Monochrome light pages",
+            "Above a big regular-weight title"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "monochrome",
+              "pill",
+              "mint-accent"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "loopback",
+          "fonts": [
+            "Outfit"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/loopback"
+        },
+        {
+          "id": "breadcrumb/offhook",
+          "family": "offhook",
+          "familyTitle": "Offhook",
+          "title": "Offhook",
+          "description": "Warm gray 13px levels with a lighter warm-gray slash between them, sitting straight on the beige canvas.",
+          "useWhen": [
+            "Above a large title on a warm light page"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "pill",
+              "warm",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "offhook",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/offhook"
+        },
+        {
+          "id": "breadcrumb/ratedeck",
+          "family": "ratedeck",
+          "familyTitle": "Ratedeck",
+          "title": "Ratedeck",
+          "description": "Pale teal-white 13px levels split by a dimmed slash, made for the deep teal hero band.",
+          "useWhen": [
+            "Above a large title on a colored hero",
+            "Dark teal pages"
+          ],
+          "avoidWhen": [
+            "Light pages",
+            "Dense tool screens"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "glass",
+              "pill",
+              "teal",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "ratedeck",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/ratedeck"
+        },
+        {
+          "id": "breadcrumb/sidetone",
+          "family": "sidetone",
+          "familyTitle": "Sidetone",
+          "title": "Sidetone",
+          "description": "Medium-weight 13px white levels split by a dimmed slash, made for the blue-violet hero card.",
+          "useWhen": [
+            "Above the title of a dark hero card",
+            "Gradient or photo headers"
+          ],
+          "avoidWhen": [
+            "Light pages",
+            "Plain dark surfaces where the white reads too loud"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "hero",
+              "gradient",
+              "rounded"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 90
+          },
+          "source": "sidetone",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [],
+          "add": "npx kaaru add breadcrumb/sidetone"
+        },
+        {
+          "id": "breadcrumb/switchboard",
+          "family": "switchboard",
+          "familyTitle": "Switchboard",
+          "title": "Switchboard",
+          "description": "Small 12px sage-gray levels with a dim slash, the current page lit near-white on the dark console.",
+          "useWhen": [
+            "Dark live consoles",
+            "Compact trails above a thin title"
+          ],
+          "avoidWhen": [
+            "Light interfaces"
+          ],
+          "tags": {
+            "theme": "dark",
+            "density": "roomy",
+            "style": [
+              "pill",
+              "thin-type",
+              "console"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "switchboard",
+          "fonts": [
+            "Lexend"
+          ],
+          "accents": [
+            "#3ddc68"
+          ],
+          "add": "npx kaaru add breadcrumb/switchboard"
+        },
+        {
+          "id": "breadcrumb/tandem",
+          "family": "tandem",
+          "familyTitle": "Tandem",
+          "title": "Tandem",
+          "description": "Gray 13px levels with a pale lilac-gray slash, on the soft lavender canvas.",
+          "useWhen": [
+            "Above an editorial display title",
+            "Light pages"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "pill",
+              "thin-type",
+              "editorial"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "tandem",
+          "fonts": [
+            "Urbanist"
+          ],
+          "accents": [
+            "#7000ff"
+          ],
+          "add": "npx kaaru add breadcrumb/tandem"
+        },
+        {
+          "id": "breadcrumb/wallboard",
+          "family": "wallboard",
+          "familyTitle": "Wallboard",
+          "title": "Wallboard",
+          "description": "Muted gray 13px levels joined by a small thin chevron, on the light gray frame.",
+          "useWhen": [
+            "Above a large light title",
+            "Light dashboards on a gray frame"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "capsule",
+              "thin-type"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex",
+            "@hugeicons/react",
+            "@hugeicons/core-free-icons"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "wallboard",
+          "fonts": [
+            "Inter Tight"
+          ],
+          "accents": [
+            "#ff6a00"
+          ],
+          "add": "npx kaaru add breadcrumb/wallboard"
+        },
+        {
+          "id": "breadcrumb/whisper",
+          "family": "whisper",
+          "familyTitle": "Whisper",
+          "title": "Whisper",
+          "description": "One 14px line of muted levels joined by middle dots, ending on the current page in medium-weight ink.",
+          "useWhen": [
+            "Above a very large thin title",
+            "Cool light pages"
+          ],
+          "avoidWhen": [
+            "Dark interfaces"
+          ],
+          "tags": {
+            "theme": "light",
+            "density": "roomy",
+            "style": [
+              "flat",
+              "thin-type",
+              "pill",
+              "cool"
+            ]
+          },
+          "dependencies": [
+            "@stylexjs/stylex"
+          ],
+          "preview": {
+            "width": 640,
+            "height": 80
+          },
+          "source": "whisper",
+          "fonts": [
+            "Figtree"
+          ],
+          "accents": [
+            "#1e63e0"
+          ],
+          "add": "npx kaaru add breadcrumb/whisper"
         }
       ]
     },
