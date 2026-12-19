@@ -37,6 +37,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 ### 2026-12-19
 
 - Sign up with an email, a phone number or a Google, GitHub, LinkedIn or X account. Fingerprint, face and authenticator sign-in are added from your account and sign you in from then on, so the same person no longer ends up with a second account.
+- New accounts get a starting username: your GitHub, X, GitLab or Discord handle, the part of your email before the @, or your name, with a number added when it's taken. Your profile stays private until you make it public, and you can change the username any time.
 
 ### 2026-12-18
 

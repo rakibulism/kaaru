@@ -167,6 +167,8 @@ export async function createUser(fields: {
   githubId?: string | null
   githubLogin?: string | null
   prefs?: Prefs
+  /** Where a starting username can come from, best first: a service handle, an email, the name. */
+  usernameFrom?: (string | null | undefined)[]
 }) {
   const id = fields.id ?? randomUUID()
   const t = now()
@@ -192,6 +194,7 @@ export async function createUser(fields: {
           t,
         ],
       )
+      if (fields.usernameFrom?.length) await claimUsername(id, fields.usernameFrom)
       return id
     } catch (e) {
       // Only a clash on the random account ID is worth another go.
@@ -199,6 +202,46 @@ export async function createUser(fields: {
     }
   }
   throw new Error("Couldn't make an account ID")
+}
+
+/**
+ * A username from a handle, an email or a name: "@Rakib.Islam" → "rakib.islam",
+ * "rakib@example.com" → "rakib", "Rakibul Islam" → "rakibul-islam". Null when nothing usable is left.
+ */
+export function usernameFrom(raw: string) {
+  const local = raw.includes("@") && raw.indexOf("@") > 0 ? raw.slice(0, raw.indexOf("@")) : raw.replace(/^@+/, "")
+  const s = local
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9_.-]+/g, "-")
+    .replace(/[-_.]{2,}/g, "-")
+    .replace(/^[^a-z]+/, "")
+    .slice(0, 24)
+    .replace(/[-_.]+$/, "")
+  return s.length >= 3 ? s : null
+}
+
+/**
+ * Gives a new account a starting username: the first candidate that's valid and free, else the
+ * same with a number ("rakibulism-2"). Never blocks sign-up: with nothing free, it stays unset and
+ * the person picks one when they make their profile public. The profile stays private either way.
+ */
+async function claimUsername(id: string, from: (string | null | undefined)[]) {
+  const bases = [...new Set(from.filter((x): x is string => !!x).map(usernameFrom).filter((x): x is string => !!x))]
+  for (const base of bases) {
+    const tries = [base, ...Array.from({ length: 8 }, (_, i) => `${base.slice(0, 21).replace(/[-_.]+$/, "")}-${i + 2}`)]
+    for (const name of tries) {
+      if (usernameProblem(name)) continue
+      try {
+        const r = await run("UPDATE users SET username = ? WHERE id = ? AND username IS NULL AND NOT EXISTS (SELECT 1 FROM users WHERE username = ?)", [name, id, name])
+        if (r.rowsAffected) return name
+      } catch (e) {
+        if (!isUniqueError(e, "username")) return null
+      }
+    }
+  }
+  return null
 }
 
 export async function updateUser(id: string, fields: Partial<Record<keyof UserRow, string | number | null>>) {

@@ -49,7 +49,14 @@ export async function signUpWithPassword(input: {
     if (!phone) return { ok: false, error: "That isn't a valid number for the country you picked.", field: "phone" }
   }
   try {
-    const id = await createUser({ firstName: base.data.firstName, lastName: base.data.lastName, email, phone, passwordHash: await hashPassword(base.data.password) })
+    const id = await createUser({
+      firstName: base.data.firstName,
+      lastName: base.data.lastName,
+      email,
+      phone,
+      passwordHash: await hashPassword(base.data.password),
+      usernameFrom: [email, `${base.data.firstName} ${base.data.lastName}`],
+    })
     await log(id, "signed-up", { method: input.via })
     return { ok: true, ticket: ticketFor(id) }
   } catch (e) {
