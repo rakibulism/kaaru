@@ -1,14 +1,78 @@
 import "server-only"
 
+import { categories, getVariant } from "@/lib/catalog"
+
 const REPO = "rakibulism/kaaru"
+
+/**
+ * Where a request or a pull request stands for the person who opened it.
+ * - waiting: still open
+ * - added: a request closed as completed (its component is in Kaaru)
+ * - not-planned: a request closed without building it
+ * - built: a merged pull request that added a component
+ * - fixed: a merged pull request that changed one
+ * - merged: a merged pull request that touched no component (docs, the site)
+ */
+export type Outcome = "waiting" | "added" | "not-planned" | "built" | "fixed" | "merged"
 
 export type Contribution = {
   number: number
   title: string
   url: string
-  state: "open" | "closed" | "merged"
   kind: "request" | "submission"
+  outcome: Outcome
   createdAt: string
+  /** When it was closed as completed or merged. */
+  doneAt: string | null
+  /** The catalog page it led to: a category for a request, a variant for a pull request. */
+  category: string | null
+  variant: string | null
+}
+
+const key = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/(?:es|s)$/, "")
+
+/**
+ * The catalog category a request asked for. A "category:<id>" label on the issue wins; otherwise
+ * the name after "Component request:" matched against category ids and titles, singular or plural.
+ */
+function categoryOf(i: { title: string; labels?: { name?: string }[] }) {
+  const label = i.labels?.map((l) => l.name ?? "").find((n) => n.startsWith("category:"))
+  if (label) return categories.find((c) => c.id === label.slice(9))?.id ?? null
+  const asked = key(i.title.replace(/^component request:\s*/i, ""))
+  if (!asked) return null
+  return categories.find((c) => key(c.id) === asked || key(c.title) === asked)?.id ?? null
+}
+
+type Headers = Record<string, string>
+
+/**
+ * What a merged pull request did to the catalog, from the files it changed: a new
+ * registry/<category>/<slug>/component.tsx is a built component, any other change under a
+ * variant's folder a fix to it. Merged pull requests don't change, so this is cached for a day.
+ */
+async function prOutcome(n: number, headers: Headers): Promise<{ outcome: Outcome; variant: string | null }> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/pulls/${n}/files?per_page=100`, { headers, next: { revalidate: 86400 } })
+    if (!r.ok) return { outcome: "merged", variant: null }
+    const files = (await r.json()) as { filename: string; status: string }[]
+    let fixed: string | null = null
+    for (const f of files) {
+      const m = /^registry\/([^/]+)\/([^/_][^/]*)\/([^/]+)$/.exec(f.filename)
+      if (!m) continue
+      const id = `${m[1]}/${m[2]}`
+      if (!getVariant(id)) continue
+      if (m[3] === "component.tsx" && f.status === "added") return { outcome: "built", variant: id }
+      fixed ??= id
+    }
+    return fixed ? { outcome: "fixed", variant: fixed } : { outcome: "merged", variant: null }
+  } catch {
+    return { outcome: "merged", variant: null }
+  }
 }
 
 /**
@@ -23,7 +87,7 @@ const isRequest = (i: { title: string; labels?: { name?: string }[] }) =>
  * Uses the OAuth app's id and secret for the higher rate limit; cached for ten minutes.
  */
 export async function contributions(login: string): Promise<Contribution[] | null> {
-  const headers: Record<string, string> = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kaaru-catalog" }
+  const headers: Headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kaaru-catalog" }
   const id = process.env.GITHUB_CLIENT_ID
   const secret = process.env.GITHUB_CLIENT_SECRET
   if (id && secret) headers.Authorization = `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`
@@ -38,24 +102,36 @@ export async function contributions(login: string): Promise<Contribution[] | nul
       title: string
       html_url: string
       state: "open" | "closed"
+      state_reason?: string | null
       created_at: string
+      closed_at: string | null
       labels?: { name?: string }[]
       pull_request?: { merged_at: string | null }
     }[]
-    const out: Contribution[] = []
-    for (const i of items) {
-      if (i.pull_request) {
-        const merged = !!i.pull_request.merged_at
-        // A pull request closed without merging never became part of Kaaru.
-        if (!merged && i.state === "closed") continue
-        out.push({ number: i.number, title: i.title, url: i.html_url, kind: "submission", state: merged ? "merged" : "open", createdAt: i.created_at })
-      } else if (isRequest(i)) {
-        out.push({ number: i.number, title: i.title, url: i.html_url, kind: "request", state: i.state, createdAt: i.created_at })
-      }
-    }
-    // Merged work first, then open; newest first within each.
-    const rank = { merged: 0, open: 1, closed: 2 } as const
-    return out.sort((a, b) => rank[a.state] - rank[b.state] || b.createdAt.localeCompare(a.createdAt))
+    const out = await Promise.all(
+      items.map(async (i): Promise<Contribution | null> => {
+        const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at }
+        if (i.pull_request) {
+          const merged = i.pull_request.merged_at
+          // A pull request closed without merging never became part of Kaaru.
+          if (!merged) return i.state === "open" ? { ...base, kind: "submission", outcome: "waiting", doneAt: null, category: null, variant: null } : null
+          const { outcome, variant } = await prOutcome(i.number, headers)
+          return { ...base, kind: "submission", outcome, doneAt: merged, category: variant ? getVariant(variant)!.category : null, variant }
+        }
+        if (!isRequest(i)) return null
+        const category = categoryOf(i)
+        if (i.state === "open") return { ...base, kind: "request", outcome: "waiting", doneAt: null, category, variant: null }
+        // Closed as not planned: it wasn't built. Closed any other way: it's in Kaaru, shown as its
+        // category's card when the name matches one.
+        if (i.state_reason === "not_planned") return { ...base, kind: "request", outcome: "not-planned", doneAt: null, category: null, variant: null }
+        return { ...base, kind: "request", outcome: "added", doneAt: i.closed_at, category, variant: null }
+      }),
+    )
+    // Done first (newest done first), then waiting (newest first), then not planned.
+    const rank: Record<Outcome, number> = { built: 0, added: 0, fixed: 0, merged: 1, waiting: 2, "not-planned": 3 }
+    return out
+      .filter((x): x is Contribution => !!x)
+      .sort((a, b) => rank[a.outcome] - rank[b.outcome] || (b.doneAt ?? b.createdAt).localeCompare(a.doneAt ?? a.createdAt))
   } catch {
     return null
   }

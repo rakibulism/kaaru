@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-19
 
+- Public profiles show what someone's requests and pull requests led to: a shelf of the components they asked for, built or fixed, each with its live preview, above the requests and pull requests still waiting.
 - Sign up with an email, a phone number or a Google, GitHub, LinkedIn or X account. Fingerprint, face and authenticator sign-in are added from your account and sign you in from then on, so the same person no longer ends up with a second account.
 
 ### 2026-12-18

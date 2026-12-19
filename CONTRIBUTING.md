@@ -8,9 +8,13 @@ Search the catalog first at **https://kaaru.rakibulism.space**, by words, color 
 
 Something broken? Use [Something isn't working](https://github.com/rakibulism/kaaru/issues/new?template=bug-report.yml). Account or privacy questions go to kaaru@rakibulism.space, since issues are public.
 
+If you have a Kaaru account with GitHub linked and a public profile, your open requests show on it. When a request is built and closed as completed, the part moves to the shelf at the top of your profile as a preview card. Requests closed as not planned stay in the list, marked so.
+
+For maintainers: close a request as **Completed** once the part is in the catalog, or **Not planned** if it won't be built. The profile finds the part from the request's title; if the name differs from the catalog's, add a `category:<id>` label (for example `category:sidebar`).
+
 ## Send in a component
 
-A submission is a pull request that adds a variant (a new look for an existing part) or a new part. If you have a Kaaru account with GitHub linked and a public profile, your pull requests show on it as submissions once they're open, and as merged once they're in.
+A submission is a pull request that adds a variant (a new look for an existing part) or a new part. If you have a Kaaru account with GitHub linked and a public profile, your open pull requests show on it as submissions. Once one is merged, the component it added or fixed moves to the "In Kaaru, thanks to" shelf at the top of your profile, with its live preview.
 
 ### Before you start
 
