@@ -1,0 +1,20 @@
+{
+  "id": "search-bar/whisper",
+  "title": "Whisper",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "files": [
+    {
+      "path": "search-bar/_contract.ts",
+      "content": "// search-bar props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/**\n * Every search-bar variant takes these props: the inline search field that sits in a top bar,\n * a page header, a filter row or a table head. (The ⌘K dialog is a command palette.)\n * The field works on its own, or controlled when you pass `value` and `onChange`.\n */\nexport type SearchBarProps = {\n  placeholder: string\n  /** The field's text, for a controlled field. Leave out and the field keeps its own. */\n  value?: string\n  /** Starting text for a field that keeps its own. */\n  defaultValue?: string\n  /** Called on every keystroke with the new text. */\n  onChange?: (value: string) => void\n  /** Called with the text when Enter is pressed. */\n  onSubmit?: (value: string) => void\n  /** A key hint drawn inside the field, e.g. \"⌘K\", for variants that draw one. Wiring the key is up to the app. */\n  shortcut?: string\n  /** The accessible name. Defaults to the placeholder. */\n  label?: string\n}\n\nexport const sample: SearchBarProps = {\n  placeholder: \"Search numbers, calls, people\",\n  shortcut: \"⌘K\",\n  label: \"Search\",\n}\n"
+    },
+    {
+      "path": "search-bar/whisper.tsx",
+      "content": "// search-bar/whisper from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n\"use client\"\n\nimport { useState } from \"react\"\nimport * as stylex from \"@stylexjs/stylex\"\nimport { HugeiconsIcon } from \"@hugeicons/react\"\nimport { Search01Icon } from \"@hugeicons/core-free-icons\"\n\nimport type { SearchBarProps } from \"./_contract\"\n\n/** Frosted white pill on cool lavender gray with the search glyph in a white disc and a blue focus ring. Works controlled (`value`) or on its own; Enter calls `onSubmit`. */\nexport function SearchBar({ placeholder, value, defaultValue, onChange, onSubmit, label }: SearchBarProps) {\n  const [own, setOwn] = useState(defaultValue ?? \"\")\n  const q = value ?? own\n  const change = (next: string) => {\n    setOwn(next)\n    onChange?.(next)\n  }\n  return (\n    <label {...stylex.props(styles.search)}>\n      <span aria-hidden {...stylex.props(styles.searchIcon)}>\n        <HugeiconsIcon icon={Search01Icon} size={16} strokeWidth={1.6} />\n      </span>\n      <input\n        type=\"search\"\n        value={q}\n        placeholder={placeholder}\n        aria-label={label ?? placeholder}\n        onChange={(e) => change(e.target.value)}\n        onKeyDown={(e) => {\n          if (e.key === \"Enter\") onSubmit?.(q)\n        }}\n        {...stylex.props(styles.input)}\n      />\n    </label>\n  )\n}\n\nconst SMALL = \"@media (max-width: 560px)\"\n\nconst styles = stylex.create({\n  search: {\n    boxSizing: \"border-box\",\n    display: \"flex\",\n    alignItems: \"center\",\n    gap: 10,\n    width: \"100%\",\n    maxWidth: 420,\n    minWidth: 44,\n    height: 44,\n    paddingLeft: 5,\n    paddingRight: { default: 18, [SMALL]: 5 },\n    borderRadius: 999,\n    backgroundColor: \"rgba(255,255,255,.72)\",\n    color: \"#5D5C70\",\n    cursor: \"text\",\n    outlineColor: \"#1E63E0\",\n    outlineOffset: 2,\n    outlineStyle: { default: \"none\", \":focus-within\": \"solid\" },\n    outlineWidth: 2,\n  },\n  searchIcon: { display: \"grid\", placeItems: \"center\", width: 34, height: 34, flexShrink: 0, borderRadius: 999, backgroundColor: \"#FFFFFF\", color: \"#15142A\" },\n  input: {\n    flex: 1,\n    minWidth: 0,\n    height: \"100%\",\n    padding: 0,\n    borderWidth: 0,\n    backgroundColor: \"transparent\",\n    color: \"#15142A\",\n    font: \"inherit\",\n    fontSize: 14,\n    outline: \"none\",\n    \"::placeholder\": { color: \"#5D5C70\" },\n  },\n})\n"
+    }
+  ]
+}

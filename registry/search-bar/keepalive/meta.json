@@ -1,0 +1,33 @@
+{
+  "title": "Keepalive",
+  "description": "Plain white pill on light gray with a soft round key hint chip tucked into its right end.",
+  "useWhen": [
+    "Light dashboards with lime accents",
+    "Top bars, headers and filter rows that share one field"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "keepalive",
+  "fonts": [
+    "Urbanist"
+  ]
+}

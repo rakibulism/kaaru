@@ -1,0 +1,35 @@
+{
+  "title": "Ringback",
+  "description": "White 44px pill on a cool blue-gray canvas, about a third of the screen wide.",
+  "useWhen": [
+    "Light dashboards with lime accents",
+    "Top bars with round white buttons"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Phones, where 34vw leaves the field narrow"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "round",
+      "lime"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "ringback",
+  "fonts": [
+    "Outfit"
+  ]
+}

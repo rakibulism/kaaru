@@ -1,0 +1,35 @@
+{
+  "title": "Huntgroup",
+  "description": "Tall 50px frosted pill with a light hairline and medium-weight text, centered in a light gray bar.",
+  "useWhen": [
+    "Light dashboards with a big centered search",
+    "Pages where the field is the top bar's center"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Compact tool bars"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "round",
+      "lime-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 98
+  },
+  "source": "huntgroup",
+  "fonts": [
+    "Urbanist"
+  ]
+}

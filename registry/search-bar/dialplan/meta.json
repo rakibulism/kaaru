@@ -1,0 +1,35 @@
+{
+  "title": "Dialplan",
+  "description": "Small gray filled pill from the Dialplan table head, 210px wide, set in a frosted card.",
+  "useWhen": [
+    "Search inside a card or table head",
+    "Light frosted dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "A main page search"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "frosted",
+      "flat",
+      "hairline",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 126
+  },
+  "source": "dialplan",
+  "fonts": [
+    "Outfit"
+  ]
+}

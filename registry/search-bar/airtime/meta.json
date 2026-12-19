@@ -1,0 +1,35 @@
+{
+  "title": "Airtime",
+  "description": "Smoked glass pill on near-black: 48px tall, a gray search glyph and a hairline that only shows on focus.",
+  "useWhen": [
+    "Dark consumer dashboards with a centered search",
+    "Pages where the field floats over imagery or glass"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Dense admin tool bars"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "glass",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 96
+  },
+  "source": "airtime",
+  "fonts": [
+    "Outfit"
+  ]
+}

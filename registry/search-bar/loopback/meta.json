@@ -1,0 +1,35 @@
+{
+  "title": "Loopback",
+  "description": "White 40px pill with light 300-weight text and a black glyph, folding to a round disc under 1080px.",
+  "useWhen": [
+    "Light monochrome consoles",
+    "Top bars that need the room on tablets"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Pages where search must stay a full field on tablets"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "monochrome",
+      "pill",
+      "mint-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 88
+  },
+  "source": "loopback",
+  "fonts": [
+    "Outfit"
+  ]
+}

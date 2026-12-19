@@ -1,0 +1,36 @@
+{
+  "title": "Hookflash",
+  "description": "Warm glass pill over an ember wash, with the search glyph in a white disc at its left end.",
+  "useWhen": [
+    "Light glass dashboards with a warm gradient behind",
+    "Top bars built from capsules and discs"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Plain flat canvases where the glass reads as gray"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "warm",
+      "glass",
+      "pill",
+      "capsule"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 94
+  },
+  "source": "hookflash",
+  "fonts": [
+    "Urbanist"
+  ]
+}

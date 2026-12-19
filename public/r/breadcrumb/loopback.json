@@ -1,0 +1,18 @@
+{
+  "id": "breadcrumb/loopback",
+  "title": "Loopback",
+  "license": "Apache-2.0",
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "files": [
+    {
+      "path": "breadcrumb/_contract.ts",
+      "content": "// breadcrumb props from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n/** One level of the trail. The last item is the current page and is never a link. */\nexport type BreadcrumbItem = {\n  id: string\n  label: string\n  /** Where the level lives. With an href the level is a real link; without one it is a button that calls `onNavigate`. */\n  href?: string\n}\n\n/** Every breadcrumb variant takes these props: the path from the top level down to the current page. */\nexport type BreadcrumbProps = {\n  items: BreadcrumbItem[]\n  /** Called with the item's id when a level is chosen, also for levels that have an href (for client-side routing). */\n  onNavigate?: (id: string) => void\n}\n\nexport const sample: BreadcrumbProps = {\n  items: [\n    { id: \"numbers\", label: \"Numbers\", href: \"#numbers\" },\n    { id: \"porting\", label: \"Porting\", href: \"#porting\" },\n    { id: \"port-in-4821\", label: \"Port-in #4821\" },\n  ],\n}\n"
+    },
+    {
+      "path": "breadcrumb/loopback.tsx",
+      "content": "// breadcrumb/loopback from Kaaru (https://kaaru.rakibulism.space). Apache-2.0, Copyright 2026 Rakibul Islam.\n\"use client\"\n\nimport * as stylex from \"@stylexjs/stylex\"\n\nimport type { BreadcrumbItem, BreadcrumbProps } from \"./_contract\"\n\n/** Loopback's trail: 13px light-weight ink levels split by a middle dot. */\nexport function Breadcrumb({ items, onNavigate }: BreadcrumbProps) {\n  return (\n    <nav aria-label=\"Breadcrumb\">\n      <ol {...stylex.props(s.crumbs)}>\n        {items.map((item, i) => {\n          const last = i === items.length - 1\n          return (\n            <li key={item.id} {...stylex.props(s.crumb)}>\n              {i > 0 ? <span aria-hidden>·</span> : null}\n              {last ? <span aria-current=\"page\">{item.label}</span> : <Level item={item} onNavigate={onNavigate} />}\n            </li>\n          )\n        })}\n      </ol>\n    </nav>\n  )\n}\n\nfunction Level({ item, onNavigate }: { item: BreadcrumbItem; onNavigate?: (id: string) => void }) {\n  return item.href ? (\n    <a href={item.href} onClick={() => onNavigate?.(item.id)} {...stylex.props(s.link)}>\n      {item.label}\n    </a>\n  ) : (\n    <button type=\"button\" onClick={() => onNavigate?.(item.id)} {...stylex.props(s.link)}>\n      {item.label}\n    </button>\n  )\n}\n\nconst s = stylex.create({\n  crumbs: { listStyle: \"none\", margin: 0, padding: 0, display: \"flex\", flexWrap: \"wrap\", gap: 6, fontSize: 13, fontWeight: 300, color: \"#0A0A0A\" },\n  crumb: { display: \"inline-flex\", gap: 6 },\n  link: {\n    margin: 0,\n    padding: 0,\n    borderWidth: 0,\n    borderRadius: 2,\n    backgroundColor: \"transparent\",\n    color: \"inherit\",\n    font: \"inherit\",\n    letterSpacing: \"inherit\",\n    textTransform: \"inherit\",\n    textDecoration: { default: \"none\", \":hover\": \"underline\" },\n    textUnderlineOffset: 3,\n    cursor: \"pointer\",\n    outlineColor: \"#0A0A0A\",\n    outlineOffset: 2,\n    outlineWidth: 2,\n    outlineStyle: { default: \"none\", \":focus-visible\": \"solid\" },\n  },\n})\n"
+    }
+  ]
+}

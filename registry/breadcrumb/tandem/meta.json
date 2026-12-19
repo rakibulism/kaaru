@@ -1,0 +1,32 @@
+{
+  "title": "Tandem",
+  "description": "Gray 13px levels with a pale lilac-gray slash, on the soft lavender canvas.",
+  "useWhen": [
+    "Above an editorial display title",
+    "Light pages"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "thin-type",
+      "editorial"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 80
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}

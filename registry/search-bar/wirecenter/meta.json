@@ -1,0 +1,36 @@
+{
+  "title": "Wirecenter",
+  "description": "Mint-gray filled pill from the Wirecenter projects table, set in a white card on the dotted mint canvas.",
+  "useWhen": [
+    "Search inside a card or table",
+    "Light mint dashboards"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "A main page search"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "status-dots",
+      "frosted-controls"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 128
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Switchboard",
+  "description": "Small 12px sage-gray levels with a dim slash, the current page lit near-white on the dark console.",
+  "useWhen": [
+    "Dark live consoles",
+    "Compact trails above a thin title"
+  ],
+  "avoidWhen": [
+    "Light interfaces"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "pill",
+      "thin-type",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 80
+  },
+  "source": "switchboard",
+  "fonts": [
+    "Lexend"
+  ]
+}

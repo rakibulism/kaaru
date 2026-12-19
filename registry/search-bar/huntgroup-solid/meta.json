@@ -1,0 +1,34 @@
+{
+  "title": "Huntgroup solid",
+  "description": "Solid white 44px pill with a light hairline, from the Huntgroup page header, 300px wide and full width on phones.",
+  "useWhen": [
+    "Search beside a page title",
+    "Light pages that pair with the Huntgroup top bar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "two-tone",
+      "big-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "huntgroup",
+  "fonts": [
+    "Urbanist"
+  ]
+}

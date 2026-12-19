@@ -1,0 +1,33 @@
+{
+  "title": "Switchboard",
+  "description": "Open outline pill with a faint white hairline on a dark console, 13px text and a green focus ring.",
+  "useWhen": [
+    "Dark live consoles",
+    "Top bars and headers in the Switchboard look"
+  ],
+  "avoidWhen": [
+    "Light interfaces"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "pill",
+      "round",
+      "console"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 88
+  },
+  "source": "switchboard",
+  "fonts": [
+    "Lexend"
+  ]
+}

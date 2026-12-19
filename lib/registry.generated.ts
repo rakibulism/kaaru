@@ -174,6 +174,20 @@ import Ex_tab_bar_wallboard from "@/registry/tab-bar/wallboard/example"
 import Ex_tab_bar_whisper from "@/registry/tab-bar/whisper/example"
 import Ex_tab_bar_wirecenter from "@/registry/tab-bar/wirecenter/example"
 import Ex_workspace_switcher_graphite from "@/registry/workspace-switcher/graphite/example"
+import Ex_breadcrumb_backhaul from "@/registry/breadcrumb/backhaul/example"
+import Ex_breadcrumb_busylamp from "@/registry/breadcrumb/busylamp/example"
+import Ex_breadcrumb_crossbar from "@/registry/breadcrumb/crossbar/example"
+import Ex_breadcrumb_dialtone from "@/registry/breadcrumb/dialtone/example"
+import Ex_breadcrumb_keepalive from "@/registry/breadcrumb/keepalive/example"
+import Ex_breadcrumb_linen from "@/registry/breadcrumb/linen/example"
+import Ex_breadcrumb_loopback from "@/registry/breadcrumb/loopback/example"
+import Ex_breadcrumb_offhook from "@/registry/breadcrumb/offhook/example"
+import Ex_breadcrumb_ratedeck from "@/registry/breadcrumb/ratedeck/example"
+import Ex_breadcrumb_sidetone from "@/registry/breadcrumb/sidetone/example"
+import Ex_breadcrumb_switchboard from "@/registry/breadcrumb/switchboard/example"
+import Ex_breadcrumb_tandem from "@/registry/breadcrumb/tandem/example"
+import Ex_breadcrumb_wallboard from "@/registry/breadcrumb/wallboard/example"
+import Ex_breadcrumb_whisper from "@/registry/breadcrumb/whisper/example"
 import Ex_tabs_crossbar from "@/registry/tabs/crossbar/example"
 import Ex_tabs_dialplan from "@/registry/tabs/dialplan/example"
 import Ex_tabs_graphite from "@/registry/tabs/graphite/example"
@@ -219,6 +233,32 @@ import Ex_quick_actions_tandem from "@/registry/quick-actions/tandem/example"
 import Ex_quick_actions_tieline from "@/registry/quick-actions/tieline/example"
 import Ex_quick_actions_whisper from "@/registry/quick-actions/whisper/example"
 import Ex_quick_actions_wirecenter from "@/registry/quick-actions/wirecenter/example"
+import Ex_search_bar_airtime from "@/registry/search-bar/airtime/example"
+import Ex_search_bar_backhaul from "@/registry/search-bar/backhaul/example"
+import Ex_search_bar_busylamp from "@/registry/search-bar/busylamp/example"
+import Ex_search_bar_crossbar from "@/registry/search-bar/crossbar/example"
+import Ex_search_bar_dialplan from "@/registry/search-bar/dialplan/example"
+import Ex_search_bar_dialtone from "@/registry/search-bar/dialtone/example"
+import Ex_search_bar_hookflash from "@/registry/search-bar/hookflash/example"
+import Ex_search_bar_huntgroup from "@/registry/search-bar/huntgroup/example"
+import Ex_search_bar_huntgroup_solid from "@/registry/search-bar/huntgroup-solid/example"
+import Ex_search_bar_keepalive from "@/registry/search-bar/keepalive/example"
+import Ex_search_bar_linen from "@/registry/search-bar/linen/example"
+import Ex_search_bar_loopback from "@/registry/search-bar/loopback/example"
+import Ex_search_bar_multiplex from "@/registry/search-bar/multiplex/example"
+import Ex_search_bar_offhook from "@/registry/search-bar/offhook/example"
+import Ex_search_bar_partyline from "@/registry/search-bar/partyline/example"
+import Ex_search_bar_pickup from "@/registry/search-bar/pickup/example"
+import Ex_search_bar_ratedeck from "@/registry/search-bar/ratedeck/example"
+import Ex_search_bar_ringback from "@/registry/search-bar/ringback/example"
+import Ex_search_bar_sidetone from "@/registry/search-bar/sidetone/example"
+import Ex_search_bar_switchboard from "@/registry/search-bar/switchboard/example"
+import Ex_search_bar_tandem from "@/registry/search-bar/tandem/example"
+import Ex_search_bar_trunkcall from "@/registry/search-bar/trunkcall/example"
+import Ex_search_bar_wallboard from "@/registry/search-bar/wallboard/example"
+import Ex_search_bar_wallboard_solid from "@/registry/search-bar/wallboard-solid/example"
+import Ex_search_bar_whisper from "@/registry/search-bar/whisper/example"
+import Ex_search_bar_wirecenter from "@/registry/search-bar/wirecenter/example"
 import Ex_command_palette_linen from "@/registry/command-palette/linen/example"
 import Ex_menu_dialplan from "@/registry/menu/dialplan/example"
 import Ex_menu_tieline from "@/registry/menu/tieline/example"
@@ -318,6 +358,9 @@ import Ex_table_trunkcall from "@/registry/table/trunkcall/example"
 import Ex_table_wallboard from "@/registry/table/wallboard/example"
 import Ex_table_whisper from "@/registry/table/whisper/example"
 import Ex_table_wirecenter from "@/registry/table/wirecenter/example"
+import Ex_pagination_dialplan from "@/registry/pagination/dialplan/example"
+import Ex_pagination_tieline from "@/registry/pagination/tieline/example"
+import Ex_pagination_wirecenter from "@/registry/pagination/wirecenter/example"
 import Ex_rate_table_tieline from "@/registry/rate-table/tieline/example"
 import Ex_list_airtime from "@/registry/list/airtime/example"
 import Ex_list_backhaul from "@/registry/list/backhaul/example"
@@ -582,7 +625,7 @@ export const families: Family[] = [
   {
     "id": "tieline",
     "title": "Tieline",
-    "count": 34,
+    "count": 35,
     "themes": [
       "dark",
       "light"
@@ -610,6 +653,7 @@ export const families: Family[] = [
       "kpi",
       "kpi-band",
       "runway",
+      "pagination",
       "rate-table",
       "list",
       "credentials",
@@ -630,7 +674,7 @@ export const families: Family[] = [
   {
     "id": "wirecenter",
     "title": "Wirecenter",
-    "count": 32,
+    "count": 34,
     "themes": [
       "dark",
       "light"
@@ -650,6 +694,7 @@ export const families: Family[] = [
       "tab-bar",
       "tabs",
       "quick-actions",
+      "search-bar",
       "menu",
       "button",
       "icon-button",
@@ -658,6 +703,7 @@ export const families: Family[] = [
       "figure",
       "runway",
       "table",
+      "pagination",
       "list",
       "credentials",
       "series-explorer",
@@ -670,7 +716,7 @@ export const families: Family[] = [
   {
     "id": "dialplan",
     "title": "Dialplan",
-    "count": 31,
+    "count": 33,
     "themes": [
       "light"
     ],
@@ -687,6 +733,7 @@ export const families: Family[] = [
       "mobile-header",
       "tab-bar",
       "tabs",
+      "search-bar",
       "menu",
       "button",
       "icon-button",
@@ -695,6 +742,7 @@ export const families: Family[] = [
       "figure",
       "runway",
       "table",
+      "pagination",
       "list",
       "payment-card",
       "alert-board",
@@ -712,7 +760,7 @@ export const families: Family[] = [
   {
     "id": "linen",
     "title": "Linen",
-    "count": 27,
+    "count": 29,
     "themes": [
       "light"
     ],
@@ -728,8 +776,10 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "tabs",
       "filter-bar",
+      "search-bar",
       "command-palette",
       "kpi",
       "figure-strip",
@@ -790,7 +840,7 @@ export const families: Family[] = [
   {
     "id": "switchboard",
     "title": "Switchboard",
-    "count": 22,
+    "count": 24,
     "themes": [
       "dark"
     ],
@@ -807,8 +857,10 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
+      "breadcrumb",
       "tabs",
       "quick-actions",
+      "search-bar",
       "kpi",
       "live-now",
       "balance",
@@ -825,8 +877,154 @@ export const families: Family[] = [
     ]
   },
   {
+    "id": "wallboard",
+    "title": "Wallboard",
+    "count": 22,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "search-bar",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
     "id": "hookflash",
     "title": "Hookflash",
+    "count": 21,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-stacked",
+      "chart-donut",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "keepalive",
+    "title": "Keepalive",
+    "count": 21,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "filter-bar",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "balance",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "tandem",
+    "title": "Tandem",
+    "count": 21,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "busylamp",
+    "title": "Busylamp",
     "count": 20,
     "themes": [
       "dark",
@@ -845,180 +1043,9 @@ export const families: Family[] = [
       "drawer",
       "mobile-header",
       "tab-bar",
-      "tabs",
+      "breadcrumb",
       "quick-actions",
-      "kpi",
-      "live-now",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-stacked",
-      "chart-donut",
-      "gauge",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "keepalive",
-    "title": "Keepalive",
-    "count": 19,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "filter-bar",
-      "quick-actions",
-      "kpi",
-      "balance",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "partyline",
-    "title": "Partyline",
-    "count": 19,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "heatmap",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "tandem",
-    "title": "Tandem",
-    "count": 19,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "payment-card",
-      "chart-line",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "wallboard",
-    "title": "Wallboard",
-    "count": 19,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "payment-card",
-      "chart-line",
-      "chart-bar",
-      "chart-donut",
-      "gauge",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "busylamp",
-    "title": "Busylamp",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "quick-actions",
+      "search-bar",
       "kpi",
       "live-now",
       "balance",
@@ -1034,7 +1061,7 @@ export const families: Family[] = [
   {
     "id": "huntgroup",
     "title": "Huntgroup",
-    "count": 18,
+    "count": 20,
     "themes": [
       "dark",
       "light"
@@ -1052,6 +1079,7 @@ export const families: Family[] = [
       "tab-bar",
       "tabs",
       "quick-actions",
+      "search-bar",
       "kpi",
       "table",
       "list",
@@ -1063,9 +1091,149 @@ export const families: Family[] = [
     ]
   },
   {
+    "id": "offhook",
+    "title": "Offhook",
+    "count": 20,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter"
+    ]
+  },
+  {
+    "id": "partyline",
+    "title": "Partyline",
+    "count": 20,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "tabs",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "heatmap",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "sidetone",
+    "title": "Sidetone",
+    "count": 20,
+    "themes": [
+      "dark"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "tabs",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
+      "meter",
+      "empty-state"
+    ]
+  },
+  {
+    "id": "whisper",
+    "title": "Whisper",
+    "count": 20,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "live-now",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
     "id": "multiplex",
     "title": "Multiplex",
-    "count": 18,
+    "count": 19,
     "themes": [
       "light"
     ],
@@ -1083,6 +1251,7 @@ export const families: Family[] = [
       "mobile-header",
       "tab-bar",
       "quick-actions",
+      "search-bar",
       "kpi",
       "live-now",
       "balance",
@@ -1096,9 +1265,9 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "offhook",
-    "title": "Offhook",
-    "count": 18,
+    "id": "ringback",
+    "title": "Ringback",
+    "count": 19,
     "themes": [
       "dark",
       "light"
@@ -1113,18 +1282,118 @@ export const families: Family[] = [
       "header",
       "card",
       "drawer",
-      "mobile-header",
       "tab-bar",
       "tabs",
-      "quick-actions",
+      "search-bar",
       "kpi",
+      "live-now",
       "balance",
       "table",
       "list",
       "payment-card",
       "chart-bar",
       "chart-stacked",
-      "chart-donut",
+      "heatmap",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "backhaul",
+    "title": "Backhaul",
+    "count": 18,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact"
+    ],
+    "categories": [
+      "sidebar",
+      "header",
+      "card",
+      "drawer",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "gauge",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
+    "id": "crossbar",
+    "title": "Crossbar",
+    "count": 18,
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "breadcrumb",
+      "tabs",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-bar",
+      "chart-stacked",
+      "meter"
+    ]
+  },
+  {
+    "id": "dialtone",
+    "title": "Dialtone",
+    "count": 18,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "sidebar",
+      "top-bar",
+      "header",
+      "card",
+      "mobile-header",
+      "tab-bar",
+      "breadcrumb",
+      "quick-actions",
+      "search-bar",
+      "kpi",
+      "live-now",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-line",
+      "chart-bar",
       "meter"
     ]
   },
@@ -1161,201 +1430,9 @@ export const families: Family[] = [
     ]
   },
   {
-    "id": "ringback",
-    "title": "Ringback",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "tab-bar",
-      "tabs",
-      "kpi",
-      "live-now",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "heatmap",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "sidetone",
-    "title": "Sidetone",
-    "count": 18,
-    "themes": [
-      "dark"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "gauge",
-      "meter",
-      "empty-state"
-    ]
-  },
-  {
-    "id": "whisper",
-    "title": "Whisper",
-    "count": 18,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "backhaul",
-    "title": "Backhaul",
-    "count": 16,
-    "themes": [
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact"
-    ],
-    "categories": [
-      "sidebar",
-      "header",
-      "card",
-      "drawer",
-      "mobile-header",
-      "tab-bar",
-      "quick-actions",
-      "kpi",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "gauge",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "crossbar",
-    "title": "Crossbar",
-    "count": 16,
-    "themes": [
-      "dark",
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "tabs",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-bar",
-      "chart-stacked",
-      "meter"
-    ]
-  },
-  {
-    "id": "dialtone",
-    "title": "Dialtone",
-    "count": 16,
-    "themes": [
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "sidebar",
-      "top-bar",
-      "header",
-      "card",
-      "mobile-header",
-      "tab-bar",
-      "quick-actions",
-      "kpi",
-      "live-now",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
-      "chart-line",
-      "chart-bar",
-      "meter"
-    ]
-  },
-  {
     "id": "ratedeck",
     "title": "Ratedeck",
-    "count": 16,
+    "count": 18,
     "themes": [
       "dark",
       "light"
@@ -1370,44 +1447,16 @@ export const families: Family[] = [
       "header",
       "card",
       "drawer",
+      "breadcrumb",
       "tabs",
       "quick-actions",
+      "search-bar",
       "kpi",
       "live-now",
       "table",
       "list",
       "payment-card",
       "chart-bar",
-      "chart-stacked",
-      "chart-donut",
-      "meter",
-      "sparkline"
-    ]
-  },
-  {
-    "id": "trunkcall",
-    "title": "Trunkcall",
-    "count": 16,
-    "themes": [
-      "light"
-    ],
-    "densities": [
-      "comfortable",
-      "compact",
-      "roomy"
-    ],
-    "categories": [
-      "top-bar",
-      "header",
-      "card",
-      "drawer",
-      "tab-bar",
-      "tabs",
-      "kpi",
-      "balance",
-      "table",
-      "list",
-      "payment-card",
       "chart-stacked",
       "chart-donut",
       "meter",
@@ -1417,7 +1466,7 @@ export const families: Family[] = [
   {
     "id": "loopback",
     "title": "Loopback",
-    "count": 15,
+    "count": 17,
     "themes": [
       "light"
     ],
@@ -1432,7 +1481,9 @@ export const families: Family[] = [
       "header",
       "card",
       "drawer",
+      "breadcrumb",
       "quick-actions",
+      "search-bar",
       "kpi",
       "balance",
       "table",
@@ -1445,9 +1496,40 @@ export const families: Family[] = [
     ]
   },
   {
+    "id": "trunkcall",
+    "title": "Trunkcall",
+    "count": 17,
+    "themes": [
+      "light"
+    ],
+    "densities": [
+      "comfortable",
+      "compact",
+      "roomy"
+    ],
+    "categories": [
+      "top-bar",
+      "header",
+      "card",
+      "drawer",
+      "tab-bar",
+      "tabs",
+      "search-bar",
+      "kpi",
+      "balance",
+      "table",
+      "list",
+      "payment-card",
+      "chart-stacked",
+      "chart-donut",
+      "meter",
+      "sparkline"
+    ]
+  },
+  {
     "id": "airtime",
     "title": "Airtime",
-    "count": 14,
+    "count": 15,
     "themes": [
       "dark"
     ],
@@ -1464,6 +1546,7 @@ export const families: Family[] = [
       "mobile-header",
       "tab-bar",
       "quick-actions",
+      "search-bar",
       "kpi",
       "balance",
       "table",
@@ -1476,7 +1559,7 @@ export const families: Family[] = [
   {
     "id": "pickup",
     "title": "Pickup",
-    "count": 14,
+    "count": 15,
     "themes": [
       "dark",
       "light"
@@ -1494,6 +1577,7 @@ export const families: Family[] = [
       "drawer",
       "tab-bar",
       "tabs",
+      "search-bar",
       "kpi",
       "live-now",
       "list",
@@ -1776,6 +1860,29 @@ export const categories: Category[] = [
     ]
   },
   {
+    "id": "breadcrumb",
+    "title": "Breadcrumbs",
+    "group": "Navigation",
+    "description": "The trail of parent pages above a title, each one a link back up, ending on the current page.",
+    "props": "export type BreadcrumbItem = {\n  id: string\n  label: string\n  /** Where the level lives. With an href the level is a real link; without one it is a button that calls `onNavigate`. */\n  href?: string\n}\n\nexport type BreadcrumbProps = {\n  items: BreadcrumbItem[]\n  /** Called with the item's id when a level is chosen, also for levels that have an href (for client-side routing). */\n  onNavigate?: (id: string) => void\n}",
+    "variants": [
+      "breadcrumb/backhaul",
+      "breadcrumb/busylamp",
+      "breadcrumb/crossbar",
+      "breadcrumb/dialtone",
+      "breadcrumb/keepalive",
+      "breadcrumb/linen",
+      "breadcrumb/loopback",
+      "breadcrumb/offhook",
+      "breadcrumb/ratedeck",
+      "breadcrumb/sidetone",
+      "breadcrumb/switchboard",
+      "breadcrumb/tandem",
+      "breadcrumb/wallboard",
+      "breadcrumb/whisper"
+    ]
+  },
+  {
     "id": "tabs",
     "title": "Tabs",
     "group": "Navigation",
@@ -1845,6 +1952,41 @@ export const categories: Category[] = [
       "quick-actions/tieline",
       "quick-actions/whisper",
       "quick-actions/wirecenter"
+    ]
+  },
+  {
+    "id": "search-bar",
+    "title": "Search bars",
+    "group": "Navigation",
+    "description": "The inline search field in a top bar, page header, filter row or table head.",
+    "props": "export type SearchBarProps = {\n  placeholder: string\n  /** The field's text, for a controlled field. Leave out and the field keeps its own. */\n  value?: string\n  /** Starting text for a field that keeps its own. */\n  defaultValue?: string\n  /** Called on every keystroke with the new text. */\n  onChange?: (value: string) => void\n  /** Called with the text when Enter is pressed. */\n  onSubmit?: (value: string) => void\n  /** A key hint drawn inside the field, e.g. \"⌘K\", for variants that draw one. Wiring the key is up to the app. */\n  shortcut?: string\n  /** The accessible name. Defaults to the placeholder. */\n  label?: string\n}",
+    "variants": [
+      "search-bar/airtime",
+      "search-bar/backhaul",
+      "search-bar/busylamp",
+      "search-bar/crossbar",
+      "search-bar/dialplan",
+      "search-bar/dialtone",
+      "search-bar/hookflash",
+      "search-bar/huntgroup",
+      "search-bar/huntgroup-solid",
+      "search-bar/keepalive",
+      "search-bar/linen",
+      "search-bar/loopback",
+      "search-bar/multiplex",
+      "search-bar/offhook",
+      "search-bar/partyline",
+      "search-bar/pickup",
+      "search-bar/ratedeck",
+      "search-bar/ringback",
+      "search-bar/sidetone",
+      "search-bar/switchboard",
+      "search-bar/tandem",
+      "search-bar/trunkcall",
+      "search-bar/wallboard",
+      "search-bar/wallboard-solid",
+      "search-bar/whisper",
+      "search-bar/wirecenter"
     ]
   },
   {
@@ -2079,6 +2221,18 @@ export const categories: Category[] = [
       "table/wallboard",
       "table/whisper",
       "table/wirecenter"
+    ]
+  },
+  {
+    "id": "pagination",
+    "title": "Pagination",
+    "group": "Data",
+    "description": "Previous and next with numbered pages for moving through a long table or list.",
+    "props": "export type PaginationProps = {\n  /** The current page, counted from 1. */\n  page: number\n  pageCount: number\n  onPageChange?: (page: number) => void\n  /** Pages shown on each side of the current one. Defaults to 1. */\n  siblings?: number\n  /** The nav's accessible name. Defaults to \"Pagination\". */\n  label?: string\n  /** Optional text that says what the page holds, e.g. \"51–75 of 1,284 calls\". */\n  summary?: string\n}",
+    "variants": [
+      "pagination/dialplan",
+      "pagination/tieline",
+      "pagination/wirecenter"
     ]
   },
   {
@@ -10054,6 +10208,551 @@ export const variants: Variant[] = [
     "accents": []
   },
   {
+    "id": "breadcrumb/backhaul",
+    "category": "breadcrumb",
+    "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
+    "title": "Backhaul",
+    "description": "Gray 13px levels that never break mid-name, with a lighter slash between them, on the pale page.",
+    "useWhen": [
+      "Under or above a light title on a clean light page"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "rounded",
+        "barcode"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "backhaul",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": [
+      "#1754ea"
+    ]
+  },
+  {
+    "id": "breadcrumb/busylamp",
+    "category": "breadcrumb",
+    "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
+    "title": "Busylamp",
+    "description": "An 11px uppercase mono kicker with wide tracking, levels split by a padded middle dot.",
+    "useWhen": [
+      "A technical, labeled feel above a bold title",
+      "Light pages with mono details"
+    ],
+    "avoidWhen": [
+      "Long level names",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "two-tone",
+        "geometric"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "busylamp",
+    "fonts": [
+      "Urbanist",
+      "Geist Mono"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/crossbar",
+    "category": "breadcrumb",
+    "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
+    "title": "Crossbar",
+    "description": "Mid-gray 13px levels with a near-invisible dark slash, on a charcoal surface.",
+    "useWhen": [
+      "Dark consoles",
+      "Above a large light-weight title"
+    ],
+    "avoidWhen": [
+      "Light interfaces"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type",
+        "charcoal"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "crossbar",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/dialtone",
+    "category": "breadcrumb",
+    "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
+    "title": "Dialtone",
+    "description": "Larger 15px slate levels with a soft gray slash, the current page in ink, on the cool gray page.",
+    "useWhen": [
+      "The top row of a roomy page, beside search and the avatar",
+      "Light glass pages"
+    ],
+    "avoidWhen": [
+      "Dense tool screens",
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "glass",
+        "pill",
+        "big-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "dialtone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/keepalive",
+    "category": "breadcrumb",
+    "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
+    "title": "Keepalive",
+    "description": "Gray 13px levels with a pale slash and the current page in semibold black, on the light gray page.",
+    "useWhen": [
+      "Light pages where the current page should stand out in the trail"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "keepalive",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/linen",
+    "category": "breadcrumb",
+    "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
+    "title": "Linen",
+    "description": "One quiet 13px line with faint slashes, the top level muted and the rest in medium ink; the current page trims with an ellipsis and narrow screens keep only the last two levels.",
+    "useWhen": [
+      "The top strip of a white page under a soft blue glow",
+      "Deep trails that must stay on one line"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "wash",
+        "pill",
+        "neutral"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": [
+      "#3284f6"
+    ]
+  },
+  {
+    "id": "breadcrumb/loopback",
+    "category": "breadcrumb",
+    "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
+    "title": "Loopback",
+    "description": "Light-weight 13px ink levels split by a middle dot, monochrome on the pale gray page.",
+    "useWhen": [
+      "Monochrome light pages",
+      "Above a big regular-weight title"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "monochrome",
+        "pill",
+        "mint-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "loopback",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/offhook",
+    "category": "breadcrumb",
+    "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
+    "title": "Offhook",
+    "description": "Warm gray 13px levels with a lighter warm-gray slash between them, sitting straight on the beige canvas.",
+    "useWhen": [
+      "Above a large title on a warm light page"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "warm",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "offhook",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/ratedeck",
+    "category": "breadcrumb",
+    "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
+    "title": "Ratedeck",
+    "description": "Pale teal-white 13px levels split by a dimmed slash, made for the deep teal hero band.",
+    "useWhen": [
+      "Above a large title on a colored hero",
+      "Dark teal pages"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Dense tool screens"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "glass",
+        "pill",
+        "teal",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "ratedeck",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/sidetone",
+    "category": "breadcrumb",
+    "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
+    "title": "Sidetone",
+    "description": "Medium-weight 13px white levels split by a dimmed slash, made for the blue-violet hero card.",
+    "useWhen": [
+      "Above the title of a dark hero card",
+      "Gradient or photo headers"
+    ],
+    "avoidWhen": [
+      "Light pages",
+      "Plain dark surfaces where the white reads too loud"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "hero",
+        "gradient",
+        "rounded"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 90
+    },
+    "source": "sidetone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "breadcrumb/switchboard",
+    "category": "breadcrumb",
+    "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
+    "title": "Switchboard",
+    "description": "Small 12px sage-gray levels with a dim slash, the current page lit near-white on the dark console.",
+    "useWhen": [
+      "Dark live consoles",
+      "Compact trails above a thin title"
+    ],
+    "avoidWhen": [
+      "Light interfaces"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "pill",
+        "thin-type",
+        "console"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "switchboard",
+    "fonts": [
+      "Lexend"
+    ],
+    "accents": [
+      "#3ddc68"
+    ]
+  },
+  {
+    "id": "breadcrumb/tandem",
+    "category": "breadcrumb",
+    "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
+    "title": "Tandem",
+    "description": "Gray 13px levels with a pale lilac-gray slash, on the soft lavender canvas.",
+    "useWhen": [
+      "Above an editorial display title",
+      "Light pages"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "thin-type",
+        "editorial"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "tandem",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
+    ]
+  },
+  {
+    "id": "breadcrumb/wallboard",
+    "category": "breadcrumb",
+    "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
+    "title": "Wallboard",
+    "description": "Muted gray 13px levels joined by a small thin chevron, on the light gray frame.",
+    "useWhen": [
+      "Above a large light title",
+      "Light dashboards on a gray frame"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "capsule",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "wallboard",
+    "fonts": [
+      "Inter Tight"
+    ],
+    "accents": [
+      "#ff6a00"
+    ]
+  },
+  {
+    "id": "breadcrumb/whisper",
+    "category": "breadcrumb",
+    "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
+    "title": "Whisper",
+    "description": "One 14px line of muted levels joined by middle dots, ending on the current page in medium-weight ink.",
+    "useWhen": [
+      "Above a very large thin title",
+      "Cool light pages"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "thin-type",
+        "pill",
+        "cool"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex"
+    ],
+    "preview": {
+      "width": 360,
+      "height": 80
+    },
+    "source": "whisper",
+    "fonts": [
+      "Figtree"
+    ],
+    "accents": [
+      "#1e63e0"
+    ]
+  },
+  {
     "id": "tabs/crossbar",
     "category": "tabs",
     "slug": "crossbar",
@@ -11883,6 +12582,1072 @@ export const variants: Variant[] = [
     "preview": {
       "width": 1093,
       "height": 250
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/airtime",
+    "category": "search-bar",
+    "slug": "airtime",
+    "family": "airtime",
+    "familyTitle": "Airtime",
+    "title": "Airtime",
+    "description": "Smoked glass pill on near-black: 48px tall, a gray search glyph and a hairline that only shows on focus.",
+    "useWhen": [
+      "Dark consumer dashboards with a centered search",
+      "Pages where the field floats over imagery or glass"
+    ],
+    "avoidWhen": [
+      "Light interfaces",
+      "Dense admin tool bars"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "glass",
+        "soft"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 96
+    },
+    "source": "airtime",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/backhaul",
+    "category": "search-bar",
+    "slug": "backhaul",
+    "family": "backhaul",
+    "familyTitle": "Backhaul",
+    "title": "Backhaul",
+    "description": "White rounded rectangle with a light hairline, 12px corners and 42px tall, from the Backhaul page header.",
+    "useWhen": [
+      "Light pages with hairline cards",
+      "Search beside a page title"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Pill-shaped interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "rounded",
+        "barcode"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 90
+    },
+    "source": "backhaul",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/busylamp",
+    "category": "search-bar",
+    "slug": "busylamp",
+    "family": "busylamp",
+    "familyTitle": "Busylamp",
+    "title": "Busylamp",
+    "description": "Frosted pill with a hairline on a cool gray canvas and a mono key hint chip that hides on phones.",
+    "useWhen": [
+      "Light dashboards where search is the main way around",
+      "Apps with a keyboard shortcut for search"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "frosted",
+        "geometric"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "busylamp",
+    "fonts": [
+      "Urbanist",
+      "Geist Mono"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/crossbar",
+    "category": "search-bar",
+    "slug": "crossbar",
+    "family": "crossbar",
+    "familyTitle": "Crossbar",
+    "title": "Crossbar",
+    "description": "Charcoal pill with a hairline, 260px wide, that folds to a round search disc under 1100px.",
+    "useWhen": [
+      "Dark admin top bars with little room",
+      "Charcoal consoles"
+    ],
+    "avoidWhen": [
+      "Light interfaces",
+      "Pages where search must stay a full field on tablets"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "charcoal"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 88
+    },
+    "source": "crossbar",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/dialplan",
+    "category": "search-bar",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "Small gray filled pill from the Dialplan table head, 210px wide, set in a frosted card.",
+    "useWhen": [
+      "Search inside a card or table head",
+      "Light frosted dashboards"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "A main page search"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "frosted",
+        "flat",
+        "hairline",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 126
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/dialtone",
+    "category": "search-bar",
+    "slug": "dialtone",
+    "family": "dialtone",
+    "familyTitle": "Dialtone",
+    "title": "Dialtone",
+    "description": "Clear glass pill with a white rim on cool gray that turns more opaque on hover and focus.",
+    "useWhen": [
+      "Light glass dashboards",
+      "A centered search in a top bar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Flat pages with no tint behind the field"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "glass",
+        "round",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 88
+    },
+    "source": "dialtone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/hookflash",
+    "category": "search-bar",
+    "slug": "hookflash",
+    "family": "hookflash",
+    "familyTitle": "Hookflash",
+    "title": "Hookflash",
+    "description": "Warm glass pill over an ember wash, with the search glyph in a white disc at its left end.",
+    "useWhen": [
+      "Light glass dashboards with a warm gradient behind",
+      "Top bars built from capsules and discs"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Plain flat canvases where the glass reads as gray"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "warm",
+        "glass",
+        "pill",
+        "capsule"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 94
+    },
+    "source": "hookflash",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/huntgroup",
+    "category": "search-bar",
+    "slug": "huntgroup",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
+    "title": "Huntgroup",
+    "description": "Tall 50px frosted pill with a light hairline and medium-weight text, centered in a light gray bar.",
+    "useWhen": [
+      "Light dashboards with a big centered search",
+      "Pages where the field is the top bar's center"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Compact tool bars"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "round",
+        "lime-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 98
+    },
+    "source": "huntgroup",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/huntgroup-solid",
+    "category": "search-bar",
+    "slug": "huntgroup-solid",
+    "family": "huntgroup",
+    "familyTitle": "Huntgroup",
+    "title": "Huntgroup solid",
+    "description": "Solid white 44px pill with a light hairline, from the Huntgroup page header, 300px wide and full width on phones.",
+    "useWhen": [
+      "Search beside a page title",
+      "Light pages that pair with the Huntgroup top bar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "two-tone",
+        "big-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "huntgroup",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/keepalive",
+    "category": "search-bar",
+    "slug": "keepalive",
+    "family": "keepalive",
+    "familyTitle": "Keepalive",
+    "title": "Keepalive",
+    "description": "Plain white pill on light gray with a soft round key hint chip tucked into its right end.",
+    "useWhen": [
+      "Light dashboards with lime accents",
+      "Top bars, headers and filter rows that share one field"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "lime-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "keepalive",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/linen",
+    "category": "search-bar",
+    "slug": "linen",
+    "family": "linen",
+    "familyTitle": "Linen",
+    "title": "Linen",
+    "description": "Compact 34px white pill with a faint hairline that darkens on focus; 44px tall on touch screens.",
+    "useWhen": [
+      "Dense light tables and filter rows",
+      "Hairline interfaces with a slate ink"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Roomy dashboards"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "hairline",
+        "pill",
+        "segmented"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 82
+    },
+    "source": "client project",
+    "fonts": [
+      "Geist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/loopback",
+    "category": "search-bar",
+    "slug": "loopback",
+    "family": "loopback",
+    "familyTitle": "Loopback",
+    "title": "Loopback",
+    "description": "White 40px pill with light 300-weight text and a black glyph, folding to a round disc under 1080px.",
+    "useWhen": [
+      "Light monochrome consoles",
+      "Top bars that need the room on tablets"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Pages where search must stay a full field on tablets"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "monochrome",
+        "pill",
+        "mint-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 88
+    },
+    "source": "loopback",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/multiplex",
+    "category": "search-bar",
+    "slug": "multiplex",
+    "family": "multiplex",
+    "familyTitle": "Multiplex",
+    "title": "Multiplex",
+    "description": "White 44px pill on a warm canvas, about a third of the screen wide and full width on phones.",
+    "useWhen": [
+      "Warm light dashboards",
+      "Top bars and headers in the Multiplex look"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "warm",
+        "pill",
+        "acid-yellow"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "multiplex",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/offhook",
+    "category": "search-bar",
+    "slug": "offhook",
+    "family": "offhook",
+    "familyTitle": "Offhook",
+    "title": "Offhook",
+    "description": "White 44px pill on a warm stone canvas, sized to the screen, with a dark focus ring.",
+    "useWhen": [
+      "Warm light dashboards",
+      "Top bars that sit beside pill buttons"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Phones, where 40vw leaves the field narrow"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "warm"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "offhook",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/partyline",
+    "category": "search-bar",
+    "slug": "partyline",
+    "family": "partyline",
+    "familyTitle": "Partyline",
+    "title": "Partyline",
+    "description": "Frosted rounded square on near-black with a green focus ring; narrows on laptops and folds to a 44px tile on phones.",
+    "useWhen": [
+      "Dark dashboards with a green accent",
+      "Top bars with frosted rounded buttons"
+    ],
+    "avoidWhen": [
+      "Light interfaces",
+      "Phones where search must stay a full field"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "frosted",
+        "rounded",
+        "green-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "partyline",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#6ecc64"
+    ]
+  },
+  {
+    "id": "search-bar/pickup",
+    "category": "search-bar",
+    "slug": "pickup",
+    "family": "pickup",
+    "familyTitle": "Pickup",
+    "title": "Pickup",
+    "description": "Translucent rounded rectangle on a warm paper canvas with an orange focus ring; folds to a 40px tile on phones.",
+    "useWhen": [
+      "Warm light dashboards with an orange accent",
+      "Compact top bars"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Phones where search must stay a full field"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "compact",
+      "style": [
+        "flat",
+        "warm",
+        "translucent",
+        "orange-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 88
+    },
+    "source": "pickup",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#cc4808"
+    ]
+  },
+  {
+    "id": "search-bar/ratedeck",
+    "category": "search-bar",
+    "slug": "ratedeck",
+    "family": "ratedeck",
+    "familyTitle": "Ratedeck",
+    "title": "Ratedeck",
+    "description": "White glass pill with a bright rim over a deep teal gradient, white glyph and pale aqua placeholder.",
+    "useWhen": [
+      "Teal glass dashboards",
+      "Fields over a colored gradient bar"
+    ],
+    "avoidWhen": [
+      "Light flat pages, where the white glass disappears"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "teal",
+        "rounded"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 88
+    },
+    "source": "ratedeck",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/ringback",
+    "category": "search-bar",
+    "slug": "ringback",
+    "family": "ringback",
+    "familyTitle": "Ringback",
+    "title": "Ringback",
+    "description": "White 44px pill on a cool blue-gray canvas, about a third of the screen wide.",
+    "useWhen": [
+      "Light dashboards with lime accents",
+      "Top bars with round white buttons"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Phones, where 34vw leaves the field narrow"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "round",
+        "lime"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "ringback",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/sidetone",
+    "category": "search-bar",
+    "slug": "sidetone",
+    "family": "sidetone",
+    "familyTitle": "Sidetone",
+    "title": "Sidetone",
+    "description": "Graphite pill on black with an acid yellow focus ring; a 40px rounded rectangle on phones.",
+    "useWhen": [
+      "Dark dashboards with a neon accent",
+      "A wide centered search"
+    ],
+    "avoidWhen": [
+      "Light interfaces"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "round"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "sidetone",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#d7ff00"
+    ]
+  },
+  {
+    "id": "search-bar/switchboard",
+    "category": "search-bar",
+    "slug": "switchboard",
+    "family": "switchboard",
+    "familyTitle": "Switchboard",
+    "title": "Switchboard",
+    "description": "Open outline pill with a faint white hairline on a dark console, 13px text and a green focus ring.",
+    "useWhen": [
+      "Dark live consoles",
+      "Top bars and headers in the Switchboard look"
+    ],
+    "avoidWhen": [
+      "Light interfaces"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "pill",
+        "round",
+        "console"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 88
+    },
+    "source": "switchboard",
+    "fonts": [
+      "Lexend"
+    ],
+    "accents": [
+      "#3ddc68"
+    ]
+  },
+  {
+    "id": "search-bar/tandem",
+    "category": "search-bar",
+    "slug": "tandem",
+    "family": "tandem",
+    "familyTitle": "Tandem",
+    "title": "Tandem",
+    "description": "Soft lilac-gray filled pill on a pale canvas with a violet focus ring.",
+    "useWhen": [
+      "Light soft dashboards with a violet accent",
+      "A field that should read as recessed, not raised"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "round",
+        "soft"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "tandem",
+    "fonts": [
+      "Urbanist"
+    ],
+    "accents": [
+      "#7000ff"
+    ]
+  },
+  {
+    "id": "search-bar/trunkcall",
+    "category": "search-bar",
+    "slug": "trunkcall",
+    "family": "trunkcall",
+    "familyTitle": "Trunkcall",
+    "title": "Trunkcall",
+    "description": "Sage tinted pill inside a sage capsule, 38px tall, folding to a round tile on phones.",
+    "useWhen": [
+      "Warm sage consumer apps",
+      "Floating capsule bars with no sidebar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Phones where search must stay a full field"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "rounded",
+        "warm",
+        "sage"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 86
+    },
+    "source": "trunkcall",
+    "fonts": [
+      "Manrope"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/wallboard",
+    "category": "search-bar",
+    "slug": "wallboard",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
+    "title": "Wallboard",
+    "description": "Ghost pill with no fill that turns white on hover and focus; narrows on laptops and folds to a 44px disc on phones.",
+    "useWhen": [
+      "Quiet light top bars",
+      "Bars where search should not compete with the nav"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Pages where the field must read as a field at rest"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "capsule",
+        "round-buttons",
+        "orange-accent"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "wallboard",
+    "fonts": [
+      "Inter Tight"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/wallboard-solid",
+    "category": "search-bar",
+    "slug": "wallboard-solid",
+    "family": "wallboard",
+    "familyTitle": "Wallboard",
+    "title": "Wallboard solid",
+    "description": "Solid white 44px pill from the Wallboard page header, 260px wide and full width on phones.",
+    "useWhen": [
+      "Search beside a page title",
+      "Light pages that pair with the Wallboard top bar"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "capsule",
+        "thin-type"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "wallboard",
+    "fonts": [
+      "Inter Tight"
+    ],
+    "accents": []
+  },
+  {
+    "id": "search-bar/whisper",
+    "category": "search-bar",
+    "slug": "whisper",
+    "family": "whisper",
+    "familyTitle": "Whisper",
+    "title": "Whisper",
+    "description": "Frosted white pill on cool lavender gray with the search glyph in a white disc and a blue focus ring.",
+    "useWhen": [
+      "Cool light supervisor dashboards",
+      "Top bars built from discs and pills"
+    ],
+    "avoidWhen": [
+      "Dark interfaces"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "roomy",
+      "style": [
+        "flat",
+        "pill",
+        "frosted",
+        "cool"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 92
+    },
+    "source": "whisper",
+    "fonts": [
+      "Figtree"
+    ],
+    "accents": [
+      "#1e63e0"
+    ]
+  },
+  {
+    "id": "search-bar/wirecenter",
+    "category": "search-bar",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Mint-gray filled pill from the Wirecenter projects table, set in a white card on the dotted mint canvas.",
+    "useWhen": [
+      "Search inside a card or table",
+      "Light mint dashboards"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "A main page search"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "hairline",
+        "status-dots",
+        "frosted-controls"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 480,
+      "height": 128
     },
     "source": "wirecenter",
     "fonts": [
@@ -16086,6 +17851,132 @@ export const variants: Variant[] = [
     "accents": [
       "#e3e65a"
     ]
+  },
+  {
+    "id": "pagination/dialplan",
+    "category": "pagination",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "Pagination from Dialplan's own controls: gray discs for previous and next, quiet gray pills for the pages, and the peach fill of its main action on the current page; folds to previous · Page 3 of 52 · next on phones.",
+    "useWhen": [
+      "Under a table or list on a light, frosted dashboard",
+      "Long call logs, invoices or number lists split into pages"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Short lists that fit on one page"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "warm",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 140
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#fbd5c0"
+    ]
+  },
+  {
+    "id": "pagination/tieline",
+    "category": "pagination",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Pagination from Tieline's own controls: hairline round buttons for previous and next, near-white hairline pills for the pages, and the black ink pill on the current page; folds to previous · Page 3 of 52 · next on phones.",
+    "useWhen": [
+      "Under a table or list on a page with a soft gradient wash",
+      "Long call logs, invoices or number lists split into pages"
+    ],
+    "avoidWhen": [
+      "Dark pages",
+      "Short lists that fit on one page"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 104
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
+    "id": "pagination/wirecenter",
+    "category": "pagination",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Pagination from Wirecenter's own controls on a white sheet: frosted round buttons for previous and next, faint ink-tint pills for the pages, and the dark ink tint on the current page; folds to previous · Page 3 of 52 · next on phones.",
+    "useWhen": [
+      "Under a table or list on a white sheet or card",
+      "Long call logs, invoices or number lists split into pages"
+    ],
+    "avoidWhen": [
+      "Straight on the night photo or smoked glass, where the ink tints disappear",
+      "Short lists that fit on one page"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 132
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
   },
   {
     "id": "rate-table/tieline",
@@ -25560,6 +27451,20 @@ export const examples: Record<string, ComponentType> = {
   "tab-bar/whisper": Ex_tab_bar_whisper,
   "tab-bar/wirecenter": Ex_tab_bar_wirecenter,
   "workspace-switcher/graphite": Ex_workspace_switcher_graphite,
+  "breadcrumb/backhaul": Ex_breadcrumb_backhaul,
+  "breadcrumb/busylamp": Ex_breadcrumb_busylamp,
+  "breadcrumb/crossbar": Ex_breadcrumb_crossbar,
+  "breadcrumb/dialtone": Ex_breadcrumb_dialtone,
+  "breadcrumb/keepalive": Ex_breadcrumb_keepalive,
+  "breadcrumb/linen": Ex_breadcrumb_linen,
+  "breadcrumb/loopback": Ex_breadcrumb_loopback,
+  "breadcrumb/offhook": Ex_breadcrumb_offhook,
+  "breadcrumb/ratedeck": Ex_breadcrumb_ratedeck,
+  "breadcrumb/sidetone": Ex_breadcrumb_sidetone,
+  "breadcrumb/switchboard": Ex_breadcrumb_switchboard,
+  "breadcrumb/tandem": Ex_breadcrumb_tandem,
+  "breadcrumb/wallboard": Ex_breadcrumb_wallboard,
+  "breadcrumb/whisper": Ex_breadcrumb_whisper,
   "tabs/crossbar": Ex_tabs_crossbar,
   "tabs/dialplan": Ex_tabs_dialplan,
   "tabs/graphite": Ex_tabs_graphite,
@@ -25605,6 +27510,32 @@ export const examples: Record<string, ComponentType> = {
   "quick-actions/tieline": Ex_quick_actions_tieline,
   "quick-actions/whisper": Ex_quick_actions_whisper,
   "quick-actions/wirecenter": Ex_quick_actions_wirecenter,
+  "search-bar/airtime": Ex_search_bar_airtime,
+  "search-bar/backhaul": Ex_search_bar_backhaul,
+  "search-bar/busylamp": Ex_search_bar_busylamp,
+  "search-bar/crossbar": Ex_search_bar_crossbar,
+  "search-bar/dialplan": Ex_search_bar_dialplan,
+  "search-bar/dialtone": Ex_search_bar_dialtone,
+  "search-bar/hookflash": Ex_search_bar_hookflash,
+  "search-bar/huntgroup": Ex_search_bar_huntgroup,
+  "search-bar/huntgroup-solid": Ex_search_bar_huntgroup_solid,
+  "search-bar/keepalive": Ex_search_bar_keepalive,
+  "search-bar/linen": Ex_search_bar_linen,
+  "search-bar/loopback": Ex_search_bar_loopback,
+  "search-bar/multiplex": Ex_search_bar_multiplex,
+  "search-bar/offhook": Ex_search_bar_offhook,
+  "search-bar/partyline": Ex_search_bar_partyline,
+  "search-bar/pickup": Ex_search_bar_pickup,
+  "search-bar/ratedeck": Ex_search_bar_ratedeck,
+  "search-bar/ringback": Ex_search_bar_ringback,
+  "search-bar/sidetone": Ex_search_bar_sidetone,
+  "search-bar/switchboard": Ex_search_bar_switchboard,
+  "search-bar/tandem": Ex_search_bar_tandem,
+  "search-bar/trunkcall": Ex_search_bar_trunkcall,
+  "search-bar/wallboard": Ex_search_bar_wallboard,
+  "search-bar/wallboard-solid": Ex_search_bar_wallboard_solid,
+  "search-bar/whisper": Ex_search_bar_whisper,
+  "search-bar/wirecenter": Ex_search_bar_wirecenter,
   "command-palette/linen": Ex_command_palette_linen,
   "menu/dialplan": Ex_menu_dialplan,
   "menu/tieline": Ex_menu_tieline,
@@ -25704,6 +27635,9 @@ export const examples: Record<string, ComponentType> = {
   "table/wallboard": Ex_table_wallboard,
   "table/whisper": Ex_table_whisper,
   "table/wirecenter": Ex_table_wirecenter,
+  "pagination/dialplan": Ex_pagination_dialplan,
+  "pagination/tieline": Ex_pagination_tieline,
+  "pagination/wirecenter": Ex_pagination_wirecenter,
   "rate-table/tieline": Ex_rate_table_tieline,
   "list/airtime": Ex_list_airtime,
   "list/backhaul": Ex_list_backhaul,

@@ -1,0 +1,35 @@
+{
+  "title": "Pickup",
+  "description": "Translucent rounded rectangle on a warm paper canvas with an orange focus ring; folds to a 40px tile on phones.",
+  "useWhen": [
+    "Warm light dashboards with an orange accent",
+    "Compact top bars"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Phones where search must stay a full field"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "warm",
+      "translucent",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 88
+  },
+  "source": "pickup",
+  "fonts": [
+    "Outfit"
+  ]
+}

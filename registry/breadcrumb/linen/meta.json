@@ -1,0 +1,32 @@
+{
+  "title": "Linen",
+  "description": "One quiet 13px line with faint slashes, the top level muted and the rest in medium ink; the current page trims with an ellipsis and narrow screens keep only the last two levels.",
+  "useWhen": [
+    "The top strip of a white page under a soft blue glow",
+    "Deep trails that must stay on one line"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "wash",
+      "pill",
+      "neutral"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 80
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

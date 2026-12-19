@@ -1,0 +1,33 @@
+{
+  "title": "Wallboard",
+  "description": "Muted gray 13px levels joined by a small thin chevron, on the light gray frame.",
+  "useWhen": [
+    "Above a large light title",
+    "Light dashboards on a gray frame"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "capsule",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 80
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Busylamp",
+  "description": "Frosted pill with a hairline on a cool gray canvas and a mono key hint chip that hides on phones.",
+  "useWhen": [
+    "Light dashboards where search is the main way around",
+    "Apps with a keyboard shortcut for search"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "frosted",
+      "geometric"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "busylamp",
+  "fonts": [
+    "Urbanist",
+    "Geist Mono"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Ratedeck",
+  "description": "Pale teal-white 13px levels split by a dimmed slash, made for the deep teal hero band.",
+  "useWhen": [
+    "Above a large title on a colored hero",
+    "Dark teal pages"
+  ],
+  "avoidWhen": [
+    "Light pages",
+    "Dense tool screens"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "glass",
+      "pill",
+      "teal",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 80
+  },
+  "source": "ratedeck",
+  "fonts": [
+    "Urbanist"
+  ]
+}

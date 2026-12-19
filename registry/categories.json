@@ -54,6 +54,12 @@
     "description": "A sheet listing workspaces with colored tiles, settings and a link, to jump between products."
   },
   {
+    "id": "breadcrumb",
+    "title": "Breadcrumbs",
+    "group": "Navigation",
+    "description": "The trail of parent pages above a title, each one a link back up, ending on the current page."
+  },
+  {
     "id": "tabs",
     "title": "Tabs",
     "group": "Navigation",
@@ -70,6 +76,12 @@
     "title": "Quick actions",
     "group": "Navigation",
     "description": "A card of the shortcuts people use most."
+  },
+  {
+    "id": "search-bar",
+    "title": "Search bars",
+    "group": "Navigation",
+    "description": "The inline search field in a top bar, page header, filter row or table head."
   },
   {
     "id": "command-palette",
@@ -160,6 +172,12 @@
     "title": "Tables",
     "group": "Data",
     "description": "Rows of records with text, numbers and status."
+  },
+  {
+    "id": "pagination",
+    "title": "Pagination",
+    "group": "Data",
+    "description": "Previous and next with numbered pages for moving through a long table or list."
   },
   {
     "id": "rate-table",

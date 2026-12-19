@@ -1,0 +1,35 @@
+{
+  "title": "Wirecenter",
+  "description": "Pagination from Wirecenter's own controls on a white sheet: frosted round buttons for previous and next, faint ink-tint pills for the pages, and the dark ink tint on the current page; folds to previous · Page 3 of 52 · next on phones.",
+  "useWhen": [
+    "Under a table or list on a white sheet or card",
+    "Long call logs, invoices or number lists split into pages"
+  ],
+  "avoidWhen": [
+    "Straight on the night photo or smoked glass, where the ink tints disappear",
+    "Short lists that fit on one page"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "frosted"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 132
+  },
+  "source": "wirecenter",
+  "fonts": [
+    "Urbanist",
+    "Inter"
+  ]
+}

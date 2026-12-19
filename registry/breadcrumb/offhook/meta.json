@@ -1,0 +1,31 @@
+{
+  "title": "Offhook",
+  "description": "Warm gray 13px levels with a lighter warm-gray slash between them, sitting straight on the beige canvas.",
+  "useWhen": [
+    "Above a large title on a warm light page"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "warm",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex"
+  ],
+  "preview": {
+    "width": 360,
+    "height": 80
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}
