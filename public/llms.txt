@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.19: 536 variants in 67 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.19: 539 variants in 68 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -29,9 +29,9 @@ License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-lin
 
 A look is a family of variants drawn in one style, named by the slug before the first "-" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.
 
-- `tieline` Tieline: 34 variants, dark and light, 32 categories
-- `wirecenter` Wirecenter: 32 variants, dark and light, 24 categories
-- `dialplan` Dialplan: 31 variants, light, 28 categories
+- `tieline` Tieline: 35 variants, dark and light, 33 categories
+- `wirecenter` Wirecenter: 33 variants, dark and light, 25 categories
+- `dialplan` Dialplan: 32 variants, light, 29 categories
 - `linen` Linen: 27 variants, light, 27 categories
 - `graphite` Graphite: 25 variants, light, 23 categories
 - `switchboard` Switchboard: 22 variants, dark, 22 categories
@@ -4462,6 +4462,58 @@ A book of rows on a white card: a frosted pill action in the corner, a rounded s
 - Use when: A partner's or admin's list of projects, accounts or sites with traffic and spend; Tables that need search, sorting and a row menu
 - Avoid when: Very wide tables with more than eight columns; Dark pages
 - Add: `npx kaaru add table/wirecenter`
+
+## Pagination (`pagination`)
+
+Previous and next with numbered pages for moving through a long table or list.
+
+```ts
+export type PaginationProps = {
+  /** The current page, counted from 1. */
+  page: number
+  pageCount: number
+  onPageChange?: (page: number) => void
+  /** Pages shown on each side of the current one. Defaults to 1. */
+  siblings?: number
+  /** The nav's accessible name. Defaults to "Pagination". */
+  label?: string
+  /** Optional text that says what the page holds, e.g. "51–75 of 1,284 calls". */
+  summary?: string
+}
+```
+
+### pagination/dialplan — Dialplan
+
+Pagination from Dialplan's own controls: gray discs for previous and next, quiet gray pills for the pages, and the peach fill of its main action on the current page; folds to previous · Page 3 of 52 · next on phones.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, flat, pill, warm, gradient
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Under a table or list on a light, frosted dashboard; Long call logs, invoices or number lists split into pages
+- Avoid when: Dark interfaces; Short lists that fit on one page
+- Add: `npx kaaru add pagination/dialplan`
+
+### pagination/tieline — Tieline
+
+Pagination from Tieline's own controls: hairline round buttons for previous and next, near-white hairline pills for the pages, and the black ink pill on the current page; folds to previous · Page 3 of 52 · next on phones.
+
+- Look: Tieline (`tieline`)
+- Tags: light, comfortable, glass, gradient, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Under a table or list on a page with a soft gradient wash; Long call logs, invoices or number lists split into pages
+- Avoid when: Dark pages; Short lists that fit on one page
+- Add: `npx kaaru add pagination/tieline`
+
+### pagination/wirecenter — Wirecenter
+
+Pagination from Wirecenter's own controls on a white sheet: frosted round buttons for previous and next, faint ink-tint pills for the pages, and the dark ink tint on the current page; folds to previous · Page 3 of 52 · next on phones.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: dark, comfortable, glass, pill, frosted
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Under a table or list on a white sheet or card; Long call logs, invoices or number lists split into pages
+- Avoid when: Straight on the night photo or smoked glass, where the ink tints disappear; Short lists that fit on one page
+- Add: `npx kaaru add pagination/wirecenter`
 
 ## Rate tables (`rate-table`)
 

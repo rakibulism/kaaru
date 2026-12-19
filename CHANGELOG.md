@@ -95,6 +95,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Library
 
+### 2026-12-19
+
+- New Pagination category: Dialplan, Tieline and Wirecenter, built from each look's own buttons.
+
 ### 2026-12-18
 
 - **Dialplan**, 31 variants ported from the dialplan project: warm off-white canvas, white cards, a pink-to-orange sunset gradient for data and the main action, dot-matrix pictures. Top bar with icon nav, page header, phone header and tab bar, the country-to-pool-to-outcome flow hero, alert cards, Channels, Funds, Renewals, Spend this month, key numbers, peak concurrent calls, numbers by country, Number health, Porting, Quick links, Service status, the sheets (drawer, dialog, add funds), a payment card, and the parts inside them: button, icon button, pills, switch, tag, menu, figure, gauge, meter and card.

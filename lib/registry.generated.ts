@@ -318,6 +318,9 @@ import Ex_table_trunkcall from "@/registry/table/trunkcall/example"
 import Ex_table_wallboard from "@/registry/table/wallboard/example"
 import Ex_table_whisper from "@/registry/table/whisper/example"
 import Ex_table_wirecenter from "@/registry/table/wirecenter/example"
+import Ex_pagination_dialplan from "@/registry/pagination/dialplan/example"
+import Ex_pagination_tieline from "@/registry/pagination/tieline/example"
+import Ex_pagination_wirecenter from "@/registry/pagination/wirecenter/example"
 import Ex_rate_table_tieline from "@/registry/rate-table/tieline/example"
 import Ex_list_airtime from "@/registry/list/airtime/example"
 import Ex_list_backhaul from "@/registry/list/backhaul/example"
@@ -582,7 +585,7 @@ export const families: Family[] = [
   {
     "id": "tieline",
     "title": "Tieline",
-    "count": 34,
+    "count": 35,
     "themes": [
       "dark",
       "light"
@@ -610,6 +613,7 @@ export const families: Family[] = [
       "kpi",
       "kpi-band",
       "runway",
+      "pagination",
       "rate-table",
       "list",
       "credentials",
@@ -630,7 +634,7 @@ export const families: Family[] = [
   {
     "id": "wirecenter",
     "title": "Wirecenter",
-    "count": 32,
+    "count": 33,
     "themes": [
       "dark",
       "light"
@@ -658,6 +662,7 @@ export const families: Family[] = [
       "figure",
       "runway",
       "table",
+      "pagination",
       "list",
       "credentials",
       "series-explorer",
@@ -670,7 +675,7 @@ export const families: Family[] = [
   {
     "id": "dialplan",
     "title": "Dialplan",
-    "count": 31,
+    "count": 32,
     "themes": [
       "light"
     ],
@@ -695,6 +700,7 @@ export const families: Family[] = [
       "figure",
       "runway",
       "table",
+      "pagination",
       "list",
       "payment-card",
       "alert-board",
@@ -2079,6 +2085,18 @@ export const categories: Category[] = [
       "table/wallboard",
       "table/whisper",
       "table/wirecenter"
+    ]
+  },
+  {
+    "id": "pagination",
+    "title": "Pagination",
+    "group": "Data",
+    "description": "Previous and next with numbered pages for moving through a long table or list.",
+    "props": "export type PaginationProps = {\n  /** The current page, counted from 1. */\n  page: number\n  pageCount: number\n  onPageChange?: (page: number) => void\n  /** Pages shown on each side of the current one. Defaults to 1. */\n  siblings?: number\n  /** The nav's accessible name. Defaults to \"Pagination\". */\n  label?: string\n  /** Optional text that says what the page holds, e.g. \"51–75 of 1,284 calls\". */\n  summary?: string\n}",
+    "variants": [
+      "pagination/dialplan",
+      "pagination/tieline",
+      "pagination/wirecenter"
     ]
   },
   {
@@ -16088,6 +16106,132 @@ export const variants: Variant[] = [
     ]
   },
   {
+    "id": "pagination/dialplan",
+    "category": "pagination",
+    "slug": "dialplan",
+    "family": "dialplan",
+    "familyTitle": "Dialplan",
+    "title": "Dialplan",
+    "description": "Pagination from Dialplan's own controls: gray discs for previous and next, quiet gray pills for the pages, and the peach fill of its main action on the current page; folds to previous · Page 3 of 52 · next on phones.",
+    "useWhen": [
+      "Under a table or list on a light, frosted dashboard",
+      "Long call logs, invoices or number lists split into pages"
+    ],
+    "avoidWhen": [
+      "Dark interfaces",
+      "Short lists that fit on one page"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "flat",
+        "pill",
+        "warm",
+        "gradient"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 140
+    },
+    "source": "dialplan",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#fbd5c0"
+    ]
+  },
+  {
+    "id": "pagination/tieline",
+    "category": "pagination",
+    "slug": "tieline",
+    "family": "tieline",
+    "familyTitle": "Tieline",
+    "title": "Tieline",
+    "description": "Pagination from Tieline's own controls: hairline round buttons for previous and next, near-white hairline pills for the pages, and the black ink pill on the current page; folds to previous · Page 3 of 52 · next on phones.",
+    "useWhen": [
+      "Under a table or list on a page with a soft gradient wash",
+      "Long call logs, invoices or number lists split into pages"
+    ],
+    "avoidWhen": [
+      "Dark pages",
+      "Short lists that fit on one page"
+    ],
+    "tags": {
+      "theme": "light",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "gradient",
+        "pill"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 104
+    },
+    "source": "tieline",
+    "fonts": [
+      "Outfit"
+    ],
+    "accents": [
+      "#a673ee"
+    ]
+  },
+  {
+    "id": "pagination/wirecenter",
+    "category": "pagination",
+    "slug": "wirecenter",
+    "family": "wirecenter",
+    "familyTitle": "Wirecenter",
+    "title": "Wirecenter",
+    "description": "Pagination from Wirecenter's own controls on a white sheet: frosted round buttons for previous and next, faint ink-tint pills for the pages, and the dark ink tint on the current page; folds to previous · Page 3 of 52 · next on phones.",
+    "useWhen": [
+      "Under a table or list on a white sheet or card",
+      "Long call logs, invoices or number lists split into pages"
+    ],
+    "avoidWhen": [
+      "Straight on the night photo or smoked glass, where the ink tints disappear",
+      "Short lists that fit on one page"
+    ],
+    "tags": {
+      "theme": "dark",
+      "density": "comfortable",
+      "style": [
+        "glass",
+        "pill",
+        "frosted"
+      ]
+    },
+    "dependencies": [
+      "@stylexjs/stylex",
+      "@hugeicons/react",
+      "@hugeicons/core-free-icons"
+    ],
+    "preview": {
+      "width": 640,
+      "height": 132
+    },
+    "source": "wirecenter",
+    "fonts": [
+      "Urbanist",
+      "Inter"
+    ],
+    "accents": []
+  },
+  {
     "id": "rate-table/tieline",
     "category": "rate-table",
     "slug": "tieline",
@@ -25704,6 +25848,9 @@ export const examples: Record<string, ComponentType> = {
   "table/wallboard": Ex_table_wallboard,
   "table/whisper": Ex_table_whisper,
   "table/wirecenter": Ex_table_wirecenter,
+  "pagination/dialplan": Ex_pagination_dialplan,
+  "pagination/tieline": Ex_pagination_tieline,
+  "pagination/wirecenter": Ex_pagination_wirecenter,
   "rate-table/tieline": Ex_rate_table_tieline,
   "list/airtime": Ex_list_airtime,
   "list/backhaul": Ex_list_backhaul,

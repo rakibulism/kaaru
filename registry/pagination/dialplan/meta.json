@@ -1,0 +1,17 @@
+{
+  "title": "Dialplan",
+  "description": "Pagination from Dialplan's own controls: gray discs for previous and next, quiet gray pills for the pages, and the peach fill of its main action on the current page; folds to previous · Page 3 of 52 · next on phones.",
+  "useWhen": [
+    "Under a table or list on a light, frosted dashboard",
+    "Long call logs, invoices or number lists split into pages"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Short lists that fit on one page"
+  ],
+  "tags": { "theme": "light", "density": "comfortable", "style": ["flat", "pill", "warm", "gradient"] },
+  "dependencies": ["@stylexjs/stylex", "@hugeicons/react", "@hugeicons/core-free-icons"],
+  "preview": { "width": 640, "height": 140 },
+  "source": "dialplan",
+  "fonts": ["Outfit"]
+}
