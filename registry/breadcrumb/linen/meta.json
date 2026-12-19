@@ -22,7 +22,7 @@
     "@stylexjs/stylex"
   ],
   "preview": {
-    "width": 640,
+    "width": 360,
     "height": 80
   },
   "source": "client project",

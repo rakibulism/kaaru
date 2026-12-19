@@ -7581,7 +7581,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "backhaul",
@@ -7621,7 +7621,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "busylamp",
@@ -7659,7 +7659,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "crossbar",
@@ -7697,7 +7697,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "dialtone",
@@ -7732,7 +7732,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "keepalive",
@@ -7769,7 +7769,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "client project",
@@ -7808,7 +7808,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "loopback",
@@ -7844,7 +7844,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "offhook",
@@ -7882,7 +7882,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "ratedeck",
@@ -7920,7 +7920,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 90
           },
           "source": "sidetone",
@@ -7956,7 +7956,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "switchboard",
@@ -7995,7 +7995,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "tandem",
@@ -8035,7 +8035,7 @@
             "@hugeicons/core-free-icons"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "wallboard",
@@ -8074,7 +8074,7 @@
             "@stylexjs/stylex"
           ],
           "preview": {
-            "width": 640,
+            "width": 360,
             "height": 80
           },
           "source": "whisper",

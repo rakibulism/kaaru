@@ -10235,7 +10235,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "backhaul",
@@ -10276,7 +10276,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "busylamp",
@@ -10315,7 +10315,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "crossbar",
@@ -10354,7 +10354,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "dialtone",
@@ -10390,7 +10390,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "keepalive",
@@ -10428,7 +10428,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "client project",
@@ -10468,7 +10468,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "loopback",
@@ -10505,7 +10505,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "offhook",
@@ -10544,7 +10544,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "ratedeck",
@@ -10583,7 +10583,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 90
     },
     "source": "sidetone",
@@ -10620,7 +10620,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "switchboard",
@@ -10660,7 +10660,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "tandem",
@@ -10701,7 +10701,7 @@ export const variants: Variant[] = [
       "@hugeicons/core-free-icons"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "wallboard",
@@ -10741,7 +10741,7 @@ export const variants: Variant[] = [
       "@stylexjs/stylex"
     ],
     "preview": {
-      "width": 640,
+      "width": 360,
       "height": 80
     },
     "source": "whisper",
