@@ -172,7 +172,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             await log(existing, "signed-in", { method: provider })
             token.uid = existing
           } else {
-            const id = await createUser({ firstName: who.first, lastName: who.last, email: who.email })
+            const id = await createUser({ firstName: who.first, lastName: who.last, email: who.email, usernameFrom: [who.label, who.email, `${who.first} ${who.last}`] })
             await attach(id, provider, who.id, who.label)
             await log(id, "signed-up", { method: provider, label: who.label })
             token.uid = id
