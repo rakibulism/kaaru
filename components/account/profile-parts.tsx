@@ -9,7 +9,7 @@ import { CardLink } from "@/components/card-link"
 import { ScaledPreview } from "@/components/scaled-preview"
 import { captionOf } from "@/components/variant-tile"
 import { examples, getCategory, getVariant } from "@/lib/catalog"
-import { onShelf, short, type ShelfGroup } from "@/lib/contributions"
+import { onShelf, short, type Filter, type ShelfGroup, type Tab } from "@/lib/contributions"
 import type { Contribution, Outcome } from "@/lib/server/github"
 
 const PHONE = "@media (max-width: 639px)"
@@ -97,7 +97,6 @@ const DONE: Record<Exclude<Outcome, "waiting">, string> = {
   closed: "Closed without merging",
 }
 
-type Filter = "all" | "done" | "waiting" | "closed"
 const bucket = (i: Contribution): Exclude<Filter, "all"> =>
   i.outcome === "waiting" ? "waiting" : i.outcome === "not-planned" || i.outcome === "closed" ? "closed" : "done"
 
@@ -107,8 +106,23 @@ const PER_PAGE = 10
  * Every request or pull request, newest first, as a log of what became of each. Long logs get a
  * filter by where things stand and turn in pages of 10.
  */
-export function Log({ title, subtitle, items, empty, kind }: { title: string; subtitle: ReactNode; items: Contribution[]; empty: string; kind: Contribution["kind"] }) {
-  const [filter, setFilter] = useState<Filter>("all")
+function Log({
+  title,
+  intro,
+  items,
+  empty,
+  kind,
+  filter,
+  onFilter,
+}: {
+  title: string
+  intro: ReactNode
+  items: Contribution[]
+  empty: string
+  kind: Contribution["kind"]
+  filter: Filter
+  onFilter: (f: Filter) => void
+}) {
   const [page, setPage] = useState(1)
   const top = useRef<HTMLElement>(null)
   const counts = { all: items.length, done: 0, waiting: 0, closed: 0 }
@@ -131,10 +145,7 @@ export function Log({ title, subtitle, items, empty, kind }: { title: string; su
   }
   return (
     <section ref={top} aria-label={title} {...stylex.props(st.list)}>
-      <h2 {...stylex.props(st.listTitle)}>
-        {title} <span {...stylex.props(st.count)}>{items.length.toLocaleString("en-US")}</span>
-      </h2>
-      <p {...stylex.props(st.listSub)}>{subtitle}</p>
+      <p {...stylex.props(st.listSub)}>{intro}</p>
       {items.length > PER_PAGE ? (
         <div role="group" aria-label={`Show ${title.toLowerCase()}`} {...stylex.props(st.filters)}>
           {filters
@@ -145,7 +156,7 @@ export function Log({ title, subtitle, items, empty, kind }: { title: string; su
                 type="button"
                 aria-pressed={filter === f.id}
                 onClick={() => {
-                  setFilter(f.id)
+                  onFilter(f.id)
                   setPage(1)
                 }}
                 {...stylex.props(st.chip, filter === f.id && st.chipOn)}
@@ -235,6 +246,130 @@ function LogRow({ item: i }: { item: Contribution }) {
   )
 }
 
+/**
+ * The profile's body: what this person put into Kaaru, the pull requests they sent and the
+ * components they asked for, one tab each, right under the summary. Nothing waits at the bottom
+ * of a long shelf. The open tab and log filter live in the address (?tab=requested&show=waiting),
+ * so a view can be linked and comes back on reload.
+ */
+export function ProfileTabs({
+  first,
+  groups,
+  submissions,
+  requests,
+  tab: initialTab,
+  show: initialShow,
+}: {
+  first: string
+  groups: ShelfGroup[]
+  submissions: Contribution[]
+  requests: Contribution[]
+  tab: Tab | null
+  show: Filter | null
+}) {
+  const tabs = [
+    groups.length ? { id: "kaaru" as const, label: "In Kaaru", count: groups.length } : null,
+    { id: "submitted" as const, label: "Submitted", count: submissions.length },
+    { id: "requested" as const, label: "Requested", count: requests.length },
+  ].filter((t) => t !== null)
+  // The first tab with something in it, unless the address names one.
+  const fallback: Tab = groups.length ? "kaaru" : submissions.length || !requests.length ? "submitted" : "requested"
+  const [tab, setTab] = useState<Tab>(initialTab && tabs.some((t) => t.id === initialTab) ? initialTab : fallback)
+  const [show, setShow] = useState<Filter>(initialShow ?? "all")
+  const refs = useRef<Record<string, HTMLButtonElement | null>>({})
+
+  const remember = (t: Tab, f: Filter) => {
+    const q = new URLSearchParams(window.location.search)
+    if (t === fallback) q.delete("tab")
+    else q.set("tab", t)
+    if (f === "all" || t === "kaaru") q.delete("show")
+    else q.set("show", f)
+    const s = q.toString()
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${s ? `?${s}` : ""}`)
+  }
+  const pick = (t: Tab) => {
+    setTab(t)
+    setShow("all")
+    remember(t, "all")
+  }
+  const filter = (f: Filter) => {
+    setShow(f)
+    remember(tab, f)
+  }
+  // Arrow keys move between tabs, as a tab list should.
+  const onKey = (e: React.KeyboardEvent) => {
+    const i = tabs.findIndex((t) => t.id === tab)
+    const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : null
+    if (next === null) return
+    e.preventDefault()
+    const t = tabs[(next + tabs.length) % tabs.length]
+    pick(t.id)
+    refs.current[t.id]?.focus()
+  }
+
+  return (
+    <div {...stylex.props(st.tabsWrap)}>
+      <div role="tablist" aria-label={`${first}'s work`} onKeyDown={onKey} {...stylex.props(st.tabs)}>
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            ref={(el) => {
+              refs.current[t.id] = el
+            }}
+            type="button"
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={tab === t.id}
+            tabIndex={tab === t.id ? 0 : -1}
+            onClick={() => pick(t.id)}
+            {...stylex.props(st.tab, tab === t.id && st.tabOn)}
+          >
+            {t.label} <span {...stylex.props(st.tabCount)}>{t.count.toLocaleString("en-US")}</span>
+          </button>
+        ))}
+      </div>
+      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} {...stylex.props(st.panel)}>
+        {tab === "kaaru" ? (
+          <>
+            <p {...stylex.props(st.listSub)}>Components {first} asked for, built or fixed, now in the catalog for anyone to use.</p>
+            <Shelf groups={groups} />
+          </>
+        ) : tab === "submitted" ? (
+          <Log
+            key="submitted"
+            kind="submission"
+            title="Submitted"
+            intro={
+              <>
+                Every pull request {first} sent, and what became of it.{" "}
+                <a href="https://github.com/rakibulism/kaaru/blob/main/CONTRIBUTING.md#send-in-a-component" target="_blank" rel="noopener" {...stylex.props(st.inline)}>
+                  How to send one in
+                </a>
+              </>
+            }
+            items={submissions}
+            empty="No submissions yet."
+            filter={show}
+            onFilter={filter}
+          />
+        ) : (
+          <Log
+            key="requested"
+            kind="request"
+            title="Requested"
+            intro={`Every component ${first} asked for on GitHub, and what became of it.`}
+            items={requests}
+            empty="No requests yet."
+            filter={show}
+            onFilter={filter}
+          />
+        )}
+      </div>
+    </div>
+  )
+}
+
 const st = stylex.create({
   // Two across on phones, so 8 cards don't make a long single column.
   grid: {
@@ -283,9 +418,7 @@ const st = stylex.create({
   },
   moreCount: { fontWeight: 400, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
   list: { display: "flex", flexDirection: "column", minWidth: 0, scrollMarginTop: 92 },
-  listTitle: { margin: 0, fontSize: 20, fontWeight: 500, display: "flex", alignItems: "baseline", gap: 8 },
-  count: { fontSize: 14, color: "var(--k-muted)", fontVariantNumeric: "tabular-nums" },
-  listSub: { marginTop: 4, marginBottom: 12, fontSize: 14, color: "var(--k-muted)" },
+  listSub: { marginTop: 0, marginBottom: 12, fontSize: 14, lineHeight: "20px", color: "var(--k-muted)" },
   inline: { color: "var(--k-text)", textDecoration: "underline", textUnderlineOffset: 3 },
   filters: { display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 },
   chip: {
@@ -351,4 +484,38 @@ const st = stylex.create({
     ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
   },
   pageText: { fontSize: 13, color: "var(--k-muted)", fontVariantNumeric: "tabular-nums" },
+  tabsWrap: { display: "flex", flexDirection: "column", gap: 20, minWidth: 0 },
+  // Sticks under the site bar, so switching stays one tap away down a long log.
+  tabs: {
+    position: "sticky",
+    top: { default: 72, [PHONE]: 56 },
+    zIndex: 2,
+    display: "flex",
+    gap: 4,
+    paddingBlock: 8,
+    marginBlock: -8,
+    backgroundColor: "var(--k-canvas)",
+    overflowX: "auto",
+    scrollbarWidth: "none",
+  },
+  tab: {
+    flexShrink: 0,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: { default: 8, [PHONE]: 6 },
+    height: 40,
+    paddingInline: { default: 16, [PHONE]: 12 },
+    borderWidth: 0,
+    borderRadius: 999,
+    backgroundColor: { default: "transparent", ":hover": "var(--k-fill)" },
+    color: "var(--k-muted)",
+    font: "inherit",
+    fontSize: { default: 15, [PHONE]: 14 },
+    fontWeight: 500,
+    cursor: "pointer",
+    ":focus-visible": { outline: "2px solid var(--k-focus)", outlineOffset: 2 },
+  },
+  tabOn: { color: "var(--k-text)", backgroundColor: { default: "var(--k-tint)", ":hover": "var(--k-tint)" } },
+  tabCount: { fontWeight: 400, color: "var(--k-muted)", fontVariantNumeric: "tabular-nums" },
+  panel: { display: "flex", flexDirection: "column", gap: 16, minWidth: 0 },
 })

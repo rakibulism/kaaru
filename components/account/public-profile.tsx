@@ -2,17 +2,27 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { GithubIcon } from "@hugeicons/core-free-icons"
 
-import { Log, Shelf } from "@/components/account/profile-parts"
+import { ProfileTabs } from "@/components/account/profile-parts"
 import { Avatar } from "@/components/avatar"
 import { GlassArt } from "@/components/glass-art"
 import type { AvatarSpec } from "@/lib/avatar"
-import { groupShelf } from "@/lib/contributions"
+import { groupShelf, type Filter, type Tab } from "@/lib/contributions"
 import { joinedDate } from "@/lib/joined"
 import type { Contribution } from "@/lib/server/github"
 
 const PHONE = "@media (max-width: 639px)"
 
-type Props = { name: string; username: string; avatar: AvatarSpec; joined: number; github: string | null; items: Contribution[] | null }
+type Props = {
+  name: string
+  username: string
+  avatar: AvatarSpec
+  joined: number
+  github: string | null
+  items: Contribution[] | null
+  /** From the address: ?tab=requested&show=waiting. */
+  tab?: Tab | null
+  show?: Filter | null
+}
 
 const n = (x: number) => x.toLocaleString("en-US")
 const plural = (x: number, one: string, many = `${one}s`) => `${n(x)} ${x === 1 ? one : many}`
@@ -38,7 +48,7 @@ function summary(first: string, components: number, items: Contribution[]) {
 }
 
 /** Someone's public page: who they are, and what they asked Kaaru for or gave it. */
-export function PublicProfile({ name, username, avatar, joined, github, items }: Props) {
+export function PublicProfile({ name, username, avatar, joined, github, items, tab = null, show = null }: Props) {
   const all = items ?? []
   const groups = groupShelf(all)
   // The logs keep everything, newest first, so approved work stays listed with what became of it.
@@ -71,34 +81,7 @@ export function PublicProfile({ name, username, avatar, joined, github, items }:
       ) : (
         <>
           {all.length ? <p {...stylex.props(st.summary)}>{summary(first, groups.length, all)}</p> : null}
-          {groups.length ? (
-            <section {...stylex.props(st.shelf)}>
-              <div>
-                <h2 {...stylex.props(st.listTitle)}>
-                  In Kaaru, thanks to {first} <span {...stylex.props(st.count)}>{n(groups.length)}</span>
-                </h2>
-                <p {...stylex.props(st.shelfSub)}>Components {first} asked for, built or fixed, now in the catalog for anyone to use.</p>
-              </div>
-              <Shelf groups={groups} />
-            </section>
-          ) : null}
-          <div {...stylex.props(st.columns)}>
-            <Log
-              kind="submission"
-              title="Submitted"
-              subtitle={
-                <>
-                  Every pull request {first} sent, and what became of it.{" "}
-                  <a href="https://github.com/rakibulism/kaaru/blob/main/CONTRIBUTING.md#send-in-a-component" target="_blank" rel="noopener" {...stylex.props(st.inline)}>
-                    How to send one in
-                  </a>
-                </>
-              }
-              items={submissions}
-              empty="No submissions yet."
-            />
-            <Log kind="request" title="Requested" subtitle={`Every component ${first} asked for on GitHub, and what became of it.`} items={requests} empty="No requests yet." />
-          </div>
+          <ProfileTabs first={first} groups={groups} submissions={submissions} requests={requests} tab={tab} show={show} />
         </>
       )}
     </div>
@@ -125,6 +108,7 @@ const st = stylex.create({
   summary: {
     margin: 0,
     marginTop: -24,
+    marginBottom: -16,
     maxWidth: 680,
     fontSize: { default: 20, [PHONE]: 17 },
     lineHeight: 1.45,
@@ -132,12 +116,6 @@ const st = stylex.create({
     textWrap: "pretty",
     fontVariantNumeric: "tabular-nums",
   },
-  shelf: { display: "flex", flexDirection: "column", gap: 16 },
-  shelfSub: { marginTop: 4, marginBottom: 0, fontSize: 14, color: "var(--k-muted)" },
-  listTitle: { margin: 0, fontSize: 20, fontWeight: 500, display: "flex", alignItems: "baseline", gap: 8 },
-  count: { fontSize: 14, color: "var(--k-muted)", fontVariantNumeric: "tabular-nums" },
-  inline: { color: "var(--k-text)", textDecoration: "underline", textUnderlineOffset: 3 },
-  columns: { display: "grid", gridTemplateColumns: { default: "1fr 1fr", [PHONE]: "1fr" }, gap: { default: 32, [PHONE]: 40 }, alignItems: "start" },
   empty: { display: "flex", alignItems: "center", gap: 20, paddingBlock: 24, borderTopWidth: 1, borderTopStyle: "solid", borderTopColor: "var(--k-line)" },
   emptyText: { margin: 0, maxWidth: 460, fontSize: 15, lineHeight: "22px", color: "var(--k-muted)" },
 })

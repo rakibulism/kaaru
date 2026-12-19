@@ -23,3 +23,9 @@ export function groupShelf(items: Contribution[]): ShelfGroup[] {
   const last = (g: Contribution[]) => g.reduce((m, i) => ((i.doneAt ?? "") > m ? (i.doneAt ?? "") : m), "")
   return [...by.entries()].map(([key, g]) => ({ key, items: g })).sort((a, b) => last(b.items).localeCompare(last(a.items)))
 }
+
+/** The profile's tabs and its logs' filters, as they appear in the address. */
+export type Tab = "kaaru" | "submitted" | "requested"
+export const TABS: Tab[] = ["kaaru", "submitted", "requested"]
+export type Filter = "all" | "done" | "waiting" | "closed"
+export const FILTERS: Filter[] = ["all", "done", "waiting", "closed"]
