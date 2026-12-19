@@ -31,7 +31,8 @@ export function showcaseOf(familyId: string, count = 4) {
 }
 
 /** Category names that read in a sentence: "Line charts" → "line charts". */
-export const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1)
+/** Lowercases a name's first letter for use mid-sentence; acronyms like "KPI tiles" stay as they are. */
+export const lower = (s: string) => (/^[A-Z]{2}/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1))
 
 export function agentBrief(v: Variant, c: Category) {
   return [
