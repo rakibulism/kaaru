@@ -37,7 +37,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 ### 2026-12-19
 
 - Public profiles show what someone's requests and pull requests led to: a shelf of the components they asked for, built or fixed, each with its live preview, above the requests and pull requests still waiting.
-- The Requested and Submitted lists on a profile are now full logs: every request and pull request, newest first, with when it was asked or sent and what became of it (waiting, added to Kaaru, built, fixed, merged or not planned), linking to the component once it's in.
+- The Requested and Submitted lists on a profile are now full logs: every request and pull request, newest first, with when it was asked or sent and what became of it (waiting, added to Kaaru, built, fixed, merged, not planned, or closed without merging), linking to the component once it's in.
 - Your account is split into pages with a sidebar: Profile under Account, and Sign-in methods, Preferences, Activity and Privacy and data under Settings and privacy.
 - Sign up with an email, a phone number or a Google, GitHub, LinkedIn or X account. Fingerprint, face and authenticator sign-in are added from your account and sign you in from then on, so the same person no longer ends up with a second account.
 - New accounts get a starting username: your GitHub, X, GitLab or Discord handle, the part of your email before the @, or your name, with a number added when it's taken. Your profile stays private until you make it public, and you can change the username any time.
