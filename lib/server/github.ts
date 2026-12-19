@@ -84,7 +84,7 @@ const isRequest = (i: { title: string; labels?: { name?: string }[] }) =>
 
 /**
  * Issues (requests) and pull requests (submissions) this GitHub user opened on Kaaru's repo.
- * Uses the OAuth app's id and secret for the higher rate limit; cached for ten minutes.
+ * Uses the OAuth app's id and secret for the higher rate limit; cached for two minutes.
  */
 export async function contributions(login: string): Promise<Contribution[] | null> {
   const headers: Headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kaaru-catalog" }
@@ -94,7 +94,7 @@ export async function contributions(login: string): Promise<Contribution[] | nul
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/issues?creator=${encodeURIComponent(login)}&state=all&per_page=100&sort=created`, {
       headers,
-      next: { revalidate: 600, tags: [`gh-${login.toLowerCase()}`] },
+      next: { revalidate: 120, tags: [`gh-${login.toLowerCase()}`] },
     })
     if (!r.ok) return null
     const items = (await r.json()) as {
