@@ -1,0 +1,34 @@
+{
+  "title": "Tieline",
+  "description": "Pagination from Tieline's own controls: hairline round buttons for previous and next, near-white hairline pills for the pages, and the black ink pill on the current page; folds to previous · Page 3 of 52 · next on phones.",
+  "useWhen": [
+    "Under a table or list on a page with a soft gradient wash",
+    "Long call logs, invoices or number lists split into pages"
+  ],
+  "avoidWhen": [
+    "Dark pages",
+    "Short lists that fit on one page"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "gradient",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 640,
+    "height": 104
+  },
+  "source": "tieline",
+  "fonts": [
+    "Outfit"
+  ]
+}

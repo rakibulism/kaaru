@@ -168,6 +168,12 @@
     "description": "Rows of records with text, numbers and status."
   },
   {
+    "id": "pagination",
+    "title": "Pagination",
+    "group": "Data",
+    "description": "Previous and next with numbered pages for moving through a long table or list."
+  },
+  {
     "id": "rate-table",
     "title": "Rate tables",
     "group": "Data",
