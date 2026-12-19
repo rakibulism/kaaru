@@ -1,4 +1,4 @@
-<!-- Thanks for sending this in. Pull requests go into `dev`. See CONTRIBUTING.md for the steps. -->
+<!-- Thanks for sending this in. Whatever branch you picked, this pull request is moved to its own `pr/<number>` branch here. See CONTRIBUTING.md for the steps. -->
 
 ## What this adds
 
