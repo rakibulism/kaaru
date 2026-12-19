@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-19
 
+- Your account is split into pages with a sidebar: Profile under Account, and Sign-in methods, Preferences, Activity and Privacy and data under Settings and privacy.
 - Sign up with an email, a phone number or a Google, GitHub, LinkedIn or X account. Fingerprint, face and authenticator sign-in are added from your account and sign you in from then on, so the same person no longer ends up with a second account.
 
 ### 2026-12-18

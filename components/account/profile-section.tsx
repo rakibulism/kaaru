@@ -45,7 +45,7 @@ export function ProfileSection({ me }: { me: Me }) {
   }
 
   return (
-    <Section id="profile" title="Profile" subtitle="Your name and avatar. Kaaru has no photo uploads: build an avatar in your own style instead.">
+    <Section id="profile" title="Name and avatar" subtitle="How you appear in Kaaru. Kaaru has no photo uploads: build an avatar in your own style instead.">
       <div {...stylex.props(st.top)}>
         <MeAvatar me={me} size={88} label={`${me.firstName} ${me.lastName}`} />
         <div {...stylex.props(st.topText)}>

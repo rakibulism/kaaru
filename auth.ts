@@ -146,7 +146,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       if (!who.id) return false
       const owner = await ownerOf(provider, who.id)
       const link = await linkFor(provider)
-      if (link) return owner && owner !== link.uid ? `/account?taken=${provider}` : true
+      if (link) return owner && owner !== link.uid ? `/account/sign-in?taken=${provider}` : true
       if (owner) return true
       // A new account from a service. If its email already has a Kaaru account, that person signs
       // in first and adds the service from Account: matching on email alone could hand an account

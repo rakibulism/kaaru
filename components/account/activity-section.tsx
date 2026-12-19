@@ -83,7 +83,7 @@ const time = (t: number) => {
   return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).format(t)
 }
 
-export function ActivitySection() {
+export function ActivitySection({ bare }: { bare?: boolean }) {
   const [items, setItems] = useState<Item[] | null>(null)
   const [more, setMore] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -115,6 +115,7 @@ export function ActivitySection() {
   return (
     <Section
       id="activity"
+      bare={bare}
       title="Activity"
       subtitle="What happened in your account and where: sign-ins, changes, saves, searches and requests. Only you can see it."
       side={items?.length ? <SmallButton kind="plain" onClick={clear}>Clear activity</SmallButton> : null}
