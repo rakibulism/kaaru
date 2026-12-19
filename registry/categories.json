@@ -78,6 +78,12 @@
     "description": "A card of the shortcuts people use most."
   },
   {
+    "id": "search-bar",
+    "title": "Search bars",
+    "group": "Navigation",
+    "description": "The inline search field in a top bar, page header, filter row or table head."
+  },
+  {
     "id": "command-palette",
     "title": "Command palettes",
     "group": "Navigation",

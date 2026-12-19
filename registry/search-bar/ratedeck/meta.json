@@ -1,0 +1,34 @@
+{
+  "title": "Ratedeck",
+  "description": "White glass pill with a bright rim over a deep teal gradient, white glyph and pale aqua placeholder.",
+  "useWhen": [
+    "Teal glass dashboards",
+    "Fields over a colored gradient bar"
+  ],
+  "avoidWhen": [
+    "Light flat pages, where the white glass disappears"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "comfortable",
+    "style": [
+      "glass",
+      "pill",
+      "teal",
+      "rounded"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 88
+  },
+  "source": "ratedeck",
+  "fonts": [
+    "Urbanist"
+  ]
+}

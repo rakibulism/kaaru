@@ -1,0 +1,34 @@
+{
+  "title": "Offhook",
+  "description": "White 44px pill on a warm stone canvas, sized to the screen, with a dark focus ring.",
+  "useWhen": [
+    "Warm light dashboards",
+    "Top bars that sit beside pill buttons"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Phones, where 40vw leaves the field narrow"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "warm"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "offhook",
+  "fonts": [
+    "Urbanist"
+  ]
+}

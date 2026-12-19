@@ -99,6 +99,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 - New Breadcrumbs category: 14 looks, taken from the headers' own trails.
 - New Pagination category: Dialplan, Tieline and Wirecenter, built from each look's own buttons.
+- New Search bars category: 26 looks, taken from the top bars' own fields.
 
 ### 2026-12-18
 

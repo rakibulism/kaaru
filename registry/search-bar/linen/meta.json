@@ -1,0 +1,35 @@
+{
+  "title": "Linen",
+  "description": "Compact 34px white pill with a faint hairline that darkens on focus; 44px tall on touch screens.",
+  "useWhen": [
+    "Dense light tables and filter rows",
+    "Hairline interfaces with a slate ink"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Roomy dashboards"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "compact",
+    "style": [
+      "flat",
+      "hairline",
+      "pill",
+      "segmented"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 82
+  },
+  "source": "client project",
+  "fonts": [
+    "Geist"
+  ]
+}

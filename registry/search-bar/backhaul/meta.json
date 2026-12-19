@@ -1,0 +1,35 @@
+{
+  "title": "Backhaul",
+  "description": "White rounded rectangle with a light hairline, 12px corners and 42px tall, from the Backhaul page header.",
+  "useWhen": [
+    "Light pages with hairline cards",
+    "Search beside a page title"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Pill-shaped interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "hairline",
+      "rounded",
+      "barcode"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 90
+  },
+  "source": "backhaul",
+  "fonts": [
+    "Geist"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Partyline",
+  "description": "Frosted rounded square on near-black with a green focus ring; narrows on laptops and folds to a 44px tile on phones.",
+  "useWhen": [
+    "Dark dashboards with a green accent",
+    "Top bars with frosted rounded buttons"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Phones where search must stay a full field"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "frosted",
+      "rounded",
+      "green-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "partyline",
+  "fonts": [
+    "Urbanist"
+  ]
+}

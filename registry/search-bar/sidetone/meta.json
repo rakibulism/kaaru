@@ -1,0 +1,33 @@
+{
+  "title": "Sidetone",
+  "description": "Graphite pill on black with an acid yellow focus ring; a 40px rounded rectangle on phones.",
+  "useWhen": [
+    "Dark dashboards with a neon accent",
+    "A wide centered search"
+  ],
+  "avoidWhen": [
+    "Light interfaces"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "round"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "sidetone",
+  "fonts": [
+    "Urbanist"
+  ]
+}

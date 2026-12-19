@@ -1,0 +1,33 @@
+{
+  "title": "Wallboard solid",
+  "description": "Solid white 44px pill from the Wallboard page header, 260px wide and full width on phones.",
+  "useWhen": [
+    "Search beside a page title",
+    "Light pages that pair with the Wallboard top bar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "capsule",
+      "thin-type"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}
