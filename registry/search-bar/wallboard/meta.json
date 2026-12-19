@@ -1,0 +1,35 @@
+{
+  "title": "Wallboard",
+  "description": "Ghost pill with no fill that turns white on hover and focus; narrows on laptops and folds to a 44px disc on phones.",
+  "useWhen": [
+    "Quiet light top bars",
+    "Bars where search should not compete with the nav"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Pages where the field must read as a field at rest"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "capsule",
+      "round-buttons",
+      "orange-accent"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "wallboard",
+  "fonts": [
+    "Inter Tight"
+  ]
+}

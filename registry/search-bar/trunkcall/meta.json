@@ -1,0 +1,36 @@
+{
+  "title": "Trunkcall",
+  "description": "Sage tinted pill inside a sage capsule, 38px tall, folding to a round tile on phones.",
+  "useWhen": [
+    "Warm sage consumer apps",
+    "Floating capsule bars with no sidebar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Phones where search must stay a full field"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "rounded",
+      "warm",
+      "sage"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 86
+  },
+  "source": "trunkcall",
+  "fonts": [
+    "Manrope"
+  ]
+}

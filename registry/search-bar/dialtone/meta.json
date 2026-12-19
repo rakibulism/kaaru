@@ -1,0 +1,35 @@
+{
+  "title": "Dialtone",
+  "description": "Clear glass pill with a white rim on cool gray that turns more opaque on hover and focus.",
+  "useWhen": [
+    "Light glass dashboards",
+    "A centered search in a top bar"
+  ],
+  "avoidWhen": [
+    "Dark interfaces",
+    "Flat pages with no tint behind the field"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "glass",
+      "round",
+      "pill"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 88
+  },
+  "source": "dialtone",
+  "fonts": [
+    "Urbanist"
+  ]
+}

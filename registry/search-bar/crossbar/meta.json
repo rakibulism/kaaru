@@ -1,0 +1,34 @@
+{
+  "title": "Crossbar",
+  "description": "Charcoal pill with a hairline, 260px wide, that folds to a round search disc under 1100px.",
+  "useWhen": [
+    "Dark admin top bars with little room",
+    "Charcoal consoles"
+  ],
+  "avoidWhen": [
+    "Light interfaces",
+    "Pages where search must stay a full field on tablets"
+  ],
+  "tags": {
+    "theme": "dark",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "charcoal"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 88
+  },
+  "source": "crossbar",
+  "fonts": [
+    "Outfit"
+  ]
+}

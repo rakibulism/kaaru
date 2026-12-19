@@ -1,0 +1,34 @@
+{
+  "title": "Whisper",
+  "description": "Frosted white pill on cool lavender gray with the search glyph in a white disc and a blue focus ring.",
+  "useWhen": [
+    "Cool light supervisor dashboards",
+    "Top bars built from discs and pills"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "roomy",
+    "style": [
+      "flat",
+      "pill",
+      "frosted",
+      "cool"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "whisper",
+  "fonts": [
+    "Figtree"
+  ]
+}

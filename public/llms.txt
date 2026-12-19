@@ -14,7 +14,7 @@ Machine-readable manifest: /registry.json. Files for one variant: /r/<category>/
 
 MCP: connect `https://kaaru.rakibulism.space/mcp` (remote, HTTP) or run `npx -y kaaru mcp` (local, stdio). Setup for each agent, editor and app: https://kaaru.rakibulism.space/connect
 
-Library version 2026.12.19: 536 variants in 67 categories. The version is the build date; check it to see if the catalog changed.
+Library version 2026.12.19: 562 variants in 68 categories. The version is the build date; check it to see if the catalog changed.
 
 License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-line license header; keep it.
 
@@ -30,32 +30,32 @@ License: Apache-2.0 (Copyright 2026 Rakibul Islam). Copied files carry a one-lin
 A look is a family of variants drawn in one style, named by the slug before the first "-" (`graphite-rows` belongs to `graphite`). Build a page from one look so every part agrees. Browse one at /looks/<look>.
 
 - `tieline` Tieline: 34 variants, dark and light, 32 categories
-- `wirecenter` Wirecenter: 32 variants, dark and light, 24 categories
-- `dialplan` Dialplan: 31 variants, light, 28 categories
-- `linen` Linen: 27 variants, light, 27 categories
+- `wirecenter` Wirecenter: 33 variants, dark and light, 25 categories
+- `dialplan` Dialplan: 32 variants, light, 29 categories
+- `linen` Linen: 28 variants, light, 28 categories
 - `graphite` Graphite: 25 variants, light, 23 categories
-- `switchboard` Switchboard: 22 variants, dark, 22 categories
-- `hookflash` Hookflash: 20 variants, dark and light, 20 categories
-- `keepalive` Keepalive: 19 variants, dark and light, 18 categories
-- `partyline` Partyline: 19 variants, dark and light, 18 categories
-- `tandem` Tandem: 19 variants, dark and light, 19 categories
-- `wallboard` Wallboard: 19 variants, dark and light, 18 categories
-- `busylamp` Busylamp: 18 variants, dark and light, 18 categories
-- `huntgroup` Huntgroup: 18 variants, dark and light, 16 categories
-- `multiplex` Multiplex: 18 variants, light, 18 categories
-- `offhook` Offhook: 18 variants, dark and light, 18 categories
+- `switchboard` Switchboard: 23 variants, dark, 23 categories
+- `hookflash` Hookflash: 21 variants, dark and light, 21 categories
+- `wallboard` Wallboard: 21 variants, dark and light, 19 categories
+- `huntgroup` Huntgroup: 20 variants, dark and light, 17 categories
+- `keepalive` Keepalive: 20 variants, dark and light, 19 categories
+- `partyline` Partyline: 20 variants, dark and light, 19 categories
+- `tandem` Tandem: 20 variants, dark and light, 20 categories
+- `busylamp` Busylamp: 19 variants, dark and light, 19 categories
+- `multiplex` Multiplex: 19 variants, light, 19 categories
+- `offhook` Offhook: 19 variants, dark and light, 19 categories
+- `ringback` Ringback: 19 variants, dark and light, 19 categories
+- `sidetone` Sidetone: 19 variants, dark, 19 categories
+- `whisper` Whisper: 19 variants, dark and light, 19 categories
 - `patchbay` Patchbay: 18 variants, light, 17 categories
-- `ringback` Ringback: 18 variants, dark and light, 18 categories
-- `sidetone` Sidetone: 18 variants, dark, 18 categories
-- `whisper` Whisper: 18 variants, dark and light, 18 categories
-- `backhaul` Backhaul: 16 variants, light, 16 categories
-- `crossbar` Crossbar: 16 variants, dark and light, 16 categories
-- `dialtone` Dialtone: 16 variants, light, 16 categories
-- `ratedeck` Ratedeck: 16 variants, dark and light, 16 categories
-- `trunkcall` Trunkcall: 16 variants, light, 15 categories
-- `loopback` Loopback: 15 variants, light, 15 categories
-- `airtime` Airtime: 14 variants, dark, 14 categories
-- `pickup` Pickup: 14 variants, dark and light, 14 categories
+- `backhaul` Backhaul: 17 variants, light, 17 categories
+- `crossbar` Crossbar: 17 variants, dark and light, 17 categories
+- `dialtone` Dialtone: 17 variants, light, 17 categories
+- `ratedeck` Ratedeck: 17 variants, dark and light, 17 categories
+- `trunkcall` Trunkcall: 17 variants, light, 16 categories
+- `loopback` Loopback: 16 variants, light, 16 categories
+- `airtime` Airtime: 15 variants, dark, 15 categories
+- `pickup` Pickup: 15 variants, dark and light, 15 categories
 - `compass` Compass: 2 variants, light, 2 categories
 
 ## Sidebars (`sidebar`)
@@ -2875,6 +2875,314 @@ Round frosted buttons in a row on a white card: a 56px faint-ink circle with its
 - Use when: Create shortcuts under the numbers of a light dashboard; Six to nine short, one- or two-word actions
 - Avoid when: Actions that need their description on screen; Dark pages
 - Add: `npx kaaru add quick-actions/wirecenter`
+
+## Search bars (`search-bar`)
+
+The inline search field in a top bar, page header, filter row or table head.
+
+```ts
+export type SearchBarProps = {
+  placeholder: string
+  /** The field's text, for a controlled field. Leave out and the field keeps its own. */
+  value?: string
+  /** Starting text for a field that keeps its own. */
+  defaultValue?: string
+  /** Called on every keystroke with the new text. */
+  onChange?: (value: string) => void
+  /** Called with the text when Enter is pressed. */
+  onSubmit?: (value: string) => void
+  /** A key hint drawn inside the field, e.g. "⌘K", for variants that draw one. Wiring the key is up to the app. */
+  shortcut?: string
+  /** The accessible name. Defaults to the placeholder. */
+  label?: string
+}
+```
+
+### search-bar/airtime — Airtime
+
+Smoked glass pill on near-black: 48px tall, a gray search glyph and a hairline that only shows on focus.
+
+- Look: Airtime (`airtime`)
+- Tags: dark, roomy, flat, pill, glass, soft
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Dark consumer dashboards with a centered search; Pages where the field floats over imagery or glass
+- Avoid when: Light interfaces; Dense admin tool bars
+- Add: `npx kaaru add search-bar/airtime`
+
+### search-bar/backhaul — Backhaul
+
+White rounded rectangle with a light hairline, 12px corners and 42px tall, from the Backhaul page header.
+
+- Look: Backhaul (`backhaul`)
+- Tags: light, comfortable, flat, hairline, rounded, barcode
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Light pages with hairline cards; Search beside a page title
+- Avoid when: Dark interfaces; Pill-shaped interfaces
+- Add: `npx kaaru add search-bar/backhaul`
+
+### search-bar/busylamp — Busylamp
+
+Frosted pill with a hairline on a cool gray canvas and a mono key hint chip that hides on phones.
+
+- Look: Busylamp (`busylamp`)
+- Tags: light, roomy, flat, pill, frosted, geometric
+- Typeface: Urbanist, Geist Mono (load it in your app; the component inherits the font)
+- Use when: Light dashboards where search is the main way around; Apps with a keyboard shortcut for search
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/busylamp`
+
+### search-bar/crossbar — Crossbar
+
+Charcoal pill with a hairline, 260px wide, that folds to a round search disc under 1100px.
+
+- Look: Crossbar (`crossbar`)
+- Tags: dark, roomy, flat, pill, charcoal
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Dark admin top bars with little room; Charcoal consoles
+- Avoid when: Light interfaces; Pages where search must stay a full field on tablets
+- Add: `npx kaaru add search-bar/crossbar`
+
+### search-bar/dialplan — Dialplan
+
+Small gray filled pill from the Dialplan table head, 210px wide, set in a frosted card.
+
+- Look: Dialplan (`dialplan`)
+- Tags: light, comfortable, frosted, flat, hairline, pill
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Search inside a card or table head; Light frosted dashboards
+- Avoid when: Dark interfaces; A main page search
+- Add: `npx kaaru add search-bar/dialplan`
+
+### search-bar/dialtone — Dialtone
+
+Clear glass pill with a white rim on cool gray that turns more opaque on hover and focus.
+
+- Look: Dialtone (`dialtone`)
+- Tags: light, roomy, flat, glass, round, pill
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light glass dashboards; A centered search in a top bar
+- Avoid when: Dark interfaces; Flat pages with no tint behind the field
+- Add: `npx kaaru add search-bar/dialtone`
+
+### search-bar/hookflash — Hookflash
+
+Warm glass pill over an ember wash, with the search glyph in a white disc at its left end.
+
+- Look: Hookflash (`hookflash`)
+- Tags: light, roomy, flat, warm, glass, pill, capsule
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light glass dashboards with a warm gradient behind; Top bars built from capsules and discs
+- Avoid when: Dark interfaces; Plain flat canvases where the glass reads as gray
+- Add: `npx kaaru add search-bar/hookflash`
+
+### search-bar/huntgroup — Huntgroup
+
+Tall 50px frosted pill with a light hairline and medium-weight text, centered in a light gray bar.
+
+- Look: Huntgroup (`huntgroup`)
+- Tags: light, comfortable, flat, pill, round, lime-accent
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light dashboards with a big centered search; Pages where the field is the top bar's center
+- Avoid when: Dark interfaces; Compact tool bars
+- Add: `npx kaaru add search-bar/huntgroup`
+
+### search-bar/huntgroup-solid — Huntgroup solid
+
+Solid white 44px pill with a light hairline, from the Huntgroup page header, 300px wide and full width on phones.
+
+- Look: Huntgroup (`huntgroup`)
+- Tags: light, comfortable, flat, pill, two-tone, big-type
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Search beside a page title; Light pages that pair with the Huntgroup top bar
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/huntgroup-solid`
+
+### search-bar/keepalive — Keepalive
+
+Plain white pill on light gray with a soft round key hint chip tucked into its right end.
+
+- Look: Keepalive (`keepalive`)
+- Tags: light, comfortable, flat, pill, lime-accent
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light dashboards with lime accents; Top bars, headers and filter rows that share one field
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/keepalive`
+
+### search-bar/linen — Linen
+
+Compact 34px white pill with a faint hairline that darkens on focus; 44px tall on touch screens.
+
+- Look: Linen (`linen`)
+- Tags: light, compact, flat, hairline, pill, segmented
+- Typeface: Geist (load it in your app; the component inherits the font)
+- Use when: Dense light tables and filter rows; Hairline interfaces with a slate ink
+- Avoid when: Dark interfaces; Roomy dashboards
+- Add: `npx kaaru add search-bar/linen`
+
+### search-bar/loopback — Loopback
+
+White 40px pill with light 300-weight text and a black glyph, folding to a round disc under 1080px.
+
+- Look: Loopback (`loopback`)
+- Tags: light, compact, flat, monochrome, pill, mint-accent
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light monochrome consoles; Top bars that need the room on tablets
+- Avoid when: Dark interfaces; Pages where search must stay a full field on tablets
+- Add: `npx kaaru add search-bar/loopback`
+
+### search-bar/multiplex — Multiplex
+
+White 44px pill on a warm canvas, about a third of the screen wide and full width on phones.
+
+- Look: Multiplex (`multiplex`)
+- Tags: light, comfortable, flat, warm, pill, acid-yellow
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Warm light dashboards; Top bars and headers in the Multiplex look
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/multiplex`
+
+### search-bar/offhook — Offhook
+
+White 44px pill on a warm stone canvas, sized to the screen, with a dark focus ring.
+
+- Look: Offhook (`offhook`)
+- Tags: light, roomy, flat, pill, warm
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Warm light dashboards; Top bars that sit beside pill buttons
+- Avoid when: Dark interfaces; Phones, where 40vw leaves the field narrow
+- Add: `npx kaaru add search-bar/offhook`
+
+### search-bar/partyline — Partyline
+
+Frosted rounded square on near-black with a green focus ring; narrows on laptops and folds to a 44px tile on phones.
+
+- Look: Partyline (`partyline`)
+- Tags: dark, roomy, flat, frosted, rounded, green-accent
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Dark dashboards with a green accent; Top bars with frosted rounded buttons
+- Avoid when: Light interfaces; Phones where search must stay a full field
+- Add: `npx kaaru add search-bar/partyline`
+
+### search-bar/pickup — Pickup
+
+Translucent rounded rectangle on a warm paper canvas with an orange focus ring; folds to a 40px tile on phones.
+
+- Look: Pickup (`pickup`)
+- Tags: light, compact, flat, warm, translucent, orange-accent
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Warm light dashboards with an orange accent; Compact top bars
+- Avoid when: Dark interfaces; Phones where search must stay a full field
+- Add: `npx kaaru add search-bar/pickup`
+
+### search-bar/ratedeck — Ratedeck
+
+White glass pill with a bright rim over a deep teal gradient, white glyph and pale aqua placeholder.
+
+- Look: Ratedeck (`ratedeck`)
+- Tags: dark, comfortable, glass, pill, teal, rounded
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Teal glass dashboards; Fields over a colored gradient bar
+- Avoid when: Light flat pages, where the white glass disappears
+- Add: `npx kaaru add search-bar/ratedeck`
+
+### search-bar/ringback — Ringback
+
+White 44px pill on a cool blue-gray canvas, about a third of the screen wide.
+
+- Look: Ringback (`ringback`)
+- Tags: light, roomy, flat, pill, round, lime
+- Typeface: Outfit (load it in your app; the component inherits the font)
+- Use when: Light dashboards with lime accents; Top bars with round white buttons
+- Avoid when: Dark interfaces; Phones, where 34vw leaves the field narrow
+- Add: `npx kaaru add search-bar/ringback`
+
+### search-bar/sidetone — Sidetone
+
+Graphite pill on black with an acid yellow focus ring; a 40px rounded rectangle on phones.
+
+- Look: Sidetone (`sidetone`)
+- Tags: dark, roomy, flat, pill, round
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Dark dashboards with a neon accent; A wide centered search
+- Avoid when: Light interfaces
+- Add: `npx kaaru add search-bar/sidetone`
+
+### search-bar/switchboard — Switchboard
+
+Open outline pill with a faint white hairline on a dark console, 13px text and a green focus ring.
+
+- Look: Switchboard (`switchboard`)
+- Tags: dark, comfortable, pill, round, console
+- Typeface: Lexend (load it in your app; the component inherits the font)
+- Use when: Dark live consoles; Top bars and headers in the Switchboard look
+- Avoid when: Light interfaces
+- Add: `npx kaaru add search-bar/switchboard`
+
+### search-bar/tandem — Tandem
+
+Soft lilac-gray filled pill on a pale canvas with a violet focus ring.
+
+- Look: Tandem (`tandem`)
+- Tags: light, comfortable, flat, pill, round, soft
+- Typeface: Urbanist (load it in your app; the component inherits the font)
+- Use when: Light soft dashboards with a violet accent; A field that should read as recessed, not raised
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/tandem`
+
+### search-bar/trunkcall — Trunkcall
+
+Sage tinted pill inside a sage capsule, 38px tall, folding to a round tile on phones.
+
+- Look: Trunkcall (`trunkcall`)
+- Tags: light, comfortable, flat, pill, rounded, warm, sage
+- Typeface: Manrope (load it in your app; the component inherits the font)
+- Use when: Warm sage consumer apps; Floating capsule bars with no sidebar
+- Avoid when: Dark interfaces; Phones where search must stay a full field
+- Add: `npx kaaru add search-bar/trunkcall`
+
+### search-bar/wallboard — Wallboard
+
+Ghost pill with no fill that turns white on hover and focus; narrows on laptops and folds to a 44px disc on phones.
+
+- Look: Wallboard (`wallboard`)
+- Tags: light, roomy, flat, capsule, round-buttons, orange-accent
+- Typeface: Inter Tight (load it in your app; the component inherits the font)
+- Use when: Quiet light top bars; Bars where search should not compete with the nav
+- Avoid when: Dark interfaces; Pages where the field must read as a field at rest
+- Add: `npx kaaru add search-bar/wallboard`
+
+### search-bar/wallboard-solid — Wallboard solid
+
+Solid white 44px pill from the Wallboard page header, 260px wide and full width on phones.
+
+- Look: Wallboard (`wallboard`)
+- Tags: light, roomy, flat, capsule, thin-type
+- Typeface: Inter Tight (load it in your app; the component inherits the font)
+- Use when: Search beside a page title; Light pages that pair with the Wallboard top bar
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/wallboard-solid`
+
+### search-bar/whisper — Whisper
+
+Frosted white pill on cool lavender gray with the search glyph in a white disc and a blue focus ring.
+
+- Look: Whisper (`whisper`)
+- Tags: light, roomy, flat, pill, frosted, cool
+- Typeface: Figtree (load it in your app; the component inherits the font)
+- Use when: Cool light supervisor dashboards; Top bars built from discs and pills
+- Avoid when: Dark interfaces
+- Add: `npx kaaru add search-bar/whisper`
+
+### search-bar/wirecenter — Wirecenter
+
+Mint-gray filled pill from the Wirecenter projects table, set in a white card on the dotted mint canvas.
+
+- Look: Wirecenter (`wirecenter`)
+- Tags: light, comfortable, flat, hairline, status-dots, frosted-controls
+- Typeface: Urbanist, Inter (load it in your app; the component inherits the font)
+- Use when: Search inside a card or table; Light mint dashboards
+- Avoid when: Dark interfaces; A main page search
+- Add: `npx kaaru add search-bar/wirecenter`
 
 ## Command palettes (`command-palette`)
 

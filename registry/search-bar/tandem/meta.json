@@ -1,0 +1,34 @@
+{
+  "title": "Tandem",
+  "description": "Soft lilac-gray filled pill on a pale canvas with a violet focus ring.",
+  "useWhen": [
+    "Light soft dashboards with a violet accent",
+    "A field that should read as recessed, not raised"
+  ],
+  "avoidWhen": [
+    "Dark interfaces"
+  ],
+  "tags": {
+    "theme": "light",
+    "density": "comfortable",
+    "style": [
+      "flat",
+      "pill",
+      "round",
+      "soft"
+    ]
+  },
+  "dependencies": [
+    "@stylexjs/stylex",
+    "@hugeicons/react",
+    "@hugeicons/core-free-icons"
+  ],
+  "preview": {
+    "width": 480,
+    "height": 92
+  },
+  "source": "tandem",
+  "fonts": [
+    "Urbanist"
+  ]
+}
