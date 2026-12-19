@@ -93,50 +93,71 @@ export async function contributions(login: string): Promise<Contribution[] | nul
   const secret = process.env.GITHUB_CLIENT_SECRET
   if (id && secret) headers.Authorization = `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`
   try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/issues?creator=${encodeURIComponent(login)}&state=all&per_page=100&sort=created`, {
-      headers,
-      next: { revalidate: 120, tags: [`gh-${login.toLowerCase()}`] },
-    })
-    if (!r.ok) return null
-    const items = (await r.json()) as {
-      number: number
-      title: string
-      html_url: string
-      state: "open" | "closed"
-      state_reason?: string | null
-      created_at: string
-      closed_at: string | null
-      labels?: { name?: string }[]
-      pull_request?: { merged_at: string | null }
-    }[]
-    const out = await Promise.all(
-      items.map(async (i): Promise<Contribution | null> => {
-        const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at }
-        if (i.pull_request) {
-          const merged = i.pull_request.merged_at
-          if (!merged) {
-            if (i.state === "open") return { ...base, kind: "submission", outcome: "waiting", doneAt: null, category: null, variant: null }
-            // Closed without merging: it stays in the person's log, so they see what happened to it.
-            return { ...base, kind: "submission", outcome: "closed", doneAt: i.closed_at, category: null, variant: null }
-          }
-          const { outcome, variant } = await prOutcome(i.number, headers)
-          return { ...base, kind: "submission", outcome, doneAt: merged, category: variant ? getVariant(variant)!.category : null, variant }
-        }
-        if (!isRequest(i)) return null
-        const category = categoryOf(i)
-        if (i.state === "open") return { ...base, kind: "request", outcome: "waiting", doneAt: null, category, variant: null }
-        // Closed as not planned: it wasn't built. Closed any other way: it's in Kaaru, shown as its
-        // category's card when the name matches one.
-        if (i.state_reason === "not_planned") return { ...base, kind: "request", outcome: "not-planned", doneAt: i.closed_at, category: null, variant: null }
-        return { ...base, kind: "request", outcome: "added", doneAt: i.closed_at, category, variant: null }
-      }),
-    )
-    // Done first (newest done first), then waiting (newest first), then not planned or closed.
-    const rank: Record<Outcome, number> = { built: 0, added: 0, fixed: 0, merged: 1, waiting: 2, "not-planned": 3, closed: 3 }
-    return out
-      .filter((x): x is Contribution => !!x)
-      .sort((a, b) => rank[a.outcome] - rank[b.outcome] || (b.doneAt ?? b.createdAt).localeCompare(a.doneAt ?? a.createdAt))
+    // GitHub pages at 100. Read pages until one comes back short, up to MAX_PAGES (2,000 items).
+    const items: Issue[] = []
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/issues?creator=${encodeURIComponent(login)}&state=all&per_page=100&sort=created&page=${page}`, {
+        headers,
+        next: { revalidate: 120, tags: [`gh-${login.toLowerCase()}`] },
+      })
+      // A later page failing still shows what came before it.
+      if (!r.ok) return items.length ? finish(items, headers) : null
+      const batch = (await r.json()) as Issue[]
+      items.push(...batch)
+      if (batch.length < 100) break
+    }
+    return await finish(items, headers)
   } catch {
     return null
   }
+}
+
+type Issue = {
+  number: number
+  title: string
+  html_url: string
+  state: "open" | "closed"
+  state_reason?: string | null
+  created_at: string
+  closed_at: string | null
+  labels?: { name?: string }[]
+  pull_request?: { merged_at: string | null }
+}
+
+const MAX_PAGES = 20
+/** Merged pull requests each need their files read; this many at once keeps GitHub happy. */
+const AT_ONCE = 6
+
+async function inBatches<T, R>(list: T[], fn: (x: T) => Promise<R>) {
+  const out: R[] = []
+  for (let i = 0; i < list.length; i += AT_ONCE) out.push(...(await Promise.all(list.slice(i, i + AT_ONCE).map(fn))))
+  return out
+}
+
+async function finish(items: Issue[], headers: Headers): Promise<Contribution[]> {
+  const out = await inBatches(items, async (i): Promise<Contribution | null> => {
+    const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at }
+    if (i.pull_request) {
+      const merged = i.pull_request.merged_at
+      if (!merged) {
+        if (i.state === "open") return { ...base, kind: "submission", outcome: "waiting", doneAt: null, category: null, variant: null }
+        // Closed without merging: it stays in the person's log, so they see what happened to it.
+        return { ...base, kind: "submission", outcome: "closed", doneAt: i.closed_at, category: null, variant: null }
+      }
+      const { outcome, variant } = await prOutcome(i.number, headers)
+      return { ...base, kind: "submission", outcome, doneAt: merged, category: variant ? getVariant(variant)!.category : null, variant }
+    }
+    if (!isRequest(i)) return null
+    const category = categoryOf(i)
+    if (i.state === "open") return { ...base, kind: "request", outcome: "waiting", doneAt: null, category, variant: null }
+    // Closed as not planned: it wasn't built. Closed any other way: it's in Kaaru, shown as its
+    // category's card when the name matches one.
+    if (i.state_reason === "not_planned") return { ...base, kind: "request", outcome: "not-planned", doneAt: i.closed_at, category: null, variant: null }
+    return { ...base, kind: "request", outcome: "added", doneAt: i.closed_at, category, variant: null }
+  })
+  // Done first (newest done first), then waiting (newest first), then not planned or closed.
+  const rank: Record<Outcome, number> = { built: 0, added: 0, fixed: 0, merged: 1, waiting: 2, "not-planned": 3, closed: 3 }
+  return out
+    .filter((x): x is Contribution => !!x)
+    .sort((a, b) => rank[a.outcome] - rank[b.outcome] || (b.doneAt ?? b.createdAt).localeCompare(a.doneAt ?? a.createdAt))
 }
