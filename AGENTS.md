@@ -20,3 +20,11 @@ Follow this for every change the maintainer asks for in a session, however small
 6. **Release to `main` only when the maintainer says so.** Then open a pull request from `dev` into `main` with `Closes #<issue>` for each issue it ships, and merge it: production deploys from `main`. Afterwards, fast-forward `dev` to `main` so both point at the same commit.
 
 Pull requests from outside contributors are different: `.github/workflows/route-prs.yml` checks every 15 minutes and moves them to a `pr/<number>` branch to be reviewed there, never merged into `dev` or `main` directly.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
