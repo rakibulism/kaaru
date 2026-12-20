@@ -1,13 +1,13 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import * as stylex from "@stylexjs/stylex"
 import { signIn } from "next-auth/react"
 import type { IconSvgElement } from "@hugeicons/react"
 import { DiscordIcon, GithubIcon, GitlabIcon, GoogleIcon, Linkedin01Icon, MicrosoftIcon, NewTwitterIcon, Facebook01Icon } from "@hugeicons/core-free-icons"
 
 import { OAUTH, OAUTH_NAME, type OAuthId } from "@/lib/oauth-providers"
-import { Button, Or } from "./form"
+import { Button } from "./form"
 
 const PHONE = "@media (max-width: 639px)"
 
@@ -32,21 +32,22 @@ export function oauthMessage(error?: string, provider?: string) {
 }
 
 /**
- * "Continue with …" for each sign-in service that's set up. One tap makes an account or signs in.
- * A few read in full; past two they sit in a grid of names under "or continue with".
+ * "Continue with …" for each sign-in service that's set up, first on the sign-in and sign-up pages:
+ * one tap makes an account or signs in. Up to three read in full; past that they sit in a grid of
+ * names. `lead` goes first in the same list (the passkey button on sign-in).
  */
-export function ProviderButtons({ next, providers }: { next: string; providers: OAuthId[] }) {
+export function ProviderButtons({ next, providers, lead }: { next: string; providers: OAuthId[]; lead?: ReactNode }) {
   const [busy, setBusy] = useState<OAuthId | null>(null)
   const shown = OAUTH.filter((p) => providers.includes(p))
-  if (!shown.length) return null
-  const grid = shown.length > 2
+  if (!shown.length && !lead) return null
+  const grid = shown.length > 3
   const go = (p: OAuthId) => {
     setBusy(p)
     signIn(p, { redirectTo: next }).catch(() => setBusy(null))
   }
   return (
-    <>
-      <Or>{grid ? "or continue with" : "or"}</Or>
+    <div {...stylex.props(st.list)}>
+      {lead}
       <div role="group" aria-label="Continue with another account" {...stylex.props(st.list, grid && st.grid)}>
         {shown.map((p) => (
           <Button
@@ -63,7 +64,7 @@ export function ProviderButtons({ next, providers }: { next: string; providers: 
           </Button>
         ))}
       </div>
-    </>
+    </div>
   )
 }
 
