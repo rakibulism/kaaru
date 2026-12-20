@@ -19,23 +19,22 @@ import { Sheet } from "./sheet"
 import { ThemeToggle } from "./theme-toggle"
 
 const PHONE = "@media (max-width: 639px)"
-// Below 840px the section links and "For agents" don't fit beside search and the icons, so they
+// Below 768px the section links and "For agents" don't fit beside search and the icons, so they
 // move into the menu sheet, as on phones.
-const SHEET_NAV = "@media (max-width: 839px)"
+const SHEET_NAV = "@media (max-width: 767px)"
 // Matches the width where the search pill becomes an icon (components/search.tsx).
 const COMPACT = "@media (max-width: 1039px)"
 
-// Every text link sits here on the left; the right side keeps icons and the one account action.
+// Looks aren't here: they're a way to browse the catalog, reached from its side rail, the home
+// search and the footer. Every text link sits here on the left; the right side keeps icons and the one account action.
 // "For agents" (the MCP server page and the files agents read) is a menu at the end of this row.
 const NAV = [
   { href: "/", label: "Components" },
-  { href: "/looks", label: "Looks" },
   { href: "/people", label: "People" },
 ]
 
-/** Which top-level section a path belongs to; category and variant pages are Components. */
+/** Which top-level section a path belongs to; category, variant and look pages are Components. */
 function sectionOf(pathname: string) {
-  if (pathname === "/looks" || pathname.startsWith("/looks/")) return "/looks"
   if (pathname === "/connect") return "/connect"
   if (pathname === "/people" || pathname.startsWith("/u/")) return "/people"
   return "/"
