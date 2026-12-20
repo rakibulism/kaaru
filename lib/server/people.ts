@@ -3,6 +3,7 @@ import "server-only"
 import { normalizeAvatar } from "@/lib/avatar"
 import type { Person } from "@/lib/people"
 import { all } from "./db"
+import { repoContributions, type Contribution } from "./github"
 
 /** Only what a public profile already shows. */
 const COLUMNS = "id, first_name, last_name, username, avatar, github_login, created_at"
@@ -57,4 +58,53 @@ export async function peopleByUsername(usernames: string[]): Promise<Person[]> {
 export async function allPeople(): Promise<(Person & { githubKey: string | null })[]> {
   const rows = await all<Row>(`SELECT ${COLUMNS} FROM users WHERE ${PUBLIC} ORDER BY created_at DESC`)
   return rows.map((r) => ({ ...toPerson(r), githubKey: r.github_login?.toLowerCase() ?? null }))
+}
+
+export type PersonStats = {
+  /** Merged pull requests plus requests that became part of Kaaru. */
+  done: number
+  prs: number
+  requests: number
+  waiting: number
+}
+
+const DONE = new Set(["built", "fixed", "merged", "added"])
+
+/** Everyone with a public profile and what they've done on GitHub, from one repo-wide read. */
+export async function peopleWithStats(): Promise<{ people: (Person & { stats: PersonStats })[]; githubDown: boolean }> {
+  const [people, items] = await Promise.all([allPeople(), repoContributions()])
+  const by = new Map<string, PersonStats>()
+  for (const c of items ?? []) {
+    const k = c.by.toLowerCase()
+    const s = by.get(k) ?? { done: 0, prs: 0, requests: 0, waiting: 0 }
+    if (DONE.has(c.outcome)) s.done++
+    if (c.outcome === "waiting") s.waiting++
+    if (c.kind === "submission") s.prs++
+    else s.requests++
+    by.set(k, s)
+  }
+  const empty: PersonStats = { done: 0, prs: 0, requests: 0, waiting: 0 }
+  return {
+    people: people.map(({ githubKey, ...p }) => ({ ...p, stats: (githubKey && by.get(githubKey)) || empty })),
+    githubDown: items === null,
+  }
+}
+
+/**
+ * Who a component is owed to, among people with public profiles: whoever's merged pull request
+ * added it, and whoever asked for its category in a request that was done.
+ */
+export async function creditsFor(variantId: string, categoryId: string): Promise<{ built: Person[]; asked: Person[] }> {
+  const items = await repoContributions()
+  if (!items?.length) return { built: [], asked: [] }
+  const logins = (pick: (c: Contribution) => boolean) => [...new Set(items.filter(pick).map((c) => c.by.toLowerCase()))]
+  const builtBy = logins((c) => c.outcome === "built" && c.variant === variantId)
+  const askedBy = logins((c) => c.kind === "request" && c.outcome === "added" && c.category === categoryId)
+  if (!builtBy.length && !askedBy.length) return { built: [], asked: [] }
+  const rows = await all<Row>(
+    `SELECT ${COLUMNS} FROM users WHERE ${PUBLIC} AND lower(github_login) IN (${[...builtBy, ...askedBy].map(() => "?").join(",")})`,
+    [...builtBy, ...askedBy],
+  )
+  const of = (list: string[]) => list.map((l) => rows.find((r) => r.github_login?.toLowerCase() === l)).filter((r): r is Row => !!r).map(toPerson)
+  return { built: of(builtBy), asked: of(askedBy) }
 }

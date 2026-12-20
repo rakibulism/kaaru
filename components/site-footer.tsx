@@ -17,6 +17,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
       { href: "/", label: "Components" },
       { href: "/looks", label: "Looks" },
       { href: "/connect", label: "MCP server" },
+      { href: "/people", label: "People" },
     ],
   },
   {
