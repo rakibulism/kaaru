@@ -19,4 +19,4 @@ Follow this for every change the maintainer asks for in a session, however small
 5. **Report back and stop.** Link the issue and the pull request, and say what was checked and what was not. Do not go on to `main`.
 6. **Release to `main` only when the maintainer says so.** Then open a pull request from `dev` into `main` with `Closes #<issue>` for each issue it ships, and merge it: production deploys from `main`. Afterwards, fast-forward `dev` to `main` so both point at the same commit.
 
-Pull requests from outside contributors are different: `.github/workflows/route-prs.yml` moves them to a `pr/<number>` branch to be reviewed there, never merged into `dev` or `main` directly.
+Pull requests from outside contributors are different: `.github/workflows/route-prs.yml` checks every 15 minutes and moves them to a `pr/<number>` branch to be reviewed there, never merged into `dev` or `main` directly.
