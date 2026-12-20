@@ -35,6 +35,8 @@ jobs:
 
               for (const pr of prs) {
                 if (insiders.has(pr.author_association)) continue
+                // Dependabot's updates already target dev and are reviewed there.
+                if (pr.user?.login === "dependabot[bot]") continue
                 const branch = `pr/${pr.number}`
 
                 // Make pr/<number> from the tip of dev, unless an earlier run already did.

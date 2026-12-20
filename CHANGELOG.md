@@ -34,6 +34,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Site
 
+### 2026-12-21
+
+- The footer links to Discussions and the security policy.
+
 ### 2026-12-20
 
 - Follow people. Public profiles have a Follow button and follower and following counts, each opening a list. The People page's Following view shows what the people you follow did last. Deleting an account removes its follows both ways.
