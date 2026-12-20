@@ -34,6 +34,10 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Site
 
+### 2026-12-20
+
+- Sign-in and sign-up ask one thing at a time. Each opens with the sign-in services (and Touch ID or Face ID on sign-in), then one field for your email or phone. After Continue, sign-up asks for your name and password, and sign-in for your password or an authenticator code, with the address shown and a way to change it.
+
 ### 2026-12-19
 
 - Public profiles show what someone's requests and pull requests led to: a shelf of the components they asked for, built or fixed, each with its live preview, above the requests and pull requests still waiting.

@@ -24,16 +24,17 @@ export function AuthFrame({ art, title, subtitle, children, foot }: { art?: Reac
   )
 }
 
-type FieldProps = InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | null; hint?: ReactNode; side?: ReactNode }
+type FieldProps = InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string | null; hint?: ReactNode; side?: ReactNode; quietLabel?: boolean }
 
 /** A labeled text field; its error sits under it and is read out with it. */
-export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field({ label, error, hint, side, type, ...rest }, ref) {
+export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field({ label, error, hint, side, type, quietLabel, ...rest }, ref) {
   const id = useId()
   const [shown, setShown] = useState(false)
   const password = type === "password"
   return (
     <div {...stylex.props(styles.field)}>
-      <div {...stylex.props(styles.labelRow)}>
+      {/* A lone field whose placeholder says what goes in keeps its label for screen readers only. */}
+      <div {...stylex.props(styles.labelRow, quietLabel && !side && styles.srOnly)}>
         <label htmlFor={id} {...stylex.props(styles.label)}>
           {label}
         </label>
@@ -118,6 +119,18 @@ export function Methods<T extends string>({ label, value, onChange, options }: {
           </button>
         )
       })}
+    </div>
+  )
+}
+
+/** The address typed on the first step, shown on the second with a way to change it. */
+export function Who({ value, onChange }: { value: string; onChange: () => void }) {
+  return (
+    <div {...stylex.props(styles.who)}>
+      <span {...stylex.props(styles.whoValue)}>{value}</span>
+      <button type="button" onClick={onChange} data-sound="link" {...stylex.props(styles.whoChange)}>
+        Change
+      </button>
     </div>
   )
 }
@@ -341,7 +354,56 @@ export const styles = stylex.create({
     ":focus-visible": focusRing,
   },
   phoneInput: { flex: 1 },
+  srOnly: { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" },
+  who: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+    minHeight: 44,
+    paddingInline: 14,
+    borderRadius: 12,
+    backgroundColor: "var(--k-fill)",
+    fontSize: 15,
+  },
+  whoValue: { minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  whoChange: {
+    flexShrink: 0,
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "var(--k-text)",
+    font: "inherit",
+    fontSize: 14,
+    textDecoration: "underline",
+    textDecorationColor: "var(--k-line-strong)",
+    textUnderlineOffset: 3,
+    cursor: "pointer",
+    ":focus-visible": focusRing,
+  },
+  textButton: {
+    alignSelf: "center",
+    padding: 0,
+    borderWidth: 0,
+    backgroundColor: "transparent",
+    color: "var(--k-muted)",
+    font: "inherit",
+    fontSize: 14,
+    textDecoration: { default: "none", ":hover": "underline" },
+    textUnderlineOffset: 3,
+    cursor: "pointer",
+    ":focus-visible": focusRing,
+  },
 })
+
+/** A small text button for the other way of doing a step ("Use an authenticator code instead"). */
+export function TextButton({ children, onClick }: { children: ReactNode; onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} data-sound="link" {...stylex.props(styles.textButton)}>
+      {children}
+    </button>
+  )
+}
 
 /** An inline text link in ink, for the line under a form. */
 export function TextLink({ href, children, small }: { href: string; children: ReactNode; small?: boolean }) {
