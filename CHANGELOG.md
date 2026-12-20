@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-21
 
+- Looks left the header; the catalog's side rail, the home search and the footer still lead to them. The header reads Components, People and For agents, and keeps them in the bar down to 768px.
 - A tidier top bar. Text links sit on the left, with MCP server folded into the For agents menu beside Components, Looks and People. The right side keeps three matching icons (GitHub, Saved with its count, theme), then Sign in as the one solid button, or your avatar.
 - The footer links to Discussions and the security policy.
 
