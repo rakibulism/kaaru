@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-21
 
+- A tidier top bar. Text links sit on the left, with MCP server folded into the For agents menu beside Components, Looks and People. The right side keeps three matching icons (GitHub, Saved with its count, theme), then Sign in as the one solid button, or your avatar.
 - The footer links to Discussions and the security policy.
 
 ### 2026-12-20

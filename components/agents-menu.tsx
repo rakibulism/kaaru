@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
+import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
@@ -8,11 +9,14 @@ import { ArrowDown01Icon, ArrowUpRight01Icon } from "@hugeicons/core-free-icons"
 
 const REDUCED = "@media (prefers-reduced-motion: reduce)"
 
-/** The two files agents read. Both open as raw text; the MCP setup page is a top-level link. */
+/** The two files agents read. Both open as raw text. */
 export const AGENT_FILES = [
   { href: "/llms.txt", label: "llms.txt", note: "The whole catalog as one text file." },
   { href: "/registry.json", label: "registry.json", note: "Props, tags and add commands, as JSON." },
 ] as const
+
+/** What the menu lists: the MCP setup page first, then the files. */
+const ITEMS = [{ href: "/connect", label: "MCP server", note: "Connect Claude, Cursor and other agents.", page: true }, ...AGENT_FILES.map((f) => ({ ...f, page: false }))]
 
 // Hover opens the menu for a mouse after a short pause, and leaving closes it after a longer one,
 // so passing over the button or slipping off the panel's edge doesn't flicker it.
@@ -20,10 +24,10 @@ const OPEN_DELAY = 80
 const CLOSE_DELAY = 200
 
 /**
- * "For agents" in the top bar: one button that opens a small menu with the two machine-readable
- * files, instead of two more links in the bar.
+ * "For agents" with the top bar's section links: one button that opens a small menu with the MCP
+ * server page and the two machine-readable files, instead of three more links in the bar.
  */
-export function AgentsMenu() {
+export function AgentsMenu({ current = false }: { current?: boolean }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const wrap = useRef<HTMLDivElement>(null)
@@ -120,7 +124,8 @@ export function AgentsMenu() {
           setOpen((o) => !o)
         }}
         data-hover-item=""
-        {...stylex.props(styles.trigger, open && styles.triggerOn)}
+        aria-current={current ? "page" : undefined}
+        {...stylex.props(styles.trigger, (open || current) && styles.triggerOn)}
       >
         For agents
         <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.8} {...stylex.props(styles.chevron, open && styles.chevronOpen)} />
@@ -128,15 +133,24 @@ export function AgentsMenu() {
 
       <div id={panelId} {...stylex.props(styles.panel, open && styles.panelOpen)}>
         <ul data-hover-group="" {...stylex.props(styles.list)}>
-          {AGENT_FILES.map((l) => (
+          {ITEMS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} data-agent-link data-hover-item="" onClick={() => setOpen(false)} {...stylex.props(styles.item)}>
-                <span {...stylex.props(styles.row)}>
-                  <span {...stylex.props(styles.label)}>{l.label}</span>
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.7} {...stylex.props(styles.arrow)} />
-                </span>
-                <span {...stylex.props(styles.note)}>{l.note}</span>
-              </a>
+              {l.page ? (
+                <Link href={l.href} data-agent-link data-hover-item="" onClick={() => setOpen(false)} {...stylex.props(styles.item)}>
+                  <span {...stylex.props(styles.row)}>
+                    <span {...stylex.props(styles.pageLabel)}>{l.label}</span>
+                  </span>
+                  <span {...stylex.props(styles.note)}>{l.note}</span>
+                </Link>
+              ) : (
+                <a href={l.href} data-agent-link data-hover-item="" onClick={() => setOpen(false)} {...stylex.props(styles.item)}>
+                  <span {...stylex.props(styles.row)}>
+                    <span {...stylex.props(styles.label)}>{l.label}</span>
+                    <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.7} {...stylex.props(styles.arrow)} />
+                  </span>
+                  <span {...stylex.props(styles.note)}>{l.note}</span>
+                </a>
+              )}
             </li>
           ))}
         </ul>
@@ -146,7 +160,7 @@ export function AgentsMenu() {
 }
 
 const styles = stylex.create({
-  wrap: { position: "relative", marginRight: 4 },
+  wrap: { position: "relative" },
   trigger: {
     display: "inline-flex",
     alignItems: "center",
@@ -179,7 +193,7 @@ const styles = stylex.create({
   panel: {
     position: "absolute",
     top: "calc(100% + 12px)",
-    right: 0,
+    left: 0,
     zIndex: 30,
     width: 300,
     padding: 6,
@@ -223,6 +237,7 @@ const styles = stylex.create({
   },
   row: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 },
   label: { fontFamily: "var(--font-mono), ui-monospace, monospace", fontSize: 13, lineHeight: "20px" },
+  pageLabel: { fontSize: 14, fontWeight: 500, lineHeight: "20px" },
   arrow: { flexShrink: 0, color: "var(--k-faint)" },
   note: { fontSize: 13, lineHeight: "18px", color: "var(--k-muted)" },
 })

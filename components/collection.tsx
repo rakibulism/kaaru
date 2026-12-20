@@ -233,12 +233,12 @@ export function Collection() {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-label={`Your collection, ${ids.length} saved`}
+        data-tip="Saved"
         data-hover-item=""
         {...stylex.props(styles.button)}
       >
-        <HugeiconsIcon icon={Bookmark01Icon} size={17} strokeWidth={1.6} />
-        <span {...stylex.props(styles.buttonLabel)}>Saved</span>
-        {ids.length ? <span {...stylex.props(styles.count)}>{ids.length}</span> : null}
+        <HugeiconsIcon icon={Bookmark01Icon} size={18} strokeWidth={1.6} />
+        {ids.length ? <span aria-hidden {...stylex.props(styles.count)}>{ids.length > 99 ? "99+" : ids.length}</span> : null}
       </button>
 
       <Sheet open={open} onClose={() => setOpen(false)} title="Your collection" contentScrolls={ids.length > 0}>
@@ -470,12 +470,15 @@ export function Collection() {
 const mono = "var(--font-mono), ui-monospace, monospace"
 
 const styles = stylex.create({
+  // An icon button like the theme switch and GitHub beside it; the count rides on its corner.
   button: {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: 6,
+    position: "relative",
+    display: "inline-grid",
+    placeItems: "center",
+    flexShrink: 0,
+    width: 36,
     height: 36,
-    paddingInline: { default: 12, [PHONE]: 9 },
+    padding: 0,
     borderWidth: 0,
     borderRadius: 999,
     // No hover fill of its own: the flying highlight (components/flying-hover.tsx) is the hover.
@@ -487,17 +490,23 @@ const styles = stylex.create({
     cursor: "pointer",
     whiteSpace: "nowrap",
   },
-  buttonLabel: { display: { default: "inline", [PHONE]: "none" } },
   count: {
-    minWidth: 20,
-    height: 20,
-    paddingInline: 6,
+    position: "absolute",
+    top: 2,
+    left: 20,
+    minWidth: 16,
+    height: 16,
+    paddingInline: 4,
     display: "inline-grid",
     placeItems: "center",
     borderRadius: 999,
-    backgroundColor: "var(--k-tint)",
-    fontSize: 12,
-    fontWeight: 500,
+    // A ring of the bar's own color keeps the badge off the icon's outline.
+    outline: "2px solid var(--k-canvas)",
+    backgroundColor: "var(--k-text)",
+    color: "var(--k-canvas)",
+    fontSize: 10,
+    lineHeight: 1,
+    fontWeight: 600,
     fontVariantNumeric: "tabular-nums",
   },
   empty: { display: "flex", flexDirection: "column", gap: 6, paddingInline: 8, paddingBlock: 16 },
