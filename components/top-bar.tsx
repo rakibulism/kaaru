@@ -19,9 +19,9 @@ import { Sheet } from "./sheet"
 import { ThemeToggle } from "./theme-toggle"
 
 const PHONE = "@media (max-width: 639px)"
-// Below 768px the four section links and "For agents" don't fit beside search, Saved and the
+// Below 960px the four section links and "For agents" don't fit beside search, Saved and the
 // theme switch, so they move into the menu sheet, as on phones.
-const SHEET_NAV = "@media (max-width: 767px)"
+const SHEET_NAV = "@media (max-width: 959px)"
 // Matches the width where the search pill becomes an icon (components/search.tsx).
 const COMPACT = "@media (max-width: 1039px)"
 
