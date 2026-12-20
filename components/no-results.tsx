@@ -5,9 +5,10 @@ import { track } from "@/lib/account"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon, GithubIcon } from "@hugeicons/core-free-icons"
 
+import { REPO } from "@/lib/repo"
+
 import { GlassArt } from "./glass-art"
 
-const REPO = "https://github.com/rakibulism/kaaru"
 /** How to send a component in, for people who'd rather build it than wait. */
 export const CONTRIBUTE = `${REPO}/blob/main/CONTRIBUTING.md#send-in-a-component`
 

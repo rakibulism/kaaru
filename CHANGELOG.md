@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-20
 
+- Kaaru says it's open source. A GitHub link sits in the top bar (in the menu on phones), and every page ends with a footer that links the repo with its star count, how to contribute, asking for a component and reporting a bug.
 - Sign-in and sign-up ask one thing at a time. Each opens with the sign-in services (and Touch ID or Face ID on sign-in), then one field for your email or phone. After Continue, sign-up asks for your name and password, and sign-in for your password or an authenticator code, with the address shown and a way to change it.
 
 ### 2026-12-19
