@@ -136,16 +136,17 @@ export function AccountMenu() {
 
 const styles = stylex.create({
   placeholder: { width: 36, height: 36, flexShrink: 0 },
+  // The one solid control on the right: the action a signed-out visitor is here to take.
   signIn: {
     display: "inline-flex",
     alignItems: "center",
-    gap: 6,
-    height: 36,
-    paddingInline: { default: 13, [PHONE]: 0 },
-    width: { default: "auto", [PHONE]: 36 },
     justifyContent: "center",
+    height: 36,
+    paddingInline: { default: 16, [PHONE]: 0 },
+    width: { default: "auto", [PHONE]: 36 },
     borderRadius: 999,
-    color: "var(--k-text)",
+    backgroundColor: { default: "var(--k-text)", [PHONE]: "transparent" },
+    color: { default: "var(--k-canvas)", [PHONE]: "var(--k-text)" },
     fontSize: 14,
     fontWeight: 500,
     textDecoration: "none",
