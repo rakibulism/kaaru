@@ -5,9 +5,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Menu01Icon } from "@hugeicons/core-free-icons"
+import { GithubIcon, Menu01Icon } from "@hugeicons/core-free-icons"
 
 import { setDockSlot, useDocked } from "@/lib/hero-dock"
+import { REPO } from "@/lib/repo"
 
 import { AccountMenu } from "./account/account-menu"
 import { AGENT_FILES, AgentsMenu } from "./agents-menu"
@@ -107,6 +108,19 @@ export function TopBar({ section }: Props = {}) {
         <div {...stylex.props(styles.agents, docked && styles.agentsDocked)}>
           <AgentsMenu />
         </div>
+        {/* Kaaru is open source: the code is one click away. In the menu sheet below 768px. */}
+        <a
+          href={REPO}
+          rel="noopener"
+          target="_blank"
+          data-hover-item=""
+          data-sound="link"
+          aria-label="Kaaru on GitHub"
+          data-tip=""
+          {...stylex.props(styles.iconLink, docked && styles.iconLinkDocked)}
+        >
+          <HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.6} />
+        </a>
         <Collection />
         <ThemeToggle />
         <AccountMenu />
@@ -136,6 +150,10 @@ export function TopBar({ section }: Props = {}) {
               {n.label}
             </Link>
           ))}
+          <a href={REPO} rel="noopener" target="_blank" data-hover-item="" {...stylex.props(styles.sheetLink, styles.sheetIconLink)}>
+            <HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.6} />
+            Code on GitHub
+          </a>
           <p {...stylex.props(styles.sheetLabel)}>For agents</p>
           {AGENT_FILES.map((f) => (
             <a key={f.href} href={f.href} data-hover-item="" {...stylex.props(styles.sheetLink, styles.mono)}>
@@ -234,6 +252,18 @@ const styles = stylex.create({
   // Hugs its controls (justifySelf), so its box doesn't stretch across the empty bar.
   right: { display: "flex", alignItems: "center", justifyContent: "flex-end", justifySelf: "end", gap: 4, minWidth: 0 },
   agents: { display: { default: "flex", [SHEET_NAV]: "none" }, alignItems: "center" },
+  iconLink: {
+    display: { default: "inline-grid", [SHEET_NAV]: "none" },
+    placeItems: "center",
+    flexShrink: 0,
+    width: 36,
+    height: 36,
+    borderRadius: 999,
+    color: "var(--k-text)",
+    textDecoration: "none",
+  },
+  iconLinkDocked: { display: { default: "inline-grid", [COMPACT]: "none" } },
+  sheetIconLink: { gap: 10 },
   menuButton: {
     display: { default: "none", [SHEET_NAV]: "inline-grid" },
     placeItems: "center",

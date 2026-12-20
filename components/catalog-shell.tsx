@@ -6,6 +6,7 @@ import { Toaster } from "./toast"
 import { ConfirmHost } from "./confirm"
 import { AccountSync } from "./account/account-sync"
 import { NotifyPrompt } from "./notify-prompt"
+import { SiteFooter } from "./site-footer"
 import { Sounds } from "./sounds"
 import { TopBar } from "./top-bar"
 
@@ -17,12 +18,13 @@ type Props = {
   section?: string | null
 }
 
-/** The page frame every catalog page shares: top bar, main column, toasts and the flying hover. */
+/** The page frame every catalog page shares: top bar, main column, footer, toasts and the flying hover. */
 export function CatalogShell({ children, section }: Props) {
   return (
     <div {...stylex.props(styles.shell)}>
       <TopBar section={section} />
       <main {...stylex.props(styles.main)}>{children}</main>
+      <SiteFooter />
       <Toaster />
       <ConfirmHost />
       <Tooltips />
