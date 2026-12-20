@@ -7,6 +7,7 @@ import { ArrowLeft01Icon } from "@hugeicons/core-free-icons"
 
 import { CodeBlock } from "@/components/code-block"
 import { CopyButton } from "@/components/copy-button"
+import { Credits } from "@/components/credits"
 import { SaveButton } from "@/components/save-button"
 import { PageHead } from "@/components/page-head"
 import { VariantTile, type TileContext } from "@/components/variant-tile"
@@ -175,6 +176,8 @@ export default async function VariantPage({ params }: Params) {
               <dd {...stylex.props(styles.dd, styles.mono)}>{variant.dependencies.join(" ")}</dd>
             </dl>
           </section>
+
+          <Credits id={variant.id} />
         </aside>
       </div>
 

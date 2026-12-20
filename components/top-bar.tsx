@@ -19,7 +19,7 @@ import { Sheet } from "./sheet"
 import { ThemeToggle } from "./theme-toggle"
 
 const PHONE = "@media (max-width: 639px)"
-// Below 768px the three section links and "For agents" don't fit beside search, Saved and the
+// Below 768px the four section links and "For agents" don't fit beside search, Saved and the
 // theme switch, so they move into the menu sheet, as on phones.
 const SHEET_NAV = "@media (max-width: 767px)"
 // Matches the width where the search pill becomes an icon (components/search.tsx).
@@ -31,12 +31,14 @@ const NAV = [
   { href: "/", label: "Components" },
   { href: "/looks", label: "Looks" },
   { href: "/connect", label: "MCP server" },
+  { href: "/people", label: "People" },
 ]
 
 /** Which top-level section a path belongs to; category and variant pages are Components. */
 function sectionOf(pathname: string) {
   if (pathname === "/looks" || pathname.startsWith("/looks/")) return "/looks"
   if (pathname === "/connect") return "/connect"
+  if (pathname === "/people" || pathname.startsWith("/u/")) return "/people"
   return "/"
 }
 

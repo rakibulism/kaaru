@@ -28,6 +28,8 @@ export type Contribution = {
   /** The catalog page it led to: a category for a request, a variant for a pull request. */
   category: string | null
   variant: string | null
+  /** The GitHub username of whoever opened it. */
+  by: string
 }
 
 const key = (s: string) =>
@@ -130,6 +132,30 @@ export async function contributions(login: string): Promise<Contribution[] | nul
   }
 }
 
+/**
+ * Every request and pull request anyone opened on the repo, for the people page and the credits on
+ * component pages. One list for the whole site, cached for ten minutes.
+ */
+export async function repoContributions(): Promise<Contribution[] | null> {
+  const headers = ghHeaders()
+  try {
+    const items: Issue[] = []
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100&sort=created&page=${page}`, {
+        headers,
+        next: { revalidate: 600, tags: ["gh-repo"] },
+      })
+      if (!r.ok) return items.length ? finish(items, headers) : null
+      const batch = (await r.json()) as Issue[]
+      items.push(...batch)
+      if (batch.length < 100) break
+    }
+    return await finish(items, headers)
+  } catch {
+    return null
+  }
+}
+
 type Issue = {
   number: number
   title: string
@@ -140,6 +166,7 @@ type Issue = {
   closed_at: string | null
   labels?: { name?: string }[]
   pull_request?: { merged_at: string | null }
+  user?: { login?: string } | null
 }
 
 const MAX_PAGES = 20
@@ -154,7 +181,7 @@ async function inBatches<T, R>(list: T[], fn: (x: T) => Promise<R>) {
 
 async function finish(items: Issue[], headers: Headers): Promise<Contribution[]> {
   const out = await inBatches(items, async (i): Promise<Contribution | null> => {
-    const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at }
+    const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at, by: i.user?.login ?? "" }
     if (i.pull_request) {
       const merged = i.pull_request.merged_at
       if (!merged) {
