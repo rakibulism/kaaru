@@ -3,7 +3,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { GithubIcon } from "@hugeicons/core-free-icons"
 
-import { CONTRIBUTING, REPO, REPO_NAME, REPORT_BUG, REQUEST_COMPONENT } from "@/lib/repo"
+import { CONTRIBUTING, DISCUSSIONS, REPO, REPO_NAME, REPORT_BUG, REQUEST_COMPONENT, SECURITY } from "@/lib/repo"
 import { repoStars } from "@/lib/server/github"
 
 const PHONE = "@media (max-width: 639px)"
@@ -25,6 +25,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     items: [
       { href: REPO, label: "Code on GitHub", out: true },
       { href: CONTRIBUTING, label: "How to contribute", out: true },
+      { href: DISCUSSIONS, label: "Discussions", out: true },
       { href: REQUEST_COMPONENT, label: "Ask for a component", out: true },
       { href: REPORT_BUG, label: "Report a bug", out: true },
     ],
@@ -34,6 +35,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
     items: [
       { href: "/privacy-policy", label: "Privacy" },
       { href: "/terms-of-services", label: "Terms" },
+      { href: SECURITY, label: "Security", out: true },
     ],
   },
 ]

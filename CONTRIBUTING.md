@@ -50,6 +50,11 @@ A submission is a pull request that adds a variant (a new look for an existing p
 
 `main` (the live site) and `dev` (the next release) are protected: only the maintainer updates them. Each pull request from a fork gets its own `pr/<number>` branch, copied from `dev`. Once it's reviewed and merged there, the maintainer brings it into `dev`, and it reaches the site with the next release.
 
+## Questions, ideas and security
+
+- Questions, ideas and things you built with Kaaru go in [Discussions](https://github.com/rakibulism/kaaru/discussions).
+- Found a vulnerability? Don't open an issue. Follow the [security policy](SECURITY.md) and report it privately.
+
 ## License
 
 Kaaru is Apache-2.0. By sending a pull request you agree that your contribution is shared under the same license, and that it's yours to share: no code, drawings or data copied from someone else's product.
