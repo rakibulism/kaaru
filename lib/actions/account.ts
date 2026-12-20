@@ -231,13 +231,14 @@ export async function unlink(provider: OAuthId): Promise<Result> {
   return { ok: true }
 }
 
-/** Deletes the account and everything with it: passkeys, activity, saved parts. */
+/** Deletes the account and everything with it: passkeys, activity, follows both ways, saved parts. */
 export async function deleteAccount(): Promise<Result> {
   const u = await me()
   if (!u) return SIGN_IN_FIRST
   await run("DELETE FROM passkeys WHERE user_id = ?", [u.id])
   await run("DELETE FROM identities WHERE user_id = ?", [u.id])
   await run("DELETE FROM activity WHERE user_id = ?", [u.id])
+  await run("DELETE FROM follows WHERE follower_id = ? OR followee_id = ?", [u.id, u.id])
   await run("UPDATE push_subscriptions SET user_id = NULL WHERE user_id = ?", [u.id])
   await run("DELETE FROM users WHERE id = ?", [u.id])
   return { ok: true }

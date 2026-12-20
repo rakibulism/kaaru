@@ -7,7 +7,7 @@ import { repoContributions, type Contribution } from "./github"
 
 /** Only what a public profile already shows. */
 const COLUMNS = "id, first_name, last_name, username, avatar, github_login, created_at"
-type Row = { id: string; first_name: string; last_name: string; username: string; avatar: string | null; github_login: string | null; created_at: number }
+export type Row = { id: string; first_name: string; last_name: string; username: string; avatar: string | null; github_login: string | null; created_at: number }
 
 const parse = (s: string | null) => {
   try {
