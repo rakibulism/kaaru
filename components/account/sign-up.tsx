@@ -70,7 +70,7 @@ export function SignUp({ next: rawNext, providers, art }: { next?: string; provi
     <AuthFrame
       art={art}
       title="Make a Kaaru account"
-      subtitle="Save parts into folders, keep your settings, and pick up on any device. Add your fingerprint, face or an authenticator later."
+      subtitle="Save parts and pick up on any device."
       foot={
         <>
           Have an account? <TextLink href={`/sign-in${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>Sign in</TextLink>
