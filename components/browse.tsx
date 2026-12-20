@@ -6,6 +6,7 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
 import { track } from "@/lib/account"
+import { usePeople } from "@/lib/use-people"
 import { IMAGE, isImage, matchesColor, SWATCHES } from "@/lib/colors"
 import { onModelProgress, partName, readVisual, setPartTitles, type Named, type Reading } from "@/lib/visual-search"
 import { singular } from "@/lib/visual-shared.mjs"
@@ -13,6 +14,7 @@ import { ColumnToggle, FilterPills, FilterSelect, type Option, type OptionGroup 
 import { HeroSearch, type ImageRead } from "./hero-search"
 import { NoResults, RequestCard, requestHref } from "./no-results"
 import { PageHead } from "./page-head"
+import { PersonRow } from "./person-row"
 import { RailLayout } from "./rail-layout"
 
 export type BrowseItem = {
@@ -283,6 +285,8 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
     return list
   }, [items, eff, likeness])
   // Looks whose name holds every word of the search; none while the search is empty.
+  // Home searches people too: anyone with a public profile whose name or username matches.
+  const people = usePeople(hero && state.q !== ALL ? state.q : "")
   const lookHits = useMemo(
     () => (state.q === ALL ? [] : lookCards.filter((l) => words(state.q).every((w) => l.text.includes(w)))),
     [lookCards, state.q],
@@ -449,7 +453,23 @@ export function Browse({ title, subtitle, eyebrow, rail, items, facets: pageFace
           </section>
         ) : null}
 
-        {shown.length === 0 ? (
+        {people.length > 0 ? (
+          <section aria-labelledby="people-hits" {...stylex.props(styles.section)}>
+            <h2 id="people-hits" {...stylex.props(styles.sectionTitle)}>
+              People
+              <span {...stylex.props(styles.sectionCount)}>{people.length}</span>
+            </h2>
+            <ul {...stylex.props(styles.people)}>
+              {people.map((p) => (
+                <li key={p.username} {...stylex.props(styles.cell)}>
+                  <PersonRow person={p} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
+        {shown.length === 0 && people.length > 0 ? null : shown.length === 0 ? (
           <NoResults
             query={state.q === ALL ? "" : state.q}
             vocabulary={vocabulary}
@@ -716,6 +736,14 @@ const styles = stylex.create({
     fontSize: 18,
     fontWeight: 500,
     letterSpacing: "-0.01em",
+  },
+  people: {
+    listStyle: "none",
+    margin: 0,
+    padding: 0,
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))",
+    gap: 16,
   },
   sectionCount: { fontSize: 13, fontWeight: 400, color: "var(--k-faint)", fontVariantNumeric: "tabular-nums" },
   // Solid, beside the count it changes: easy to find, and pinned with the row as the grid scrolls.
