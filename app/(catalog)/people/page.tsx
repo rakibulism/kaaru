@@ -5,7 +5,11 @@ import * as stylex from "@stylexjs/stylex"
 import { PageHead } from "@/components/page-head"
 import { PersonRow } from "@/components/person-row"
 import { joinedDate } from "@/lib/joined"
+import type { Person } from "@/lib/people"
+import { followingOf } from "@/lib/server/follows"
+import { repoContributions, type Contribution } from "@/lib/server/github"
 import { peopleWithStats, type PersonStats } from "@/lib/server/people"
+import { currentUser } from "@/lib/server/session"
 
 export const metadata: Metadata = {
   title: "People",
@@ -17,6 +21,7 @@ const PAGE = 30
 const SORTS = [
   { id: "active", label: "Most active" },
   { id: "new", label: "Newest" },
+  { id: "following", label: "Following" },
 ] as const
 type Sort = (typeof SORTS)[number]["id"]
 
@@ -43,10 +48,37 @@ const href = (sort: Sort, page = 1) => {
   return s ? `/people?${s}` : "/people"
 }
 
+const SAID: Record<Contribution["outcome"], string> = {
+  built: "Built",
+  fixed: "Fixed",
+  merged: "Merged",
+  added: "Asked for, now in Kaaru",
+  waiting: "Waiting",
+  "not-planned": "Not planned",
+  closed: "Closed",
+}
+const shortDate = (t: string) => new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(t))
+
+/** The people you follow, most recently active first, each with the latest thing they did. */
+async function followingFeed(userId: string) {
+  const [people, items] = await Promise.all([followingOf(userId), repoContributions()])
+  const latest = new Map<string, Contribution>()
+  for (const c of items ?? []) {
+    const k = c.by.toLowerCase()
+    const at = c.doneAt ?? c.createdAt
+    const had = latest.get(k)
+    if (!had || at > (had.doneAt ?? had.createdAt)) latest.set(k, c)
+  }
+  return people
+    .map(({ githubKey, ...p }) => ({ person: p as Person, last: githubKey ? latest.get(githubKey) ?? null : null }))
+    .sort((a, b) => (b.last ? (b.last.doneAt ?? b.last.createdAt) : "").localeCompare(a.last ? (a.last.doneAt ?? a.last.createdAt) : ""))
+}
+
 export default async function PeoplePage({ searchParams }: Search) {
   const q = await searchParams
   const sort: Sort = SORTS.find((s) => s.id === q.sort)?.id ?? "active"
-  const { people, githubDown } = await peopleWithStats()
+  const [{ people, githubDown }, me] = await Promise.all([peopleWithStats(), currentUser()])
+  if (sort === "following") return <Following me={me?.id ?? null} total={people.length} />
   const score = (s: PersonStats) => s.done * 3 + s.prs + s.requests
   const list =
     sort === "new"
@@ -69,7 +101,7 @@ export default async function PeoplePage({ searchParams }: Search) {
         side={
           people.length > 1 ? (
             <nav aria-label="Sort people" {...stylex.props(st.sorts)}>
-              {SORTS.map((s) => (
+              {SORTS.filter((s) => s.id !== "following" || me).map((s) => (
                 <Link key={s.id} href={href(s.id)} aria-current={s.id === sort ? "page" : undefined} {...stylex.props(st.sort, s.id === sort && st.sortOn)}>
                   {s.label}
                 </Link>
@@ -116,6 +148,57 @@ export default async function PeoplePage({ searchParams }: Search) {
         </Link>
         , and link GitHub to show what you&apos;ve built and asked for.
       </p>
+    </>
+  )
+}
+
+async function Following({ me, total }: { me: string | null; total: number }) {
+  const feed = me ? await followingFeed(me) : []
+  const head = (
+    <PageHead
+      title="People"
+      subtitle={
+        !me
+          ? "Sign in to follow people and see what they've been building."
+          : feed.length
+            ? feed.length === 1
+              ? "What the person you follow did last on Kaaru."
+              : `What the ${n(feed.length)} people you follow did last on Kaaru.`
+            : "You don't follow anyone yet. Open someone's profile and press Follow."
+      }
+      side={
+        <nav aria-label="Sort people" {...stylex.props(st.sorts)}>
+          {SORTS.filter((s) => s.id !== "following" || me).map((s) => (
+            <Link key={s.id} href={href(s.id)} aria-current={s.id === "following" ? "page" : undefined} {...stylex.props(st.sort, s.id === "following" && st.sortOn)}>
+              {s.label}
+            </Link>
+          ))}
+        </nav>
+      }
+    />
+  )
+  return (
+    <>
+      {head}
+      {!me ? (
+        <p {...stylex.props(st.invite)}>
+          <Link href="/sign-in?next=%2Fpeople%3Fsort%3Dfollowing" {...stylex.props(st.inline)}>
+            Sign in
+          </Link>{" "}
+          to see the people you follow{total ? `, or browse all ${n(total)} on the People page` : ""}.
+        </p>
+      ) : feed.length ? (
+        <ul {...stylex.props(st.grid)}>
+          {feed.map(({ person, last }) => (
+            <li key={person.username} {...stylex.props(st.cell)}>
+              <PersonRow
+                person={person}
+                note={last ? `${SAID[last.outcome]}: ${last.title.replace(/^component request:\s*/i, "")} · ${shortDate(last.doneAt ?? last.createdAt)}` : `@${person.username} · Nothing on GitHub yet`}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </>
   )
 }

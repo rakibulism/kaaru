@@ -36,6 +36,7 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ### 2026-12-20
 
+- Follow people. Public profiles have a Follow button and follower and following counts, each opening a list. The People page's Following view shows what the people you follow did last. Deleting an account removes its follows both ways.
 - New People page, linked in the top bar and footer: everyone with a public profile, sorted by what they've put into Kaaru or by newest, with what each did. Component pages now credit the people who built them or asked for them.
 - Search finds people. Type a name or username, in ⌘K or the home search, and anyone with a public profile who matches shows up and opens their profile.
 - Kaaru says it's open source. A GitHub link sits in the top bar (in the menu on phones), and every page ends with a footer that links the repo with its star count, how to contribute, asking for a component and reporting a bug.

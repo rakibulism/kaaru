@@ -79,3 +79,13 @@ CREATE TABLE IF NOT EXISTS announcements (
   url TEXT NOT NULL,
   created_at INTEGER NOT NULL
 );
+
+-- Who follows whom. Both sides go when either account is deleted.
+CREATE TABLE IF NOT EXISTS follows (
+  follower_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  followee_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (follower_id, followee_id),
+  CHECK (follower_id <> followee_id)
+);
+CREATE INDEX IF NOT EXISTS follows_followee ON follows(followee_id, created_at DESC);
