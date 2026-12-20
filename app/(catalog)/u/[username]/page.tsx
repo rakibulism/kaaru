@@ -5,7 +5,9 @@ import { PublicProfile } from "@/components/account/public-profile"
 import { normalizeAvatar } from "@/lib/avatar"
 import { FILTERS, TABS } from "@/lib/contributions"
 import { one } from "@/lib/server/db"
+import { followCounts, isFollowing } from "@/lib/server/follows"
 import { contributions } from "@/lib/server/github"
+import { currentUser } from "@/lib/server/session"
 import type { UserRow } from "@/lib/server/users"
 
 type Params = { params: Promise<{ username: string }> }
@@ -26,7 +28,8 @@ export default async function ProfilePage({ params, searchParams }: Params & Sea
   const u = await profile((await params).username)
   // Private and missing look the same, so a private profile's existence doesn't leak.
   if (!u) notFound()
-  const items = u.github_login ? await contributions(u.github_login) : []
+  const [items, counts, viewer] = await Promise.all([u.github_login ? contributions(u.github_login) : [], followCounts(u.id), currentUser()])
+  const follows = viewer && viewer.id !== u.id ? await isFollowing(viewer.id, u.id) : false
   const q = await searchParams
   const tab = TABS.find((t) => t === q.tab) ?? null
   const show = FILTERS.find((f) => f === q.show) ?? null
@@ -38,6 +41,7 @@ export default async function ProfilePage({ params, searchParams }: Params & Sea
       joined={u.created_at}
       github={u.github_login}
       items={items}
+      follow={{ ...counts, viewer: !viewer ? "anon" : viewer.id === u.id ? "self" : "other", viewerFollows: follows }}
       tab={tab}
       show={show}
     />

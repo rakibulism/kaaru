@@ -28,6 +28,8 @@ export type Contribution = {
   /** The catalog page it led to: a category for a request, a variant for a pull request. */
   category: string | null
   variant: string | null
+  /** The GitHub username of whoever opened it. */
+  by: string
 }
 
 const key = (s: string) =>
@@ -50,6 +52,27 @@ function categoryOf(i: { title: string; labels?: { name?: string }[] }) {
 }
 
 type Headers = Record<string, string>
+
+/** GitHub API headers, with the OAuth app's id and secret for the higher rate limit when set. */
+function ghHeaders(): Headers {
+  const headers: Headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kaaru-catalog" }
+  const id = process.env.GITHUB_CLIENT_ID
+  const secret = process.env.GITHUB_CLIENT_SECRET
+  if (id && secret) headers.Authorization = `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`
+  return headers
+}
+
+/** How many people starred the repo, cached for an hour; null when GitHub doesn't answer. */
+export async function repoStars(): Promise<number | null> {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}`, { headers: ghHeaders(), next: { revalidate: 3600 } })
+    if (!r.ok) return null
+    const j = (await r.json()) as { stargazers_count?: number }
+    return typeof j.stargazers_count === "number" ? j.stargazers_count : null
+  } catch {
+    return null
+  }
+}
 
 /**
  * What a merged pull request did to the catalog, from the files it changed: a new
@@ -88,10 +111,7 @@ const isRequest = (i: { title: string; labels?: { name?: string }[] }) =>
  * Uses the OAuth app's id and secret for the higher rate limit; cached for two minutes.
  */
 export async function contributions(login: string): Promise<Contribution[] | null> {
-  const headers: Headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "kaaru-catalog" }
-  const id = process.env.GITHUB_CLIENT_ID
-  const secret = process.env.GITHUB_CLIENT_SECRET
-  if (id && secret) headers.Authorization = `Basic ${Buffer.from(`${id}:${secret}`).toString("base64")}`
+  const headers = ghHeaders()
   try {
     // GitHub pages at 100. Read pages until one comes back short, up to MAX_PAGES (2,000 items).
     const items: Issue[] = []
@@ -101,6 +121,30 @@ export async function contributions(login: string): Promise<Contribution[] | nul
         next: { revalidate: 120, tags: [`gh-${login.toLowerCase()}`] },
       })
       // A later page failing still shows what came before it.
+      if (!r.ok) return items.length ? finish(items, headers) : null
+      const batch = (await r.json()) as Issue[]
+      items.push(...batch)
+      if (batch.length < 100) break
+    }
+    return await finish(items, headers)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Every request and pull request anyone opened on the repo, for the people page and the credits on
+ * component pages. One list for the whole site, cached for ten minutes.
+ */
+export async function repoContributions(): Promise<Contribution[] | null> {
+  const headers = ghHeaders()
+  try {
+    const items: Issue[] = []
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/issues?state=all&per_page=100&sort=created&page=${page}`, {
+        headers,
+        next: { revalidate: 600, tags: ["gh-repo"] },
+      })
       if (!r.ok) return items.length ? finish(items, headers) : null
       const batch = (await r.json()) as Issue[]
       items.push(...batch)
@@ -122,6 +166,7 @@ type Issue = {
   closed_at: string | null
   labels?: { name?: string }[]
   pull_request?: { merged_at: string | null }
+  user?: { login?: string } | null
 }
 
 const MAX_PAGES = 20
@@ -136,7 +181,7 @@ async function inBatches<T, R>(list: T[], fn: (x: T) => Promise<R>) {
 
 async function finish(items: Issue[], headers: Headers): Promise<Contribution[]> {
   const out = await inBatches(items, async (i): Promise<Contribution | null> => {
-    const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at }
+    const base = { number: i.number, title: i.title, url: i.html_url, createdAt: i.created_at, by: i.user?.login ?? "" }
     if (i.pull_request) {
       const merged = i.pull_request.merged_at
       if (!merged) {

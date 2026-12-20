@@ -1,54 +1,64 @@
 # Moves every outside pull request off `main` and `dev` onto its own branch, `pr/<number>`,
 # copied from `dev`. The maintainer reviews and merges it there, then brings it into `dev`.
 #
-# Safe on a public repo: it runs on pull_request_target but never checks out or runs the
-# contributor's code. It only calls the GitHub API.
+# Runs on a timer instead of on each pull request: GitHub blocks `pull_request_target` on
+# public repositories by default, and a plain `pull_request` run from a fork can't retarget.
+# It never checks out or runs anyone's code. It only calls the GitHub API.
 name: Route pull requests
 
 on:
-  pull_request_target:
-    types: [opened, reopened, edited]
-    branches: [main, dev]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
 
 permissions:
   contents: write
   pull-requests: write
 
 concurrency:
-  group: route-pr-${{ github.event.pull_request.number }}
+  group: route-prs
   cancel-in-progress: false
 
 jobs:
   route:
-    # The repo's own people merge straight into dev as before.
-    if: ${{ !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association) }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/github-script@v7
         with:
           script: |
-            const pr = context.payload.pull_request
             const { owner, repo } = context.repo
-            const from = pr.base.ref
-            const branch = `pr/${pr.number}`
+            // The repo's own people merge straight into dev as before.
+            const insiders = new Set(["OWNER", "MEMBER", "COLLABORATOR"])
 
-            // Make pr/<number> from the tip of dev, unless an earlier run already did.
-            const dev = await github.rest.repos.getBranch({ owner, repo, branch: "dev" })
-            try {
-              await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: dev.data.commit.sha })
-            } catch (e) {
-              if (e.status !== 422) throw e
+            for (const from of ["main", "dev"]) {
+              const prs = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", base: from, per_page: 100 })
+
+              for (const pr of prs) {
+                if (insiders.has(pr.author_association)) continue
+                // Dependabot's updates already target dev and are reviewed there.
+                if (pr.user?.login === "dependabot[bot]") continue
+                const branch = `pr/${pr.number}`
+
+                // Make pr/<number> from the tip of dev, unless an earlier run already did.
+                const dev = await github.rest.repos.getBranch({ owner, repo, branch: "dev" })
+                try {
+                  await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: dev.data.commit.sha })
+                } catch (e) {
+                  if (e.status !== 422) throw e
+                }
+
+                await github.rest.pulls.update({ owner, repo, pull_number: pr.number, base: branch })
+
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: pr.number,
+                  body: [
+                    `Thanks for sending this in. Pull requests from forks go to their own branch, so this one now targets \`${branch}\` instead of \`${from}\`.`,
+                    "",
+                    "Nothing to do on your side: keep pushing to the same branch in your fork. Once it's reviewed and merged here, it goes into `dev` and then onto the site.",
+                  ].join("\n"),
+                })
+                core.info(`Moved #${pr.number} from ${from} to ${branch}`)
+              }
             }
-
-            await github.rest.pulls.update({ owner, repo, pull_number: pr.number, base: branch })
-
-            await github.rest.issues.createComment({
-              owner,
-              repo,
-              issue_number: pr.number,
-              body: [
-                `Thanks for sending this in. Pull requests from forks go to their own branch, so this one now targets \`${branch}\` instead of \`${from}\`.`,
-                "",
-                "Nothing to do on your side: keep pushing to the same branch in your fork. Once it's reviewed and merged here, it goes into `dev` and then onto the site.",
-              ].join("\n"),
-            })

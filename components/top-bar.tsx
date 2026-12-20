@@ -5,9 +5,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
-import { Menu01Icon } from "@hugeicons/core-free-icons"
+import { GithubIcon, Menu01Icon } from "@hugeicons/core-free-icons"
 
 import { setDockSlot, useDocked } from "@/lib/hero-dock"
+import { REPO } from "@/lib/repo"
 
 import { AccountMenu } from "./account/account-menu"
 import { AGENT_FILES, AgentsMenu } from "./agents-menu"
@@ -18,24 +19,24 @@ import { Sheet } from "./sheet"
 import { ThemeToggle } from "./theme-toggle"
 
 const PHONE = "@media (max-width: 639px)"
-// Below 768px the three section links and "For agents" don't fit beside search, Saved and the
-// theme switch, so they move into the menu sheet, as on phones.
+// Below 768px the section links and "For agents" don't fit beside search and the icons, so they
+// move into the menu sheet, as on phones.
 const SHEET_NAV = "@media (max-width: 767px)"
 // Matches the width where the search pill becomes an icon (components/search.tsx).
 const COMPACT = "@media (max-width: 1039px)"
 
-// MCP server sits with the sections, where people look first; the files agents read are in the
-// "For agents" menu on the right.
+// Looks aren't here: they're a way to browse the catalog, reached from its side rail, the home
+// search and the footer. Every text link sits here on the left; the right side keeps icons and the one account action.
+// "For agents" (the MCP server page and the files agents read) is a menu at the end of this row.
 const NAV = [
   { href: "/", label: "Components" },
-  { href: "/looks", label: "Looks" },
-  { href: "/connect", label: "MCP server" },
+  { href: "/people", label: "People" },
 ]
 
-/** Which top-level section a path belongs to; category and variant pages are Components. */
+/** Which top-level section a path belongs to; category, variant and look pages are Components. */
 function sectionOf(pathname: string) {
-  if (pathname === "/looks" || pathname.startsWith("/looks/")) return "/looks"
   if (pathname === "/connect") return "/connect"
+  if (pathname === "/people" || pathname.startsWith("/u/")) return "/people"
   return "/"
 }
 
@@ -91,6 +92,7 @@ export function TopBar({ section }: Props = {}) {
               {n.label}
             </Link>
           ))}
+          <AgentsMenu current={current === "/connect"} />
         </nav>
       </div>
 
@@ -103,12 +105,23 @@ export function TopBar({ section }: Props = {}) {
       )}
 
       <div data-hover-group="" {...stylex.props(styles.right)}>
-        {/* llms.txt and registry.json, folded into one menu. */}
-        <div {...stylex.props(styles.agents, docked && styles.agentsDocked)}>
-          <AgentsMenu />
-        </div>
+        {/* Kaaru is open source: the code is one click away. In the menu sheet below 768px. */}
+        <a
+          href={REPO}
+          rel="noopener"
+          target="_blank"
+          data-hover-item=""
+          data-sound="link"
+          aria-label="Kaaru on GitHub"
+          data-tip=""
+          {...stylex.props(styles.iconLink, docked && styles.iconLinkDocked)}
+        >
+          <HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.6} />
+        </a>
         <Collection />
         <ThemeToggle />
+        {/* Utilities to the left of the line, the account to its right. */}
+        <span aria-hidden {...stylex.props(styles.divider)} />
         <AccountMenu />
         <button
           type="button"
@@ -136,7 +149,20 @@ export function TopBar({ section }: Props = {}) {
               {n.label}
             </Link>
           ))}
+          <a href={REPO} rel="noopener" target="_blank" data-hover-item="" {...stylex.props(styles.sheetLink, styles.sheetIconLink)}>
+            <HugeiconsIcon icon={GithubIcon} size={18} strokeWidth={1.6} />
+            Code on GitHub
+          </a>
           <p {...stylex.props(styles.sheetLabel)}>For agents</p>
+          <Link
+            href="/connect"
+            onClick={() => setMenu(false)}
+            data-hover-item=""
+            aria-current={current === "/connect" ? "page" : undefined}
+            {...stylex.props(styles.sheetLink, current === "/connect" && styles.navLinkOn)}
+          >
+            MCP server
+          </Link>
           {AGENT_FILES.map((f) => (
             <a key={f.href} href={f.href} data-hover-item="" {...stylex.props(styles.sheetLink, styles.mono)}>
               {f.label}
@@ -227,13 +253,24 @@ const styles = stylex.create({
   // Docked between 768 and 1039px, the section links and For agents step aside for the field and
   // the menu button stands in for them, as on phones. They come back when the hero is in view.
   navDocked: { display: { default: "flex", [COMPACT]: "none" } },
-  agentsDocked: { display: { default: "flex", [COMPACT]: "none" } },
   menuButtonDocked: { display: { default: "none", [COMPACT]: "inline-grid" } },
   phoneHide: { display: { default: "inline", [PHONE]: "none" } },
   phoneOnly: { display: { default: "none", [PHONE]: "inline" } },
   // Hugs its controls (justifySelf), so its box doesn't stretch across the empty bar.
   right: { display: "flex", alignItems: "center", justifyContent: "flex-end", justifySelf: "end", gap: 4, minWidth: 0 },
-  agents: { display: { default: "flex", [SHEET_NAV]: "none" }, alignItems: "center" },
+  divider: { width: 1, height: 20, marginInline: { default: 6, [PHONE]: 2 }, backgroundColor: "var(--k-line-strong)", flexShrink: 0 },
+  iconLink: {
+    display: { default: "inline-grid", [SHEET_NAV]: "none" },
+    placeItems: "center",
+    flexShrink: 0,
+    width: 36,
+    height: 36,
+    borderRadius: 999,
+    color: "var(--k-text)",
+    textDecoration: "none",
+  },
+  iconLinkDocked: { display: { default: "inline-grid", [COMPACT]: "none" } },
+  sheetIconLink: { gap: 10 },
   menuButton: {
     display: { default: "none", [SHEET_NAV]: "inline-grid" },
     placeItems: "center",

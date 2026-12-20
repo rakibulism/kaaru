@@ -6,3 +6,9 @@ contact_links:
   - name: Browse the components
     url: https://kaaru.rakibulism.space
     about: Search by words, color or image before asking; it may already be there.
+  - name: Question or idea
+    url: https://github.com/rakibulism/kaaru/discussions
+    about: Ask how to use Kaaru, share what you built, or float an idea before it becomes a request.
+  - name: Security problem
+    url: https://github.com/rakibulism/kaaru/security/advisories/new
+    about: Report a vulnerability privately. Please don't open a public issue for it.

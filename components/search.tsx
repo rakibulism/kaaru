@@ -8,6 +8,9 @@ import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown02Icon, ArrowTurnBackwardIcon, ArrowUp02Icon, ArrowUpRight01Icon, Search01Icon } from "@hugeicons/core-free-icons"
 
 import { loadEntries, OPEN_SEARCH, rank, type Entry } from "@/lib/search-index"
+import { profileHref, type Person } from "@/lib/people"
+import { usePeople } from "@/lib/use-people"
+import { Avatar } from "./avatar"
 import { track } from "@/lib/account"
 import { GlassArt } from "./glass-art"
 import { nearby, requestHref, TRIES } from "./no-results"
@@ -17,6 +20,8 @@ const NARROW = "@media (max-width: 1039px)"
 const PHONE = "@media (max-width: 639px)"
 const LIMIT = 60
 
+/** A result row: a catalog entry, or a person with a public profile. */
+type Row = { href: string; entry?: Entry; person?: Person }
 
 export function Search() {
   const router = useRouter()
@@ -36,6 +41,19 @@ export function Search() {
     const r = rank(entries, query)
     return { results: r.results.slice(0, LIMIT), loose: r.loose }
   }, [entries, query])
+
+  // People come from the server; they join the list once they arrive.
+  const people = usePeople(open ? query : "")
+  const rows = useMemo<Row[]>(() => {
+    const parts = results.map((entry) => ({ href: entry.href, entry }))
+    const found = people.map((person) => ({ href: profileHref(person.username), person }))
+    if (!found.length) return parts
+    const q = query.trim().toLowerCase()
+    // People lead when the search is clearly for someone ("@name", an exact username) or nothing
+    // in the catalog matches well; otherwise the best few parts stay on top.
+    const forPerson = q.startsWith("@") || people.some((p) => p.username === q) || !parts.length || loose
+    return forPerson ? [...found, ...parts] : [...parts.slice(0, 3), ...found, ...parts.slice(3)]
+  }, [results, people, query, loose])
 
   const show = useCallback(() => {
     setOpen(true)
@@ -93,13 +111,13 @@ export function Search() {
   const onInputKey = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "ArrowDown") {
       e.preventDefault()
-      setActive((i) => Math.min(results.length - 1, i + 1))
+      setActive((i) => Math.min(rows.length - 1, i + 1))
     } else if (e.key === "ArrowUp") {
       e.preventDefault()
       setActive((i) => Math.max(0, i - 1))
-    } else if (e.key === "Enter" && results[active]) {
+    } else if (e.key === "Enter" && rows[active]) {
       e.preventDefault()
-      go(results[active].href)
+      go(rows[active].href)
     }
   }
 
@@ -139,12 +157,12 @@ export function Search() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={onInputKey}
-              placeholder="Search components, looks, categories…"
+              placeholder="Search components, looks, people…"
               aria-label="Search components"
               role="combobox"
-              aria-expanded={results.length > 0}
+              aria-expanded={rows.length > 0}
               aria-controls={listId}
-              aria-activedescendant={results[active] ? optionId(active) : undefined}
+              aria-activedescendant={rows[active] ? optionId(active) : undefined}
               aria-autocomplete="list"
               autoComplete="off"
               spellCheck={false}
@@ -158,41 +176,61 @@ export function Search() {
               : !entries
                 ? "Loading…"
                 : query.trim()
-                  ? !results.length
+                  ? !rows.length
                     ? "No results"
-                    : loose
+                    : loose && !people.length
                     ? "No exact match · closest results"
-                    : `${results.length === LIMIT ? `Top ${LIMIT}` : results.length} ${results.length === 1 ? "result" : "results"}`
-                  : "Looks and categories · type to search every component"}
+                    : `${results.length === LIMIT ? `Top ${LIMIT + people.length}` : rows.length} ${rows.length === 1 ? "result" : "results"}`
+                  : "Looks and categories · type to search every component and person"}
           </p>
 
           {/* tabIndex -1: an overflowing list is otherwise a tab stop, and arrows would scroll it instead of moving the highlight. */}
           <ul ref={listRef} id={listId} role="listbox" aria-label="Results" tabIndex={-1} {...stylex.props(styles.list)}>
-            {results.map((r, i) => (
+            {rows.map((row, i) => (
               <li
-                key={r.href}
+                key={row.href}
                 id={optionId(i)}
                 role="option"
                 aria-selected={i === active}
                 onMouseMove={() => setActive(i)}
-                onClick={() => go(r.href)}
-                {...stylex.props(styles.option, i === active && styles.optionOn)}
+                onClick={() => go(row.href)}
+                {...stylex.props(styles.option, row.person && styles.personOption, i === active && styles.optionOn)}
               >
-                <div {...stylex.props(styles.line)}>
-                  <span {...stylex.props(styles.context)}>{r.context}</span>
-                  <span {...stylex.props(styles.title)}>{r.title}</span>
-                  <span {...stylex.props(styles.meta)}>{r.meta}</span>
-                  {i === active ? (
-                    <kbd aria-hidden {...stylex.props(styles.key, styles.rowKey)}>
-                      <HugeiconsIcon icon={ArrowTurnBackwardIcon} size={13} strokeWidth={1.8} />
-                    </kbd>
-                  ) : null}
-                </div>
-                <p {...stylex.props(styles.detail)}>{r.detail}</p>
+                {row.person ? (
+                  <>
+                    <Avatar spec={row.person.avatar} size={32} shape="circle" />
+                    <div {...stylex.props(styles.personText)}>
+                      <div {...stylex.props(styles.line)}>
+                        <span {...stylex.props(styles.context)}>Person</span>
+                        <span {...stylex.props(styles.title)}>{row.person.name}</span>
+                      </div>
+                      <p {...stylex.props(styles.detail)}>@{row.person.username}</p>
+                    </div>
+                    {i === active ? (
+                      <kbd aria-hidden {...stylex.props(styles.key, styles.rowKey)}>
+                        <HugeiconsIcon icon={ArrowTurnBackwardIcon} size={13} strokeWidth={1.8} />
+                      </kbd>
+                    ) : null}
+                  </>
+                ) : row.entry ? (
+                  <>
+                    <div {...stylex.props(styles.line)}>
+                      <span {...stylex.props(styles.context)}>{row.entry.context}</span>
+                      <span {...stylex.props(styles.title)}>{row.entry.title}</span>
+                      <span {...stylex.props(styles.meta)}>{row.entry.meta}</span>
+                      {i === active ? (
+                        <kbd aria-hidden {...stylex.props(styles.key, styles.rowKey)}>
+                          <HugeiconsIcon icon={ArrowTurnBackwardIcon} size={13} strokeWidth={1.8} />
+                        </kbd>
+                      ) : null}
+                    </div>
+                    <p {...stylex.props(styles.detail)}>{row.entry.detail}</p>
+                  </>
+                ) : null}
               </li>
             ))}
           </ul>
-          {entries && query.trim() && !results.length ? (
+          {entries && query.trim() && !rows.length ? (
             <Empty
               query={query.trim()}
               entries={entries}
@@ -205,7 +243,7 @@ export function Search() {
 
           {/* What the keys do, for anyone with a keyboard; touch screens hide it. */}
           <div aria-hidden {...stylex.props(styles.foot)}>
-            {results.length ? (
+            {rows.length ? (
               <>
                 <span {...stylex.props(styles.hint)}>
                   <kbd {...stylex.props(styles.key)}>
@@ -392,6 +430,8 @@ const styles = stylex.create({
     cursor: "pointer",
   },
   optionOn: { backgroundColor: "var(--k-fill)" },
+  personOption: { flexDirection: "row", alignItems: "center", gap: 12 },
+  personText: { display: "flex", flexDirection: "column", minWidth: 0, flex: 1 },
   // Keycaps: the same soft pill as Esc in the field, sized to sit in a line of 12px text.
   key: {
     display: "inline-flex",

@@ -34,8 +34,18 @@ Kaaru changes in two ways, and this file keeps them apart.
 
 ## Site
 
+### 2026-12-21
+
+- Looks left the header; the catalog's side rail, the home search and the footer still lead to them. The header reads Components, People and For agents, and keeps them in the bar down to 768px.
+- A tidier top bar. Text links sit on the left, with MCP server folded into the For agents menu beside Components, Looks and People. The right side keeps three matching icons (GitHub, Saved with its count, theme), then Sign in as the one solid button, or your avatar.
+- The footer links to Discussions and the security policy.
+
 ### 2026-12-20
 
+- Follow people. Public profiles have a Follow button and follower and following counts, each opening a list. The People page's Following view shows what the people you follow did last. Deleting an account removes its follows both ways.
+- New People page, linked in the top bar and footer: everyone with a public profile, sorted by what they've put into Kaaru or by newest, with what each did. Component pages now credit the people who built them or asked for them.
+- Search finds people. Type a name or username, in ⌘K or the home search, and anyone with a public profile who matches shows up and opens their profile.
+- Kaaru says it's open source. A GitHub link sits in the top bar (in the menu on phones), and every page ends with a footer that links the repo with its star count, how to contribute, asking for a component and reporting a bug.
 - Sign-in and sign-up ask one thing at a time. Each opens with the sign-in services (and Touch ID or Face ID on sign-in), then one field for your email or phone. After Continue, sign-up asks for your name and password, and sign-in for your password or an authenticator code, with the address shown and a way to change it.
 
 ### 2026-12-19

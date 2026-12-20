@@ -2,6 +2,7 @@ import * as stylex from "@stylexjs/stylex"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { GithubIcon } from "@hugeicons/core-free-icons"
 
+import { FollowBar } from "@/components/account/follow-bar"
 import { ProfileTabs } from "@/components/account/profile-parts"
 import { Avatar } from "@/components/avatar"
 import { GlassArt } from "@/components/glass-art"
@@ -22,6 +23,8 @@ type Props = {
   /** From the address: ?tab=requested&show=waiting. */
   tab?: Tab | null
   show?: Filter | null
+  /** Follower counts, and who is looking. */
+  follow: { followers: number; following: number; viewer: "anon" | "self" | "other"; viewerFollows: boolean }
 }
 
 const n = (x: number) => x.toLocaleString("en-US")
@@ -48,7 +51,7 @@ function summary(first: string, components: number, items: Contribution[]) {
 }
 
 /** Someone's public page: who they are, and what they asked Kaaru for or gave it. */
-export function PublicProfile({ name, username, avatar, joined, github, items, tab = null, show = null }: Props) {
+export function PublicProfile({ name, username, avatar, joined, github, items, tab = null, show = null, follow }: Props) {
   const all = items ?? []
   const groups = groupShelf(all)
   // The logs keep everything, newest first, so approved work stays listed with what became of it.
@@ -71,6 +74,7 @@ export function PublicProfile({ name, username, avatar, joined, github, items, t
               {github}
             </a>
           ) : null}
+          <FollowBar username={username} first={first} {...follow} />
         </div>
       </header>
 

@@ -15,8 +15,8 @@ Follow this for every change the maintainer asks for in a session, however small
 1. **Issue first.** Open a GitHub issue in rakibulism/kaaru for the request before touching code: what is wrong or wanted, and what done looks like. One issue per separate request.
 2. **Branch from `dev`.** Name it after the work (`feat/…`, `fix/…`, `docs/…`). Never commit straight to `main` or `dev`. Mention the issue number in commit messages.
 3. **Fix and check.** Run `npx tsc --noEmit`, `pnpm build` and the house-rules scan, and check UI changes in the browser at widths from 375 to 1440. Add a CHANGELOG line for anything a visitor would notice.
-4. **Pull request into `dev`, then merge.** Write `Closes #<issue>` in the body. Merge once the checks pass. Vercel Preview builds fail because Preview has no database variables, so merge past that one check with admin rights.
-5. **Pull request from `dev` into `main`, then merge.** This is the release: production deploys from `main`. Afterwards, fast-forward `dev` to `main` so both point at the same commit, and delete the merged branch locally and on GitHub.
-6. **Report back.** Link the issue and both pull requests, and say what was checked and what was not.
+4. **Pull request into `dev`, then merge.** Write `Refs #<issue>` in the body, since issues close only when the change reaches `main`. Merge once the checks pass. Vercel Preview builds fail because Preview has no database variables, so merge past that one check with admin rights. Delete the merged branch locally and on GitHub.
+5. **Report back and stop.** Link the issue and the pull request, and say what was checked and what was not. Do not go on to `main`.
+6. **Release to `main` only when the maintainer says so.** Then open a pull request from `dev` into `main` with `Closes #<issue>` for each issue it ships, and merge it: production deploys from `main`. Afterwards, fast-forward `dev` to `main` so both point at the same commit.
 
-Pull requests from outside contributors are different: `.github/workflows/route-prs.yml` moves them to a `pr/<number>` branch to be reviewed there, never merged into `dev` or `main` directly.
+Pull requests from outside contributors are different: `.github/workflows/route-prs.yml` checks every 15 minutes and moves them to a `pr/<number>` branch to be reviewed there, never merged into `dev` or `main` directly.
