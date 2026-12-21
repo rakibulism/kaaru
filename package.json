@@ -58,7 +58,7 @@
     "geist": "^1.10.0",
     "playwright-core": "^1.66.0",
     "sharp": "0.35.6",
-    "typescript": "^5.9.0"
+    "typescript": "^7.1.2"
   },
   "license": "Apache-2.0"
 }
